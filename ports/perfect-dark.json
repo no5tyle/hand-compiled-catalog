@@ -14,6 +14,14 @@
     "Port",
     "FPS"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
     "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
     "kind": "file",

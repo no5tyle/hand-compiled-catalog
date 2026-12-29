@@ -14,8 +14,16 @@
     "Recomp",
     "Flatpak"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "flatpak",
+      "vulkan"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Xbox 360 Game Dump Directory \u2014 Optional (installed via first-run wizard)",
+    "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
     "kind": "directory",
     "extensions": [],
     "target_filename": null,

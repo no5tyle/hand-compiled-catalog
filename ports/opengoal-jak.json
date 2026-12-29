@@ -5,7 +5,7 @@
   "game_title": "Jak and Daxter / Jak II / Jak 3",
   "platform": "PS2",
   "author": "open-goal",
-  "description": "Full native x86-64 decompilation & recompilation of the PS2 Jak and Daxter series with 60\u2013144+ FPS, native widescreen, texture packs, and Steam Deck support.",
+  "description": "Full native x86-64 decompilation & recompilation of the PS2 Jak and Daxter series with 60–144+ FPS, native widescreen, texture packs, and Steam Deck support.",
   "repo_url": "https://github.com/open-goal/launcher",
   "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Jak%20and%20Daxter%20-%20The%20Precursor%20Legacy%20%28USA%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png",
   "requires_mmap_min_addr_zero": false,
@@ -14,8 +14,16 @@
     "Decomp",
     "AppImage"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "fuse2",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "PS2 Jak ISO \u2014 Optional (imported inside OpenGOAL Launcher)",
+    "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
     "kind": "file",
     "extensions": [
       "iso"

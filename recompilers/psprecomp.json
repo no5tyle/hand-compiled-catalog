@@ -10,10 +10,28 @@
   "repo_url": "https://github.com/sp00nznet/psprecomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PSP", "MIPS"],
+  "tags": [
+    "PSP",
+    "MIPS"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "cmake",
+      "ninja",
+      "clang"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./psprecomp",
-    "args_template": ["{psp_binary}", "-o", "{output_dir}", "{extra_args}"],
+    "args_template": [
+      "{psp_binary}",
+      "-o",
+      "{output_dir}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/psprecomp/build",
     "expected_output_binary": "{output_dir}/psp_recomp",
     "prefer_distrobox": true,

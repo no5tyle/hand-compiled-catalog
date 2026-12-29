@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Validates every `recompilers/*.json` and `ports/*.json` entry against
- * Hand Compiled's contract and builds the merged `catalog.json` index.
+ * Validates `dependencies.json`, every `recompilers/*.json`, `ports/*.json`, and
+ * `reports/*.json` entry against Hand Compiled's contract and builds `catalog.json`
+ * and `scores.json`.
  *
  * Usage:
- *   node scripts/build-catalog.mjs          # validate + write catalog.json
- *   node scripts/build-catalog.mjs --check  # validate + fail if catalog.json is stale
+ *   node scripts/build-catalog.mjs          # validate + write catalog.json & scores.json
+ *   node scripts/build-catalog.mjs --check  # validate + fail if generated files are stale
  */
 
 import fs from "node:fs";
@@ -13,6 +14,7 @@ import path from "node:path";
 import process from "node:process";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const DEPENDENCIES_PATH = path.join(ROOT, "dependencies.json");
 const RECOMPILERS_DIR = path.join(ROOT, "recompilers");
 const PORTS_DIR = path.join(ROOT, "ports");
 const REPORTS_DIR = path.join(ROOT, "reports");
@@ -63,8 +65,207 @@ const ALLOWED_INPUT_KINDS = new Set(["directory", "file", "text"]);
 const SAFE_REPO_REGEX =
   /^https:\/\/(github\.com|gitlab\.com|codeberg\.org)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/;
 const SAFE_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,48}$/;
+const DEP_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,40}$/;
+const DEP_SPEC_REGEX = /^([a-z0-9][a-z0-9-]{1,40})(?:>=([0-9]+(?:\.[0-9]+){0,2}))?$/;
+const RAW_PKG_MGR_REGEX =
+  /(^|[;&|]\s*)(sudo\s+)?(dnf|yum|pacman|apt|apt-get|zypper|apk|brew)\s+(install|-S|-Sy|-Syu|add)\b/i;
+const REMOTE_PIPE_REGEX = /curl\s+.*\|\s*(sh|bash)/i;
 
-function validateRecompiler(entry, filename) {
+function parseDepSpec(spec) {
+  if (typeof spec !== "string") return null;
+  const match = DEP_SPEC_REGEX.exec(spec);
+  if (!match) return null;
+  return { id: match[1], minVersion: match[2] || null };
+}
+
+function loadAndValidateDependencies() {
+  const errors = [];
+  if (!fs.existsSync(DEPENDENCIES_PATH)) {
+    return { registry: {}, errors: ["dependencies.json is missing"] };
+  }
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(DEPENDENCIES_PATH, "utf8"));
+  } catch (e) {
+    return { registry: {}, errors: [`dependencies.json: invalid JSON (${e.message})`] };
+  }
+
+  if (doc.schema_version !== 1) {
+    errors.push("dependencies.json: schema_version must be 1");
+  }
+  if (!doc.dependencies || typeof doc.dependencies !== "object") {
+    errors.push("dependencies.json: missing 'dependencies' object");
+    return { registry: {}, errors };
+  }
+
+  const registry = doc.dependencies;
+  const allIds = new Set(Object.keys(registry));
+
+  for (const [id, def] of Object.entries(registry)) {
+    const err = (msg) => errors.push(`dependencies.json[${id}]: ${msg}`);
+    if (!DEP_ID_REGEX.test(id)) {
+      err("invalid dependency id format");
+    }
+    if (!def || typeof def !== "object") {
+      err("definition must be an object");
+      continue;
+    }
+    if (typeof def.label !== "string" || def.label.trim().length < 2) {
+      err("label is required (min 2 chars)");
+    }
+    if (def.kind !== "system_package" && def.kind !== "source_tool") {
+      err("kind must be 'system_package' or 'source_tool'");
+    }
+    if (!def.probe || typeof def.probe !== "object" || Object.keys(def.probe).length === 0) {
+      err("probe object must specify at least one verification check");
+    }
+
+    if (def.kind === "system_package") {
+      if (!def.packages || typeof def.packages !== "object") {
+        err("system_package must declare 'packages'");
+      } else {
+        for (const distro of ["fedora", "arch", "debian"]) {
+          if (!Array.isArray(def.packages[distro]) || def.packages[distro].length === 0) {
+            err(`packages.${distro} must be a non-empty string array`);
+          }
+        }
+      }
+    }
+
+    if (def.kind === "source_tool") {
+      const sb = def.source_build;
+      if (!sb || typeof sb !== "object") {
+        err("source_tool must declare 'source_build'");
+      } else {
+        if (typeof sb.repo_url !== "string" || !SAFE_REPO_REGEX.test(sb.repo_url)) {
+          err("source_build.repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL");
+        }
+        if (!Array.isArray(sb.build_requires) || sb.build_requires.length === 0) {
+          err("source_build.build_requires must be a non-empty array");
+        } else {
+          for (const reqId of sb.build_requires) {
+            if (!allIds.has(reqId)) {
+              err(`source_build.build_requires references unknown dependency '${reqId}'`);
+            }
+          }
+        }
+        if (!Array.isArray(sb.build_steps) || sb.build_steps.length === 0) {
+          err("source_build.build_steps must be a non-empty array");
+        } else {
+          for (const step of sb.build_steps) {
+            if (REMOTE_PIPE_REGEX.test(step)) {
+              err("piping remote scripts to sh/bash is prohibited in source_build.build_steps");
+            }
+            if (RAW_PKG_MGR_REGEX.test(step)) {
+              err("raw package-manager calls are prohibited in source_build.build_steps");
+            }
+          }
+        }
+        if (typeof sb.binary_name !== "string" || !sb.binary_name.trim()) {
+          err("source_build.binary_name is required");
+        }
+      }
+    }
+  }
+
+  return { registry, errors };
+}
+
+function validateDependenciesBlock(deps, registry, err, context) {
+  if (!deps || typeof deps !== "object") {
+    err("dependencies object is required (must declare 'build' and 'runtime' arrays)");
+    return;
+  }
+
+  const checkSpecArray = (arr, fieldName, allowVersionConstraint = true) => {
+    if (!Array.isArray(arr)) {
+      err(`dependencies.${fieldName} must be an array`);
+      return [];
+    }
+    const ids = [];
+    const seen = new Set();
+    for (const raw of arr) {
+      const parsed = parseDepSpec(raw);
+      if (!parsed) {
+        err(`dependencies.${fieldName} contains invalid dependency spec '${raw}'`);
+        continue;
+      }
+      if (!allowVersionConstraint && parsed.minVersion) {
+        err(`dependencies.${fieldName} entry '${raw}' cannot include a version constraint`);
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(registry, parsed.id)) {
+        err(
+          `dependencies.${fieldName} references unknown dependency '${parsed.id}' (register it in dependencies.json first)`
+        );
+        continue;
+      }
+      if (fieldName === "tools" && registry[parsed.id].kind !== "source_tool") {
+        err(`dependencies.tools entry '${parsed.id}' must reference a source_tool in dependencies.json`);
+        continue;
+      }
+      if (seen.has(parsed.id)) {
+        err(`dependencies.${fieldName} lists duplicate dependency '${parsed.id}'`);
+      }
+      seen.add(parsed.id);
+      ids.push(parsed.id);
+    }
+    return ids;
+  };
+
+  const buildIds = checkSpecArray(deps.build, "build", true);
+  const runtimeIds = checkSpecArray(deps.runtime, "runtime", true);
+  if (deps.tools !== undefined) {
+    checkSpecArray(deps.tools, "tools", false);
+  }
+
+  if (deps.system_data !== undefined) {
+    if (!Array.isArray(deps.system_data)) {
+      err("dependencies.system_data must be an array");
+    } else {
+      for (const sd of deps.system_data) {
+        if (!sd || typeof sd !== "object") {
+          err("dependencies.system_data entries must be objects");
+          continue;
+        }
+        if (typeof sd.id !== "string" || sd.id.trim().length < 2) {
+          err("dependencies.system_data entry missing id");
+        }
+        if (typeof sd.source !== "string" || sd.source.trim().length < 2) {
+          err(`dependencies.system_data[${sd.id}] missing source`);
+        }
+        if (typeof sd.required !== "boolean") {
+          err(`dependencies.system_data[${sd.id}] missing boolean required`);
+        }
+      }
+    }
+  }
+
+  // Cross-field consistency checks so entries cannot omit obvious toolchain dependencies
+  if (context.kind === "recompiler") {
+    if (!buildIds.includes("git")) {
+      err("recompiler dependencies.build must include 'git'");
+    }
+    if (context.method === "git_cmake" && !buildIds.includes("cmake")) {
+      err("git_cmake recompiler dependencies.build must include 'cmake'");
+    }
+    if (context.method === "git_cargo" && !buildIds.includes("rust")) {
+      err("git_cargo recompiler dependencies.build must include 'rust'");
+    }
+    if (context.method === "git_python" && !buildIds.includes("python3")) {
+      err("git_python recompiler dependencies.build must include 'python3'");
+    }
+  } else if (context.kind === "port") {
+    if (context.strategy === "build_recipe" && buildIds.length === 0) {
+      err("build_recipe port must declare at least one entry in dependencies.build");
+    }
+    if (context.strategy === "github_release_flatpak" && !runtimeIds.includes("flatpak")) {
+      err("github_release_flatpak port must include 'flatpak' in dependencies.runtime");
+    }
+  }
+}
+
+function validateRecompiler(entry, filename, registry) {
   const errors = [];
   const err = (msg) => errors.push(`recompilers/${filename}: ${msg}`);
 
@@ -160,18 +361,27 @@ function validateRecompiler(entry, filename) {
     if (typeof inst.check_binary !== "string" || !inst.check_binary.trim()) {
       err("install.check_binary is required");
     }
-    if (
-      Array.isArray(inst.post_install_commands) &&
-      inst.post_install_commands.some((cmd) => /curl\s+.*\|\s*(sh|bash)/i.test(cmd))
-    ) {
-      err("piping remote scripts to sh/bash is prohibited");
+    if (Array.isArray(inst.post_install_commands)) {
+      if (inst.post_install_commands.some((cmd) => REMOTE_PIPE_REGEX.test(cmd))) {
+        err("piping remote scripts to sh/bash is prohibited");
+      }
+      if (inst.post_install_commands.some((cmd) => RAW_PKG_MGR_REGEX.test(cmd))) {
+        err(
+          "raw package-manager install commands are prohibited in post_install_commands; declare them in 'dependencies' instead"
+        );
+      }
     }
   }
+
+  validateDependenciesBlock(entry.dependencies, registry, err, {
+    kind: "recompiler",
+    method: inst?.method,
+  });
 
   return errors;
 }
 
-function validatePort(entry, filename) {
+function validatePort(entry, filename, registry) {
   const errors = [];
   const err = (msg) => errors.push(`ports/${filename}: ${msg}`);
 
@@ -233,18 +443,27 @@ function validatePort(entry, filename) {
     if (!Array.isArray(inst.build_steps) || inst.build_steps.length === 0) {
       err("build_steps must be non-empty for build_recipe");
     }
-    if (
-      Array.isArray(inst.build_steps) &&
-      inst.build_steps.some((cmd) => /curl\s+.*\|\s*(sh|bash)/i.test(cmd))
-    ) {
-      err("piping remote scripts to sh/bash is prohibited in build_steps");
+    if (Array.isArray(inst.build_steps)) {
+      if (inst.build_steps.some((cmd) => REMOTE_PIPE_REGEX.test(cmd))) {
+        err("piping remote scripts to sh/bash is prohibited in build_steps");
+      }
+      if (inst.build_steps.some((cmd) => RAW_PKG_MGR_REGEX.test(cmd))) {
+        err(
+          "raw package-manager install commands are prohibited in build_steps; declare them in 'dependencies' instead"
+        );
+      }
     }
   }
+
+  validateDependenciesBlock(entry.dependencies, registry, err, {
+    kind: "port",
+    strategy: inst.strategy,
+  });
 
   return errors;
 }
 
-function loadDir(dirPath, validator) {
+function loadDir(dirPath, validator, registry) {
   if (!fs.existsSync(dirPath)) return { entries: [], errors: [] };
   const files = fs
     .readdirSync(dirPath)
@@ -263,7 +482,7 @@ function loadDir(dirPath, validator) {
       errors.push(`${path.basename(dirPath)}/${file}: invalid JSON (${e.message})`);
       continue;
     }
-    const errs = validator(parsed, file);
+    const errs = validator(parsed, file, registry);
     if (errs.length > 0) {
       errors.push(...errs);
       continue;
@@ -278,9 +497,10 @@ function loadDir(dirPath, validator) {
   return { entries, errors };
 }
 
-const recompResult = loadDir(RECOMPILERS_DIR, validateRecompiler);
-const portResult = loadDir(PORTS_DIR, validatePort);
-const allErrors = [...recompResult.errors, ...portResult.errors];
+const depResult = loadAndValidateDependencies();
+const recompResult = loadDir(RECOMPILERS_DIR, validateRecompiler, depResult.registry);
+const portResult = loadDir(PORTS_DIR, validatePort, depResult.registry);
+const allErrors = [...depResult.errors, ...recompResult.errors, ...portResult.errors];
 
 if (allErrors.length > 0) {
   console.error("Catalog validation failed:\n");
@@ -317,8 +537,9 @@ recompResult.entries.sort(sortByPlatformThenName);
 portResult.entries.sort(sortByPlatformThenName);
 
 const catalog = {
-  catalog_version: 2,
+  catalog_version: 3,
   repository: "https://github.com/no5tyle/hand-compiled-catalog",
+  dependencies: depResult.registry,
   recompilers: recompResult.entries,
   ports: portResult.entries,
 };
@@ -478,12 +699,12 @@ if (CHECK_ONLY) {
     process.exit(1);
   }
   console.log(
-    `Validated ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports.`
+    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports.`
   );
 } else {
   fs.writeFileSync(OUTPUT_PATH, serialized, "utf8");
   fs.writeFileSync(SCORES_OUTPUT_PATH, serializedScores, "utf8");
   console.log(
-    `Validated ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json and scores.json.`
+    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json and scores.json.`
   );
 }

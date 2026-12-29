@@ -1,0 +1,47 @@
+name: Verify Dependency Registry
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "dependencies.json"
+      - "schema/dependencies.schema.json"
+      - "scripts/verify-deps-container.mjs"
+      - ".github/workflows/verify-deps.yml"
+  push:
+    branches: [main]
+    paths:
+      - "dependencies.json"
+      - "scripts/verify-deps-container.mjs"
+  workflow_dispatch:
+
+jobs:
+  verify-fedora-42:
+    name: Verify Packages & Shims (Fedora 42)
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:42
+    steps:
+      - name: Install Node.js & git for verifier
+        run: dnf install -y nodejs git
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install and probe all Fedora 42 dependencies
+        run: node scripts/verify-deps-container.mjs --distro fedora
+
+  verify-arch:
+    name: Verify Packages & Shims (Arch Linux)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install Node.js & git for verifier
+        run: pacman -Syu --noconfirm --needed nodejs git
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install and probe all Arch Linux dependencies
+        run: node scripts/verify-deps-container.mjs --distro arch

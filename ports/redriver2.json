@@ -13,8 +13,16 @@
     "PS1",
     "Port"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Driver 2 PS1 Disc Image (.bin/.iso) \u2014 Optional",
+    "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
     "kind": "file",
     "extensions": [
       "bin",

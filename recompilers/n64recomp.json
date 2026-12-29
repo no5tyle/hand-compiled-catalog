@@ -10,10 +10,26 @@
   "repo_url": "https://github.com/N64Recomp/N64Recomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "MIPS"],
+  "tags": [
+    "N64",
+    "MIPS"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "cmake",
+      "ninja",
+      "clang"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./N64Recomp",
-    "args_template": ["{recomp_toml}", "{extra_args}"],
+    "args_template": [
+      "{recomp_toml}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/n64recomp/build",
     "expected_output_binary": null,
     "prefer_distrobox": true,

@@ -14,8 +14,17 @@
     "Port",
     "AppImage"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "vulkan",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Majora's Mask ROM (.z64) \u2014 Optional (or select on first launch)",
+    "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
     "kind": "file",
     "extensions": [
       "z64",

@@ -14,8 +14,16 @@
     "Recomp",
     "AppImage"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "fuse2",
+      "vulkan"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Dinosaur Planet ROM (.z64) \u2014 Optional (or select in-app)",
+    "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
     "kind": "file",
     "extensions": [
       "z64",

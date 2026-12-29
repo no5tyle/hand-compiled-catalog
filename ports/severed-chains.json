@@ -14,8 +14,16 @@
     "Port",
     "RPG"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "opengl",
+      "system-fonts"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Legend of Dragoon PS1 Discs Folder \u2014 Optional",
+    "label": "Legend of Dragoon PS1 Discs Folder — Optional",
     "kind": "directory",
     "extensions": [],
     "target_filename": null,

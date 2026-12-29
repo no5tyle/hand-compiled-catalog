@@ -10,10 +10,29 @@
   "repo_url": "https://github.com/sp00nznet/ps3recomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": true,
-  "tags": ["PS3", "Cell PPU"],
+  "tags": [
+    "PS3",
+    "Cell PPU"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "cmake",
+      "ninja",
+      "clang",
+      "lld"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./ps3recomp",
-    "args_template": ["{eboot_elf}", "-o", "{output_dir}", "{extra_args}"],
+    "args_template": [
+      "{eboot_elf}",
+      "-o",
+      "{output_dir}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/ps3recomp/build",
     "expected_output_binary": "{output_dir}/ps3_recomp",
     "prefer_distrobox": true,

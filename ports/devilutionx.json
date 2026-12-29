@@ -14,8 +14,15 @@
     "Port",
     "AppImage"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "fuse2"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "DIABDAT.MPQ Game File \u2014 Optional",
+    "label": "DIABDAT.MPQ Game File — Optional",
     "kind": "file",
     "extensions": [
       "mpq"

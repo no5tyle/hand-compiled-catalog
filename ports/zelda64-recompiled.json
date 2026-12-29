@@ -14,8 +14,16 @@
     "Recomp",
     "Vulkan"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "vulkan",
+      "sdl2"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Majora's Mask US 1.0 ROM (.z64) \u2014 Optional (or select in-app)",
+    "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
     "kind": "file",
     "extensions": [
       "z64",

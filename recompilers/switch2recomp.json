@@ -10,7 +10,27 @@
   "repo_url": "https://github.com/SwitchRECOMP-Dev/Switch2RECOMP",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": true,
-  "tags": ["Switch", "AArch64"],
+  "tags": [
+    "Switch",
+    "AArch64"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "python3",
+      "python3-pip",
+      "cmake",
+      "ninja",
+      "clang",
+      "lld"
+    ],
+    "runtime": [
+      "python3"
+    ],
+    "tools": [
+      "hactool"
+    ]
+  },
   "recompiler": {
     "command": "python3",
     "args_template": [

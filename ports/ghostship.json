@@ -13,8 +13,17 @@
     "N64",
     "Port"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "vulkan",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Super Mario 64 US ROM (.z64) \u2014 Optional (or select on first launch)",
+    "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
     "kind": "file",
     "extensions": [
       "z64",

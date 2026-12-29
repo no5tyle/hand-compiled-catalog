@@ -1,6 +1,526 @@
 {
-  "catalog_version": 2,
+  "catalog_version": 3,
   "repository": "https://github.com/no5tyle/hand-compiled-catalog",
+  "dependencies": {
+    "git": {
+      "label": "Git",
+      "kind": "system_package",
+      "probe": {
+        "binary": "git"
+      },
+      "packages": {
+        "fedora": [
+          "git"
+        ],
+        "arch": [
+          "git"
+        ],
+        "debian": [
+          "git"
+        ]
+      },
+      "diagnostic_patterns": [
+        "git: command not found",
+        "git: not found"
+      ]
+    },
+    "cmake": {
+      "label": "CMake",
+      "kind": "system_package",
+      "probe": {
+        "binary": "cmake"
+      },
+      "packages": {
+        "fedora": [
+          "cmake"
+        ],
+        "arch": [
+          "cmake"
+        ],
+        "debian": [
+          "cmake"
+        ]
+      },
+      "diagnostic_patterns": [
+        "cmake: command not found",
+        "cmake: not found"
+      ]
+    },
+    "ninja": {
+      "label": "Ninja Build",
+      "kind": "system_package",
+      "probe": {
+        "binary": "ninja"
+      },
+      "packages": {
+        "fedora": [
+          "ninja-build"
+        ],
+        "arch": [
+          "ninja"
+        ],
+        "debian": [
+          "ninja-build"
+        ]
+      },
+      "diagnostic_patterns": [
+        "ninja: command not found",
+        "CMAKE_MAKE_PROGRAM is not set"
+      ]
+    },
+    "make": {
+      "label": "GNU Make",
+      "kind": "system_package",
+      "probe": {
+        "binary": "make"
+      },
+      "packages": {
+        "fedora": [
+          "make"
+        ],
+        "arch": [
+          "make"
+        ],
+        "debian": [
+          "make"
+        ]
+      },
+      "diagnostic_patterns": [
+        "make: command not found",
+        "make: not found"
+      ]
+    },
+    "gcc": {
+      "label": "GCC / G++",
+      "kind": "system_package",
+      "probe": {
+        "binary": "g++"
+      },
+      "packages": {
+        "fedora": [
+          "gcc",
+          "gcc-c++"
+        ],
+        "arch": [
+          "gcc"
+        ],
+        "debian": [
+          "build-essential"
+        ]
+      },
+      "diagnostic_patterns": [
+        "g++: command not found",
+        "No CMAKE_CXX_COMPILER could be found"
+      ]
+    },
+    "clang": {
+      "label": "Clang / LLVM",
+      "kind": "system_package",
+      "probe": {
+        "binary": "clang++"
+      },
+      "packages": {
+        "fedora": [
+          "clang"
+        ],
+        "arch": [
+          "clang"
+        ],
+        "debian": [
+          "clang"
+        ]
+      },
+      "diagnostic_patterns": [
+        "clang: command not found",
+        "clang++: command not found"
+      ]
+    },
+    "lld": {
+      "label": "LLD Linker",
+      "kind": "system_package",
+      "probe": {
+        "binary": "ld.lld"
+      },
+      "packages": {
+        "fedora": [
+          "lld"
+        ],
+        "arch": [
+          "lld"
+        ],
+        "debian": [
+          "lld"
+        ]
+      },
+      "diagnostic_patterns": [
+        "ld.lld: not found",
+        "cannot find 'lld'",
+        "-fuse-ld=lld",
+        "invalid linker name in argument '-fuse-ld=lld'"
+      ]
+    },
+    "pkg-config": {
+      "label": "pkg-config",
+      "kind": "system_package",
+      "probe": {
+        "binary": "pkg-config"
+      },
+      "packages": {
+        "fedora": [
+          "pkgconf-pkg-config"
+        ],
+        "arch": [
+          "pkgconf"
+        ],
+        "debian": [
+          "pkg-config"
+        ]
+      },
+      "diagnostic_patterns": [
+        "pkg-config: command not found",
+        "Could NOT find PkgConfig"
+      ]
+    },
+    "python3": {
+      "label": "Python 3",
+      "kind": "system_package",
+      "probe": {
+        "binary": "python3"
+      },
+      "packages": {
+        "fedora": [
+          "python3"
+        ],
+        "arch": [
+          "python"
+        ],
+        "debian": [
+          "python3"
+        ]
+      },
+      "diagnostic_patterns": [
+        "python3: command not found",
+        "python3: not found"
+      ]
+    },
+    "python3-pip": {
+      "label": "Python pip",
+      "kind": "system_package",
+      "probe": {
+        "binary": "pip3"
+      },
+      "packages": {
+        "fedora": [
+          "python3-pip"
+        ],
+        "arch": [
+          "python-pip"
+        ],
+        "debian": [
+          "python3-pip"
+        ]
+      },
+      "diagnostic_patterns": [
+        "No module named pip",
+        "pip3: command not found"
+      ]
+    },
+    "rust": {
+      "label": "Rust & Cargo",
+      "kind": "system_package",
+      "probe": {
+        "binary": "cargo"
+      },
+      "packages": {
+        "fedora": [
+          "rust",
+          "cargo"
+        ],
+        "arch": [
+          "rust"
+        ],
+        "debian": [
+          "rustc",
+          "cargo"
+        ]
+      },
+      "diagnostic_patterns": [
+        "cargo: command not found",
+        "rustc: command not found"
+      ]
+    },
+    "sdl2": {
+      "label": "SDL2",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "sdl2",
+        "header": "SDL2/SDL.h"
+      },
+      "packages": {
+        "fedora": [
+          "SDL2-devel"
+        ],
+        "arch": [
+          "sdl2"
+        ],
+        "debian": [
+          "libsdl2-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "SDL2/SDL.h: No such file",
+        "libSDL2-2.0.so",
+        "Could NOT find SDL2"
+      ]
+    },
+    "sdl3": {
+      "label": "SDL3",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "sdl3",
+        "header": "SDL3/SDL.h",
+        "min_version": "3.2.0"
+      },
+      "packages": {
+        "fedora": [
+          "SDL3-devel"
+        ],
+        "arch": [
+          "sdl3"
+        ],
+        "debian": [
+          "libsdl3-dev"
+        ]
+      },
+      "min_container_base": {
+        "fedora": "42"
+      },
+      "diagnostic_patterns": [
+        "SDL3/SDL.h: No such file",
+        "libSDL3.so",
+        "Could NOT find SDL3"
+      ]
+    },
+    "vulkan": {
+      "label": "Vulkan Loader & Headers",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "vulkan",
+        "header": "vulkan/vulkan.h"
+      },
+      "packages": {
+        "fedora": [
+          "vulkan-loader-devel",
+          "vulkan-headers"
+        ],
+        "arch": [
+          "vulkan-icd-loader",
+          "vulkan-headers"
+        ],
+        "debian": [
+          "libvulkan-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "vulkan/vulkan.h: No such file",
+        "libvulkan.so.1",
+        "Could NOT find Vulkan"
+      ]
+    },
+    "vma": {
+      "label": "Vulkan Memory Allocator (VMA)",
+      "kind": "system_package",
+      "probe": {
+        "header": "vk_mem_alloc.h"
+      },
+      "packages": {
+        "fedora": [
+          "VulkanMemoryAllocator-devel"
+        ],
+        "arch": [
+          "vulkan-memory-allocator"
+        ],
+        "debian": [
+          "libvma-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "vk_mem_alloc.h: No such file",
+        "VulkanMemoryAllocator"
+      ]
+    },
+    "shaderc": {
+      "label": "Shaderc (GLSL/SPIR-V Compiler)",
+      "kind": "system_package",
+      "probe": {
+        "header": "shaderc/shaderc.h",
+        "link_lib": "shaderc"
+      },
+      "packages": {
+        "fedora": [
+          "libshaderc-devel"
+        ],
+        "arch": [
+          "shaderc"
+        ],
+        "debian": [
+          "libshaderc-dev"
+        ]
+      },
+      "shims": {
+        "fedora": {
+          "symlink_if_missing": {
+            "target": "libshaderc_shared.so",
+            "alias": "libshaderc.so"
+          }
+        }
+      },
+      "diagnostic_patterns": [
+        "shaderc/shaderc.h: No such file",
+        "cannot find -lshaderc",
+        "unable to find library -lshaderc",
+        "libshaderc"
+      ]
+    },
+    "opengl": {
+      "label": "OpenGL (Mesa)",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "gl"
+      },
+      "packages": {
+        "fedora": [
+          "mesa-libGL-devel"
+        ],
+        "arch": [
+          "mesa"
+        ],
+        "debian": [
+          "libgl-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "GL/gl.h: No such file",
+        "libGL.so.1"
+      ]
+    },
+    "zlib": {
+      "label": "zlib",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "zlib",
+        "header": "zlib.h"
+      },
+      "packages": {
+        "fedora": [
+          "zlib-ng-compat-devel"
+        ],
+        "arch": [
+          "zlib"
+        ],
+        "debian": [
+          "zlib1g-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "zlib.h: No such file",
+        "Could NOT find ZLIB"
+      ]
+    },
+    "system-fonts": {
+      "label": "System Fonts (Fontconfig + DejaVu)",
+      "kind": "system_package",
+      "probe": {
+        "fc_match": "sans-serif"
+      },
+      "packages": {
+        "fedora": [
+          "dejavu-sans-fonts",
+          "fontconfig"
+        ],
+        "arch": [
+          "ttf-dejavu",
+          "fontconfig"
+        ],
+        "debian": [
+          "fonts-dejavu-core",
+          "fontconfig"
+        ]
+      },
+      "diagnostic_patterns": [
+        "no usable system font substitute",
+        "Fontconfig error: Cannot load default config file"
+      ]
+    },
+    "flatpak": {
+      "label": "Flatpak Runtime",
+      "kind": "system_package",
+      "probe": {
+        "binary": "flatpak"
+      },
+      "packages": {
+        "fedora": [
+          "flatpak"
+        ],
+        "arch": [
+          "flatpak"
+        ],
+        "debian": [
+          "flatpak"
+        ]
+      },
+      "diagnostic_patterns": [
+        "flatpak: command not found",
+        "Failed to run flatpak"
+      ]
+    },
+    "fuse2": {
+      "label": "FUSE 2 (AppImage Support)",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "fuse"
+      },
+      "packages": {
+        "fedora": [
+          "fuse-libs"
+        ],
+        "arch": [
+          "fuse2"
+        ],
+        "debian": [
+          "libfuse2"
+        ]
+      },
+      "diagnostic_patterns": [
+        "libfuse.so.2",
+        "AppImages require FUSE to run"
+      ]
+    },
+    "hactool": {
+      "label": "hactool (Switch Content Extractor)",
+      "kind": "source_tool",
+      "probe": {
+        "binary": "hactool"
+      },
+      "source_build": {
+        "repo_url": "https://github.com/SciresM/hactool",
+        "build_requires": [
+          "git",
+          "gcc",
+          "make"
+        ],
+        "build_steps": [
+          "cp config.mk.template config.mk",
+          "make -j$(nproc)"
+        ],
+        "binary_name": "hactool"
+      },
+      "diagnostic_patterns": [
+        "hactool: command not found",
+        "hactool not found"
+      ]
+    }
+  },
   "recompilers": [
     {
       "schema_version": 1,
@@ -18,6 +538,23 @@
         "Switch",
         "AArch64"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "python3",
+          "python3-pip",
+          "cmake",
+          "ninja",
+          "clang",
+          "lld"
+        ],
+        "runtime": [
+          "python3"
+        ],
+        "tools": [
+          "hactool"
+        ]
+      },
       "recompiler": {
         "command": "python3",
         "args_template": [
@@ -84,6 +621,16 @@
         "PSP",
         "MIPS"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./psprecomp",
         "args_template": [
@@ -149,6 +696,16 @@
         "PS1",
         "MIPS"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./psxrecomp",
         "args_template": [
@@ -214,6 +771,16 @@
         "PS2",
         "MIPS R5900"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./ps2recomp",
         "args_template": [
@@ -268,6 +835,17 @@
         "PS3",
         "Cell PPU"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang",
+          "lld"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./ps3recomp",
         "args_template": [
@@ -333,6 +911,17 @@
         "PS4",
         "Experimental"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang",
+          "lld"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./ps4recomp",
         "args_template": [
@@ -398,6 +987,16 @@
         "N64",
         "MIPS"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./N64Recomp",
         "args_template": [
@@ -453,6 +1052,14 @@
         "Wii",
         "PowerPC"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "rust"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./gekko-recomp",
         "args_template": [
@@ -518,6 +1125,17 @@
         "Xbox 360",
         "PowerPC"
       ],
+      "dependencies": {
+        "build": [
+          "git",
+          "cmake",
+          "ninja",
+          "clang",
+          "lld"
+        ],
+        "runtime": [],
+        "tools": []
+      },
       "recompiler": {
         "command": "./XenonRecomp",
         "args_template": [
@@ -584,6 +1202,13 @@
         "Port",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "fuse2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "DIABDAT.MPQ Game File — Optional",
         "kind": "file",
@@ -618,6 +1243,14 @@
         "PS1",
         "Port"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
         "kind": "file",
@@ -655,6 +1288,14 @@
         "Port",
         "RPG"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "opengl",
+          "system-fonts"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Legend of Dragoon PS1 Discs Folder — Optional",
         "kind": "directory",
@@ -687,6 +1328,14 @@
         "PS1",
         "Port"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Tomb Raider Game Data Folder — Optional",
         "kind": "directory",
@@ -720,6 +1369,14 @@
         "Decomp",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "fuse2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
         "kind": "file",
@@ -755,6 +1412,15 @@
         "Port",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "vulkan",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -792,6 +1458,14 @@
         "Recomp",
         "Vulkan"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan",
+          "sdl2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -829,6 +1503,14 @@
         "Recomp",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "fuse2",
+          "vulkan"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -865,6 +1547,15 @@
         "N64",
         "Port"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "vulkan",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -902,6 +1593,14 @@
         "Recomp",
         "Vulkan"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan",
+          "sdl2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
         "kind": "file",
@@ -939,6 +1638,14 @@
         "Recomp",
         "Vulkan"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan",
+          "sdl2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -976,6 +1683,14 @@
         "Port",
         "FPS"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
         "kind": "file",
@@ -1013,6 +1728,14 @@
         "Port",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "fuse2",
+          "vulkan"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1050,6 +1773,14 @@
         "Port",
         "Co-op"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1086,6 +1817,15 @@
         "N64",
         "Port"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "vulkan",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1123,6 +1863,14 @@
         "Recomp",
         "Vulkan"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan",
+          "sdl2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -1160,6 +1908,15 @@
         "Port",
         "AppImage"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "vulkan",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1197,6 +1954,14 @@
         "Recomp",
         "Vulkan"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan",
+          "sdl2"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -1234,6 +1999,14 @@
         "Recomp",
         "Flatpak"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "flatpak",
+          "vulkan"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
         "kind": "directory",
@@ -1266,6 +2039,14 @@
         "Port",
         "Sega"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
         "kind": "file",
@@ -1302,6 +2083,14 @@
         "Decomp",
         "Port"
       ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "sdl2",
+          "opengl"
+        ],
+        "tools": []
+      },
       "asset_prompt": {
         "label": "Data.rsdk Game Asset File",
         "kind": "file",

@@ -10,10 +10,28 @@
   "repo_url": "https://github.com/RetroPortingToolKit/psxrecomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PS1", "MIPS"],
+  "tags": [
+    "PS1",
+    "MIPS"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "cmake",
+      "ninja",
+      "clang"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./psxrecomp",
-    "args_template": ["{psx_image}", "-o", "{output_dir}", "{extra_args}"],
+    "args_template": [
+      "{psx_image}",
+      "-o",
+      "{output_dir}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/psxrecomp/build",
     "expected_output_binary": "{output_dir}/psx_recomp",
     "prefer_distrobox": true,

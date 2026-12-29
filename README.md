@@ -76,6 +76,15 @@
 
 ---
 
+## Cross-Distro Dependency Registry (`dependencies.json`)
+
+Every port (`ports/*.json`) and recompiler (`recompilers/*.json`) must declare a `dependencies` object (`build`, `runtime`, `tools`) referencing canonical capability IDs from [`dependencies.json`](dependencies.json) — never raw `dnf` / `pacman` / `apt` commands in build scripts.
+
+- **Single source of truth:** Per-distro package mappings (`fedora`, `arch`, `debian`), verification probes (`pkg-config`, headers, linker libs, `fc-match`), distro shims (such as Fedora's `libshaderc_shared.so` → `libshaderc.so`), and source-built helper tools (such as `hactool`) live centrally in [`dependencies.json`](dependencies.json).
+- **CI-enforced:** `scripts/build-catalog.mjs --check` rejects unknown dependency IDs, missing `dependencies` blocks, and raw package-manager invocations. `.github/workflows/verify-deps.yml` installs and probes every declared package and shim inside clean `fedora:42` and `archlinux:latest` containers.
+
+---
+
 ## Community Performance Reports (`reports/` → `scores.json`)
 
 Each port's hardware and Linux distro benchmarks live in `reports/<port_id>.json` and are aggregated by `node scripts/build-catalog.mjs` into `scores.json` + the [Hand Compiled DB Web Portal](https://no5tyle.github.io/hand-compiled-catalog/).

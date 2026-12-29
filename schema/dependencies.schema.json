@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/dependencies.schema.json",
+  "title": "Hand Compiled Cross-Distro Dependency Registry",
+  "type": "object",
+  "required": ["schema_version", "dependencies"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "dependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9-]{1,40}$": {
+          "type": "object",
+          "required": ["label", "kind", "probe"],
+          "additionalProperties": false,
+          "properties": {
+            "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+            "kind": { "type": "string", "enum": ["system_package", "source_tool"] },
+            "probe": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "binary": { "type": "string", "minLength": 1 },
+                "pkg_config": { "type": "string", "minLength": 1 },
+                "min_version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$" },
+                "header": { "type": "string", "minLength": 1 },
+                "link_lib": { "type": "string", "minLength": 1 },
+                "fc_match": { "type": "string", "minLength": 1 }
+              }
+            },
+            "packages": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fedora": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "arch": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "debian": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              }
+            },
+            "min_container_base": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            },
+            "shims": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "symlink_if_missing": {
+                    "type": "object",
+                    "required": ["target", "alias"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "target": { "type": "string", "minLength": 1 },
+                      "alias": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              }
+            },
+            "source_build": {
+              "type": "object",
+              "required": ["repo_url", "build_requires", "build_steps", "binary_name"],
+              "additionalProperties": false,
+              "properties": {
+                "repo_url": {
+                  "type": "string",
+                  "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+                },
+                "build_requires": { "type": "array", "items": { "type": "string" } },
+                "build_steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                "binary_name": { "type": "string", "minLength": 1 }
+              }
+            },
+            "diagnostic_patterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 2 }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

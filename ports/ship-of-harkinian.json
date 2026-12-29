@@ -14,8 +14,16 @@
     "Port",
     "AppImage"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "fuse2",
+      "vulkan"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Ocarina of Time ROM (.z64) \u2014 Optional (or select on first launch)",
+    "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
     "kind": "file",
     "extensions": [
       "z64",

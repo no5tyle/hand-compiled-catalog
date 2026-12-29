@@ -1,12 +1,9 @@
-## Recompiler Submission
+## Summary
+<!-- Describe the port, recompiler, dependency, or performance report change. -->
 
-- **Project Name:**
-- **Target Console:**
-- **Upstream Repository URL:**
-- **Upstream License:**
-
-### Checklist
-- [ ] Added or updated `recompilers/<id>.json` matching `schema/recompiler.schema.json`
-- [ ] Ran `node scripts/build-catalog.mjs` and committed the updated `catalog.json`
-- [ ] Verified build & CLI flags on Linux (or inside Distrobox)
-- [ ] No binaries, ROMs, keys, or remote shell pipes included
+## Dependency & Catalog Checklist
+- [ ] All build, runtime, and helper-tool dependencies are declared in the entry's `dependencies` object (`build`, `runtime`, `tools`).
+- [ ] Every capability ID referenced exists in [`dependencies.json`](dependencies.json) (no raw `dnf`/`pacman`/`apt`/`sudo` calls inside `build_steps` or `post_install_commands`).
+- [ ] If adding a new dependency to `dependencies.json`, per-distro packages (`fedora`, `arch`, `debian`), a verification `probe`, and any distro shims (e.g. `libshaderc_shared.so`) are included.
+- [ ] Ran `node scripts/build-catalog.mjs` and committed the updated `catalog.json` / `scores.json`.
+- [ ] No copyrighted ROMs, BIOS files, encryption keys, or compiled binaries are included.

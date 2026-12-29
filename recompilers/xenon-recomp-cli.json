@@ -10,10 +10,28 @@
   "repo_url": "https://github.com/hedge-dev/XenonRecomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": true,
-  "tags": ["Xbox 360", "PowerPC"],
+  "tags": [
+    "Xbox 360",
+    "PowerPC"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "cmake",
+      "ninja",
+      "clang",
+      "lld"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./XenonRecomp",
-    "args_template": ["{toml_config}", "{ppc_context_header}", "{extra_args}"],
+    "args_template": [
+      "{toml_config}",
+      "{ppc_context_header}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/build",
     "expected_output_binary": null,
     "prefer_distrobox": true,

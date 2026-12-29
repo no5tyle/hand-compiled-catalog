@@ -19,7 +19,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate manifests, report ingestion parser, and verify catalog/scores sync
+      - name: Validate dependencies, manifests, report ingestion parser, and verify catalog/scores sync
         run: |
+          node scripts/verify-deps-container.mjs --self-test
           node scripts/ingest-issue-report.mjs --self-test
           node scripts/build-catalog.mjs --check

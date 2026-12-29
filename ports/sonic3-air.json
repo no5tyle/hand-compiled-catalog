@@ -13,6 +13,14 @@
     "Port",
     "Sega"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
     "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
     "kind": "file",

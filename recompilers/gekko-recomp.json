@@ -10,10 +10,27 @@
   "repo_url": "https://github.com/Producdevity/gekko-recomp",
   "mode": "cli_recompiler",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["GameCube", "Wii", "PowerPC"],
+  "tags": [
+    "GameCube",
+    "Wii",
+    "PowerPC"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "rust"
+    ],
+    "runtime": [],
+    "tools": []
+  },
   "recompiler": {
     "command": "./gekko-recomp",
-    "args_template": ["{dol_or_iso}", "-o", "{output_dir}", "{extra_args}"],
+    "args_template": [
+      "{dol_or_iso}",
+      "-o",
+      "{output_dir}",
+      "{extra_args}"
+    ],
     "working_dir": "~/.local/share/hand-compiled/tools/gekko-recomp/target/release",
     "expected_output_binary": "{output_dir}/gekko_recomp",
     "prefer_distrobox": true,

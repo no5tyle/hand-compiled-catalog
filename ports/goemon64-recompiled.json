@@ -14,8 +14,16 @@
     "Recomp",
     "Vulkan"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "vulkan",
+      "sdl2"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Mystical Ninja Starring Goemon ROM (.z64) \u2014 Optional",
+    "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
     "kind": "file",
     "extensions": [
       "z64",

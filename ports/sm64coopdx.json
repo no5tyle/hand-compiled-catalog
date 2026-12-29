@@ -14,8 +14,16 @@
     "Port",
     "Co-op"
   ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "opengl"
+    ],
+    "tools": []
+  },
   "asset_prompt": {
-    "label": "Super Mario 64 US ROM (baserom.us.z64) \u2014 Optional (or select on first launch)",
+    "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
     "kind": "file",
     "extensions": [
       "z64",
