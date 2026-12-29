@@ -29,6 +29,10 @@
       "type": "string",
       "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
     },
+    "cover_art": {
+      "type": ["string", "null"],
+      "pattern": "^https://.+"
+    },
     "requires_mmap_min_addr_zero": { "type": "boolean" },
     "tags": { "type": "array", "items": { "type": "string" } },
     "asset_prompt": {

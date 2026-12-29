@@ -7,12 +7,21 @@
   "author": "DinosaurPlanetRecomp",
   "description": "Static recompilation of Rare's unreleased N64 Dinosaur Planet prototype powered by N64Recomp and RT64, shipped as a portable Linux x64 AppImage.",
   "repo_url": "https://github.com/DinosaurPlanetRecomp/dino-recomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Dinosaur%20Planet%20%28USA%29%20%28Proto%29%20%282000-12-01%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Recomp", "AppImage"],
+  "tags": [
+    "N64",
+    "Recomp",
+    "AppImage"
+  ],
   "asset_prompt": {
-    "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
+    "label": "Dinosaur Planet ROM (.z64) \u2014 Optional (or select in-app)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Select your Dinosaur Planet ROM now or during first launch."

@@ -7,12 +7,21 @@
   "author": "sonicdcer",
   "description": "Static recompilation of Star Fox 64 built with N64Recomp and RT64 featuring native widescreen, high framerate, and full controller support.",
   "repo_url": "https://github.com/sonicdcer/Starfox64Recomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Recomp", "Vulkan"],
+  "tags": [
+    "N64",
+    "Recomp",
+    "Vulkan"
+  ],
   "asset_prompt": {
-    "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
+    "label": "Star Fox 64 US 1.1 ROM (.z64) \u2014 Optional (or select in-app)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Provide your legally dumped Star Fox 64 US 1.1 ROM now or during first launch."

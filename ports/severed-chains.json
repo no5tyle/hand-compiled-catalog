@@ -7,10 +7,15 @@
   "author": "Legend-of-Dragoon-Modding",
   "description": "Native reverse-engineered engine port of PS1 RPG The Legend of Dragoon with instant loading, 60 FPS, widescreen, modding, and dedicated Steam Deck support.",
   "repo_url": "https://github.com/Legend-of-Dragoon-Modding/Severed-Chains",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Legend%20of%20Dragoon%2C%20The%20%28Europe%29%20%28Disc%201%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PS1", "Port", "RPG"],
+  "tags": [
+    "PS1",
+    "Port",
+    "RPG"
+  ],
   "asset_prompt": {
-    "label": "Legend of Dragoon PS1 Discs Folder — Optional",
+    "label": "Legend of Dragoon PS1 Discs Folder \u2014 Optional",
     "kind": "directory",
     "extensions": [],
     "target_filename": null,

@@ -7,12 +7,18 @@
   "author": "RSDKModding",
   "description": "Native Linux open-source decompilation of the RSDKv5 Retro Engine powering Sonic Mania with native performance, bug fixes, and built-in mod support.",
   "repo_url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation",
+  "cover_art": "https://cdn.cloudflare.steamstatic.com/steam/apps/584400/library_600x900_2x.jpg",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["Decomp", "Port"],
+  "tags": [
+    "Decomp",
+    "Port"
+  ],
   "asset_prompt": {
     "label": "Data.rsdk Game Asset File",
     "kind": "file",
-    "extensions": ["rsdk"],
+    "extensions": [
+      "rsdk"
+    ],
     "target_filename": "Data.rsdk",
     "required": false,
     "help_text": "Copy Data.rsdk from your legally owned PC or console copy of Sonic Mania."

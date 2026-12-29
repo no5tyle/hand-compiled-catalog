@@ -7,12 +7,20 @@
   "author": "OpenDriver2",
   "description": "Native Linux open-source reverse-engineered PC port of PlayStation 1 classic Driver 2 with widescreen, draw distance boosts, and analog controller support.",
   "repo_url": "https://github.com/OpenDriver2/REDRIVER2",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Driver%202%20%28USA%29%20%28Disc%201%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PS1", "Port"],
+  "tags": [
+    "PS1",
+    "Port"
+  ],
   "asset_prompt": {
-    "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
+    "label": "Driver 2 PS1 Disc Image (.bin/.iso) \u2014 Optional",
     "kind": "file",
-    "extensions": ["bin", "iso", "cue"],
+    "extensions": [
+      "bin",
+      "iso",
+      "cue"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Extract or point REDRIVER2 at your legally dumped Driver 2 PS1 disc files."

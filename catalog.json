@@ -577,6 +577,7 @@
       "author": "diasurgical",
       "description": "Open-source native Linux AppImage port of Diablo and Hellfire with full gamepad controls, widescreen, high framerate, shared stash, and multiplayer.",
       "repo_url": "https://github.com/diasurgical/devilutionX",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Diablo%20%28USA%29%20%28En%2CFr%2CDe%2CSv%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "PS1",
@@ -611,6 +612,7 @@
       "author": "OpenDriver2",
       "description": "Native Linux open-source reverse-engineered PC port of PlayStation 1 classic Driver 2 with widescreen, draw distance boosts, and analog controller support.",
       "repo_url": "https://github.com/OpenDriver2/REDRIVER2",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Driver%202%20%28USA%29%20%28Disc%201%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "PS1",
@@ -646,6 +648,7 @@
       "author": "Legend-of-Dragoon-Modding",
       "description": "Native reverse-engineered engine port of PS1 RPG The Legend of Dragoon with instant loading, 60 FPS, widescreen, modding, and dedicated Steam Deck support.",
       "repo_url": "https://github.com/Legend-of-Dragoon-Modding/Severed-Chains",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Legend%20of%20Dragoon%2C%20The%20%28Europe%29%20%28Disc%201%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "PS1",
@@ -678,6 +681,7 @@
       "author": "LostArtefacts",
       "description": "Polished open-source native Linux engine port of Tomb Raider I & II (formerly TR1X/TR2X) with 60 FPS, widescreen, controller support, and quality-of-life fixes.",
       "repo_url": "https://github.com/LostArtefacts/TRX",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Tomb%20Raider%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "PS1",
@@ -709,6 +713,7 @@
       "author": "open-goal",
       "description": "Full native x86-64 decompilation & recompilation of the PS2 Jak and Daxter series with 60–144+ FPS, native widescreen, texture packs, and Steam Deck support.",
       "repo_url": "https://github.com/open-goal/launcher",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_2/master/Named_Boxarts/Jak%20and%20Daxter%20-%20The%20Precursor%20Legacy%20%28USA%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "PS2",
@@ -743,6 +748,7 @@
       "author": "HarbourMasters",
       "description": "Native Linux port of Majora's Mask from HarbourMasters with widescreen, uncapped framerate, enhancements, and handheld controller support.",
       "repo_url": "https://github.com/HarbourMasters/2ship2harkinian",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -779,6 +785,7 @@
       "author": "BanjoRecomp",
       "description": "Static recompilation of Banjo-Kazooie with RT64 Vulkan rendering, native widescreen, high framerate, and Steam Deck controller support.",
       "repo_url": "https://github.com/BanjoRecomp/BanjoRecomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Banjo-Kazooie%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -815,6 +822,7 @@
       "author": "DinosaurPlanetRecomp",
       "description": "Static recompilation of Rare's unreleased N64 Dinosaur Planet prototype powered by N64Recomp and RT64, shipped as a portable Linux x64 AppImage.",
       "repo_url": "https://github.com/DinosaurPlanetRecomp/dino-recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Dinosaur%20Planet%20%28USA%29%20%28Proto%29%20%282000-12-01%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -851,6 +859,7 @@
       "author": "HarbourMasters",
       "description": "HarbourMasters native Linux port of Super Mario 64 built on libultraship with modern renderer, enhancements, widescreen, and Steam Deck friendly UI.",
       "repo_url": "https://github.com/HarbourMasters/Ghostship",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -886,6 +895,7 @@
       "author": "klorfmorf",
       "description": "Static recompilation of Mystical Ninja Starring Goemon powered by N64Recomp and RT64 with native Linux x64 support.",
       "repo_url": "https://github.com/klorfmorf/Goemon64Recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mystical%20Ninja%20Starring%20Goemon%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -922,6 +932,7 @@
       "author": "sonicdcer",
       "description": "Static recompilation of Mario Kart 64 built on N64Recomp and RT64 with native widescreen, high framerate, instant loading, and modern controller support.",
       "repo_url": "https://github.com/sonicdcer/MarioKart64Recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -958,6 +969,7 @@
       "author": "fgsfdsfgs",
       "description": "Widely acclaimed native C port of Rare's Perfect Dark with unlocked framerates, widescreen, modern dual-analog and mouse/keyboard controls, and mod support.",
       "repo_url": "https://github.com/fgsfdsfgs/perfect_dark",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Perfect%20Dark%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -994,6 +1006,7 @@
       "author": "HarbourMasters",
       "description": "Native Linux AppImage port of Ocarina of Time with widescreen, 60+ FPS, gyro/dual-analog camera, randomizer, and HD texture support.",
       "repo_url": "https://github.com/HarbourMasters/Shipwright",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Ocarina%20of%20Time%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1030,6 +1043,7 @@
       "author": "coop-deluxe",
       "description": "Feature-rich native Linux port of Super Mario 64 with online co-op, Lua modding, widescreen, high framerate, and built-in Steam Deck controller support.",
       "repo_url": "https://github.com/coop-deluxe/sm64coopdx",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1066,6 +1080,7 @@
       "author": "HarbourMasters",
       "description": "Native Linux port of Mario Kart 64 with widescreen, modern controller support, custom tracks, and high-refresh gameplay.",
       "repo_url": "https://github.com/HarbourMasters/SpaghettiKart",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1101,6 +1116,7 @@
       "author": "sonicdcer",
       "description": "Static recompilation of Star Fox 64 built with N64Recomp and RT64 featuring native widescreen, high framerate, and full controller support.",
       "repo_url": "https://github.com/sonicdcer/Starfox64Recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1137,6 +1153,7 @@
       "author": "HarbourMasters",
       "description": "Native Linux port of Star Fox 64 featuring widescreen, high framerate, remappable controls, and Steam Deck handheld readiness.",
       "repo_url": "https://github.com/HarbourMasters/Starship",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1173,6 +1190,7 @@
       "author": "Zelda64Recomp",
       "description": "Static recompilation of Majora's Mask using N64Recomp and RT64 with native widescreen, high framerate, dual-analog camera, and mod support.",
       "repo_url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "N64",
@@ -1209,6 +1227,7 @@
       "author": "hedge-dev",
       "description": "Xbox 360 static recompilation of Sonic Unleashed built with XenonRecomp & XenosRecomp. Distributed officially on Linux as a Flatpak bundle.",
       "repo_url": "https://github.com/hedge-dev/UnleashedRecomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Sonic%20Unleashed%20%28USA%29.png",
       "requires_mmap_min_addr_zero": true,
       "tags": [
         "Xbox 360",
@@ -1241,6 +1260,7 @@
       "author": "Eukaryot",
       "description": "Celebrated native Linux widescreen remaster and engine port of Sonic 3 & Knuckles with 60 FPS, Drop Dash, modding, and full Steam Deck controller support.",
       "repo_url": "https://github.com/Eukaryot/sonic3air",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Sonic%20_%20Knuckles%20%2B%20Sonic%20The%20Hedgehog%203%20%28USA%29.png",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "Port",
@@ -1276,6 +1296,7 @@
       "author": "RSDKModding",
       "description": "Native Linux open-source decompilation of the RSDKv5 Retro Engine powering Sonic Mania with native performance, bug fixes, and built-in mod support.",
       "repo_url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation",
+      "cover_art": "https://cdn.cloudflare.steamstatic.com/steam/apps/584400/library_600x900_2x.jpg",
       "requires_mmap_min_addr_zero": false,
       "tags": [
         "Decomp",

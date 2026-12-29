@@ -7,10 +7,15 @@
   "author": "hedge-dev",
   "description": "Xbox 360 static recompilation of Sonic Unleashed built with XenonRecomp & XenosRecomp. Distributed officially on Linux as a Flatpak bundle.",
   "repo_url": "https://github.com/hedge-dev/UnleashedRecomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Wii/master/Named_Boxarts/Sonic%20Unleashed%20%28USA%29.png",
   "requires_mmap_min_addr_zero": true,
-  "tags": ["Xbox 360", "Recomp", "Flatpak"],
+  "tags": [
+    "Xbox 360",
+    "Recomp",
+    "Flatpak"
+  ],
   "asset_prompt": {
-    "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
+    "label": "Xbox 360 Game Dump Directory \u2014 Optional (installed via first-run wizard)",
     "kind": "directory",
     "extensions": [],
     "target_filename": null,

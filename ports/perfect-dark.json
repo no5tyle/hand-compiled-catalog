@@ -7,12 +7,21 @@
   "author": "fgsfdsfgs",
   "description": "Widely acclaimed native C port of Rare's Perfect Dark with unlocked framerates, widescreen, modern dual-analog and mouse/keyboard controls, and mod support.",
   "repo_url": "https://github.com/fgsfdsfgs/perfect_dark",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Perfect%20Dark%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Port", "FPS"],
+  "tags": [
+    "N64",
+    "Port",
+    "FPS"
+  ],
   "asset_prompt": {
     "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": "data/pd.ntsc-final.z64",
     "required": false,
     "help_text": "Place your legally dumped NTSC v1.1 ROM into data/pd.ntsc-final.z64."

@@ -7,12 +7,21 @@
   "author": "BanjoRecomp",
   "description": "Static recompilation of Banjo-Kazooie with RT64 Vulkan rendering, native widescreen, high framerate, and Steam Deck controller support.",
   "repo_url": "https://github.com/BanjoRecomp/BanjoRecomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Banjo-Kazooie%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Recomp", "Vulkan"],
+  "tags": [
+    "N64",
+    "Recomp",
+    "Vulkan"
+  ],
   "asset_prompt": {
-    "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
+    "label": "Banjo-Kazooie US 1.0 ROM (.z64) \u2014 Optional (or select in-app)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Supply your legally dumped Banjo-Kazooie ROM here or inside the port's first-run prompt."

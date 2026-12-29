@@ -7,12 +7,19 @@
   "author": "diasurgical",
   "description": "Open-source native Linux AppImage port of Diablo and Hellfire with full gamepad controls, widescreen, high framerate, shared stash, and multiplayer.",
   "repo_url": "https://github.com/diasurgical/devilutionX",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Diablo%20%28USA%29%20%28En%2CFr%2CDe%2CSv%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PS1", "Port", "AppImage"],
+  "tags": [
+    "PS1",
+    "Port",
+    "AppImage"
+  ],
   "asset_prompt": {
-    "label": "DIABDAT.MPQ Game File — Optional",
+    "label": "DIABDAT.MPQ Game File \u2014 Optional",
     "kind": "file",
-    "extensions": ["mpq"],
+    "extensions": [
+      "mpq"
+    ],
     "target_filename": "diabdat.mpq",
     "required": false,
     "help_text": "Supply DIABDAT.MPQ from your legally owned copy of Diablo (or GOG/CD release)."

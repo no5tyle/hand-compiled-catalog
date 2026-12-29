@@ -7,12 +7,21 @@
   "author": "Zelda64Recomp",
   "description": "Static recompilation of Majora's Mask using N64Recomp and RT64 with native widescreen, high framerate, dual-analog camera, and mod support.",
   "repo_url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Recomp", "Vulkan"],
+  "tags": [
+    "N64",
+    "Recomp",
+    "Vulkan"
+  ],
   "asset_prompt": {
-    "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
+    "label": "Majora's Mask US 1.0 ROM (.z64) \u2014 Optional (or select in-app)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "You can select your legally dumped US 1.0 ROM now or via Zelda 64: Recompiled's built-in first-run selector."

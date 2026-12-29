@@ -87,6 +87,13 @@ function validateRecompiler(entry, filename) {
   if (typeof entry.repo_url !== "string" || !SAFE_REPO_REGEX.test(entry.repo_url)) {
     err("repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL");
   }
+  if (
+    entry.cover_art !== undefined &&
+    entry.cover_art !== null &&
+    (typeof entry.cover_art !== "string" || !entry.cover_art.startsWith("https://"))
+  ) {
+    err("cover_art must be an https:// URL or null");
+  }
   if (entry.mode !== "cli_recompiler") {
     err("mode must be 'cli_recompiler'");
   }
@@ -189,6 +196,13 @@ function validatePort(entry, filename) {
   }
   if (typeof entry.repo_url !== "string" || !SAFE_REPO_REGEX.test(entry.repo_url)) {
     err("repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL");
+  }
+  if (
+    entry.cover_art !== undefined &&
+    entry.cover_art !== null &&
+    (typeof entry.cover_art !== "string" || !entry.cover_art.startsWith("https://"))
+  ) {
+    err("cover_art must be an https:// URL or null");
   }
 
   const inst = entry.install;

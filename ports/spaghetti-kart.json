@@ -7,12 +7,20 @@
   "author": "HarbourMasters",
   "description": "Native Linux port of Mario Kart 64 with widescreen, modern controller support, custom tracks, and high-refresh gameplay.",
   "repo_url": "https://github.com/HarbourMasters/SpaghettiKart",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Port"],
+  "tags": [
+    "N64",
+    "Port"
+  ],
   "asset_prompt": {
-    "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
+    "label": "Mario Kart 64 US ROM (.z64) \u2014 Optional (or select on first launch)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Provide your legally dumped Mario Kart 64 US ROM to generate assets on first launch."

@@ -7,12 +7,21 @@
   "author": "HarbourMasters",
   "description": "Native Linux port of Majora's Mask from HarbourMasters with widescreen, uncapped framerate, enhancements, and handheld controller support.",
   "repo_url": "https://github.com/HarbourMasters/2ship2harkinian",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Port", "AppImage"],
+  "tags": [
+    "N64",
+    "Port",
+    "AppImage"
+  ],
   "asset_prompt": {
-    "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
+    "label": "Majora's Mask ROM (.z64) \u2014 Optional (or select on first launch)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Assets are extracted automatically from your legally dumped ROM on first launch."

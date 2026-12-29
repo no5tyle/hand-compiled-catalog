@@ -7,12 +7,21 @@
   "author": "sonicdcer",
   "description": "Static recompilation of Mario Kart 64 built on N64Recomp and RT64 with native widescreen, high framerate, instant loading, and modern controller support.",
   "repo_url": "https://github.com/sonicdcer/MarioKart64Recomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["N64", "Recomp", "Vulkan"],
+  "tags": [
+    "N64",
+    "Recomp",
+    "Vulkan"
+  ],
   "asset_prompt": {
-    "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
+    "label": "Mario Kart 64 US ROM (.z64) \u2014 Optional (or select in-app)",
     "kind": "file",
-    "extensions": ["z64", "n64", "v64"],
+    "extensions": [
+      "z64",
+      "n64",
+      "v64"
+    ],
     "target_filename": null,
     "required": false,
     "help_text": "Supply your legally dumped Mario Kart 64 US ROM now or via the built-in first-run selector."

@@ -7,12 +7,20 @@
   "author": "Eukaryot",
   "description": "Celebrated native Linux widescreen remaster and engine port of Sonic 3 & Knuckles with 60 FPS, Drop Dash, modding, and full Steam Deck controller support.",
   "repo_url": "https://github.com/Eukaryot/sonic3air",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Sonic%20_%20Knuckles%20%2B%20Sonic%20The%20Hedgehog%203%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["Port", "Sega"],
+  "tags": [
+    "Port",
+    "Sega"
+  ],
   "asset_prompt": {
     "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
     "kind": "file",
-    "extensions": ["bin", "md", "gen"],
+    "extensions": [
+      "bin",
+      "md",
+      "gen"
+    ],
     "target_filename": "Sonic_Knuckles_wSonic3.bin",
     "required": false,
     "help_text": "Supply your legally owned Sonic 3 & Knuckles ROM (e.g. from Sega Mega Drive & Genesis Classics)."

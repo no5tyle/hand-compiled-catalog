@@ -7,10 +7,14 @@
   "author": "LostArtefacts",
   "description": "Polished open-source native Linux engine port of Tomb Raider I & II (formerly TR1X/TR2X) with 60 FPS, widescreen, controller support, and quality-of-life fixes.",
   "repo_url": "https://github.com/LostArtefacts/TRX",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Tomb%20Raider%20%28USA%29.png",
   "requires_mmap_min_addr_zero": false,
-  "tags": ["PS1", "Port"],
+  "tags": [
+    "PS1",
+    "Port"
+  ],
   "asset_prompt": {
-    "label": "Tomb Raider Game Data Folder — Optional",
+    "label": "Tomb Raider Game Data Folder \u2014 Optional",
     "kind": "directory",
     "extensions": [],
     "target_filename": null,
