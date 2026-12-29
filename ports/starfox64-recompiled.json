@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "starfox64-recompiled",
+  "name": "Star Fox 64: Recompiled",
+  "game_title": "Star Fox 64",
+  "platform": "N64",
+  "author": "sonicdcer",
+  "description": "Static recompilation of Star Fox 64 built with N64Recomp and RT64 featuring native widescreen, high framerate, and full controller support.",
+  "repo_url": "https://github.com/sonicdcer/Starfox64Recomp",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Recomp", "Vulkan"],
+  "asset_prompt": {
+    "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Provide your legally dumped Star Fox 64 US 1.1 ROM now or during first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux-X64-Release\\.zip$",
+    "binary_hint": "Starfox64Recompiled",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

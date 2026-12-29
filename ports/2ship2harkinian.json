@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "2ship2harkinian",
+  "name": "2Ship2Harkinian",
+  "game_title": "The Legend of Zelda: Majora's Mask",
+  "platform": "N64",
+  "author": "HarbourMasters",
+  "description": "Native Linux port of Majora's Mask from HarbourMasters with widescreen, uncapped framerate, enhancements, and handheld controller support.",
+  "repo_url": "https://github.com/HarbourMasters/2ship2harkinian",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port", "AppImage"],
+  "asset_prompt": {
+    "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Assets are extracted automatically from your legally dumped ROM on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux\\.zip$",
+    "binary_hint": "2ship.appimage",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

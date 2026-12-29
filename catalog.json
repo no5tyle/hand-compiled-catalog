@@ -1,5 +1,5 @@
 {
-  "catalog_version": 1,
+  "catalog_version": 2,
   "repository": "https://github.com/no5tyle/hand-compiled-catalog",
   "recompilers": [
     {
@@ -564,6 +564,327 @@
           "check_binary": "build/XenonRecomp",
           "post_install_commands": []
         }
+      }
+    }
+  ],
+  "ports": [
+    {
+      "schema_version": 1,
+      "id": "2ship2harkinian",
+      "name": "2Ship2Harkinian",
+      "game_title": "The Legend of Zelda: Majora's Mask",
+      "platform": "N64",
+      "author": "HarbourMasters",
+      "description": "Native Linux port of Majora's Mask from HarbourMasters with widescreen, uncapped framerate, enhancements, and handheld controller support.",
+      "repo_url": "https://github.com/HarbourMasters/2ship2harkinian",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Assets are extracted automatically from your legally dumped ROM on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "2ship.appimage",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "banjo-recompiled",
+      "name": "Banjo: Recompiled",
+      "game_title": "Banjo-Kazooie",
+      "platform": "N64",
+      "author": "BanjoRecomp",
+      "description": "Static recompilation of Banjo-Kazooie with RT64 Vulkan rendering, native widescreen, high framerate, and Steam Deck controller support.",
+      "repo_url": "https://github.com/BanjoRecomp/BanjoRecomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "Vulkan"
+      ],
+      "asset_prompt": {
+        "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Supply your legally dumped Banjo-Kazooie ROM here or inside the port's first-run prompt."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64\\.tar\\.gz$",
+        "binary_hint": "BanjoRecompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "goemon64-recompiled",
+      "name": "Goemon 64: Recompiled",
+      "game_title": "Mystical Ninja Starring Goemon",
+      "platform": "N64",
+      "author": "klorfmorf",
+      "description": "Static recompilation of Mystical Ninja Starring Goemon powered by N64Recomp and RT64 with native Linux x64 support.",
+      "repo_url": "https://github.com/klorfmorf/Goemon64Recomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "Vulkan"
+      ],
+      "asset_prompt": {
+        "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Provide your legally dumped ROM now or via the port's built-in selector."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "Goemon64Recompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ship-of-harkinian",
+      "name": "Ship of Harkinian",
+      "game_title": "The Legend of Zelda: Ocarina of Time",
+      "platform": "N64",
+      "author": "HarbourMasters",
+      "description": "Native Linux AppImage port of Ocarina of Time with widescreen, 60+ FPS, gyro/dual-analog camera, randomizer, and HD texture support.",
+      "repo_url": "https://github.com/HarbourMasters/Shipwright",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Ship of Harkinian extracts assets automatically from your legally dumped ROM on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "\\.appimage$",
+        "binary_hint": "soh.appimage",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "spaghetti-kart",
+      "name": "SpaghettiKart",
+      "game_title": "Mario Kart 64",
+      "platform": "N64",
+      "author": "HarbourMasters",
+      "description": "Native Linux port of Mario Kart 64 with widescreen, modern controller support, custom tracks, and high-refresh gameplay.",
+      "repo_url": "https://github.com/HarbourMasters/SpaghettiKart",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port"
+      ],
+      "asset_prompt": {
+        "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Provide your legally dumped Mario Kart 64 US ROM to generate assets on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "linux\\.zip$",
+        "binary_hint": "Spaghettify",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "starfox64-recompiled",
+      "name": "Star Fox 64: Recompiled",
+      "game_title": "Star Fox 64",
+      "platform": "N64",
+      "author": "sonicdcer",
+      "description": "Static recompilation of Star Fox 64 built with N64Recomp and RT64 featuring native widescreen, high framerate, and full controller support.",
+      "repo_url": "https://github.com/sonicdcer/Starfox64Recomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "Vulkan"
+      ],
+      "asset_prompt": {
+        "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Provide your legally dumped Star Fox 64 US 1.1 ROM now or during first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "Starfox64Recompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "starship",
+      "name": "Starship",
+      "game_title": "Star Fox 64",
+      "platform": "N64",
+      "author": "HarbourMasters",
+      "description": "Native Linux port of Star Fox 64 featuring widescreen, high framerate, remappable controls, and Steam Deck handheld readiness.",
+      "repo_url": "https://github.com/HarbourMasters/Starship",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Place or select your legally dumped Star Fox 64 ROM to extract assets on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "Starship.appimage",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "zelda64-recompiled",
+      "name": "Zelda 64: Recompiled",
+      "game_title": "The Legend of Zelda: Majora's Mask",
+      "platform": "N64",
+      "author": "Zelda64Recomp",
+      "description": "Static recompilation of Majora's Mask using N64Recomp and RT64 with native widescreen, high framerate, dual-analog camera, and mod support.",
+      "repo_url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "Vulkan"
+      ],
+      "asset_prompt": {
+        "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "You can select your legally dumped US 1.0 ROM now or via Zelda 64: Recompiled's built-in first-run selector."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64\\.zip$",
+        "binary_hint": "Zelda64Recompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "unleashed-recompiled",
+      "name": "Unleashed Recompiled",
+      "game_title": "Sonic Unleashed",
+      "platform": "Xbox 360",
+      "author": "hedge-dev",
+      "description": "Xbox 360 static recompilation of Sonic Unleashed built with XenonRecomp & XenosRecomp. Distributed officially on Linux as a Flatpak bundle.",
+      "repo_url": "https://github.com/hedge-dev/UnleashedRecomp",
+      "requires_mmap_min_addr_zero": true,
+      "tags": [
+        "Xbox 360",
+        "Recomp",
+        "Flatpak"
+      ],
+      "asset_prompt": {
+        "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
+        "kind": "directory",
+        "extensions": [],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Unleashed Recompiled includes an interactive installer wizard on first launch to import your Xbox 360 ISO/files, Title Update, and DLC."
+      },
+      "install": {
+        "strategy": "github_release_flatpak",
+        "asset_pattern": "Flatpak\\.zip$",
+        "binary_hint": null,
+        "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
+        "build_steps": [],
+        "launch_args": []
       }
     }
   ]

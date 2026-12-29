@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "banjo-recompiled",
+  "name": "Banjo: Recompiled",
+  "game_title": "Banjo-Kazooie",
+  "platform": "N64",
+  "author": "BanjoRecomp",
+  "description": "Static recompilation of Banjo-Kazooie with RT64 Vulkan rendering, native widescreen, high framerate, and Steam Deck controller support.",
+  "repo_url": "https://github.com/BanjoRecomp/BanjoRecomp",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Recomp", "Vulkan"],
+  "asset_prompt": {
+    "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Supply your legally dumped Banjo-Kazooie ROM here or inside the port's first-run prompt."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux-X64\\.tar\\.gz$",
+    "binary_hint": "BanjoRecompiled",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

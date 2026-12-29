@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "starship",
+  "name": "Starship",
+  "game_title": "Star Fox 64",
+  "platform": "N64",
+  "author": "HarbourMasters",
+  "description": "Native Linux port of Star Fox 64 featuring widescreen, high framerate, remappable controls, and Steam Deck handheld readiness.",
+  "repo_url": "https://github.com/HarbourMasters/Starship",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port", "AppImage"],
+  "asset_prompt": {
+    "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Place or select your legally dumped Star Fox 64 ROM to extract assets on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux\\.zip$",
+    "binary_hint": "Starship.appimage",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

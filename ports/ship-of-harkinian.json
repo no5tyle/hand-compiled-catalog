@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "ship-of-harkinian",
+  "name": "Ship of Harkinian",
+  "game_title": "The Legend of Zelda: Ocarina of Time",
+  "platform": "N64",
+  "author": "HarbourMasters",
+  "description": "Native Linux AppImage port of Ocarina of Time with widescreen, 60+ FPS, gyro/dual-analog camera, randomizer, and HD texture support.",
+  "repo_url": "https://github.com/HarbourMasters/Shipwright",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port", "AppImage"],
+  "asset_prompt": {
+    "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Ship of Harkinian extracts assets automatically from your legally dumped ROM on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "\\.appimage$",
+    "binary_hint": "soh.appimage",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

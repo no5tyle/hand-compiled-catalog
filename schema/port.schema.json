@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/port.schema.json",
+  "title": "Hand Compiled Game Port Recipe",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "game_title",
+    "platform",
+    "description",
+    "repo_url",
+    "install"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
+    "name": { "type": "string", "minLength": 2, "maxLength": 64 },
+    "game_title": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "platform": {
+      "type": "string",
+      "enum": ["Switch", "PSP", "PS1", "PS2", "PS3", "PS4", "N64", "GameCube", "Wii", "Xbox 360", "Multi"]
+    },
+    "author": { "type": ["string", "null"] },
+    "description": { "type": "string", "minLength": 10, "maxLength": 320 },
+    "repo_url": {
+      "type": "string",
+      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+    },
+    "requires_mmap_min_addr_zero": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "asset_prompt": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["label", "kind", "required"],
+      "properties": {
+        "label": { "type": "string" },
+        "kind": { "type": "string", "enum": ["file", "directory"] },
+        "extensions": { "type": "array", "items": { "type": "string" } },
+        "target_filename": { "type": ["string", "null"] },
+        "required": { "type": "boolean" },
+        "help_text": { "type": ["string", "null"] }
+      }
+    },
+    "install": {
+      "type": "object",
+      "required": ["strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["github_release", "github_release_flatpak", "build_recipe"]
+        },
+        "asset_pattern": { "type": ["string", "null"] },
+        "binary_hint": { "type": ["string", "null"] },
+        "flatpak_app_id": { "type": ["string", "null"] },
+        "build_steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "launch_args": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

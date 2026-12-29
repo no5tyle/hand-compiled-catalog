@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validates every `recompilers/*.json` entry against Hand Compiled's contract
- * and builds the merged `catalog.json` index fetched by the launcher.
+ * Validates every `recompilers/*.json` and `ports/*.json` entry against
+ * Hand Compiled's contract and builds the merged `catalog.json` index.
  *
  * Usage:
  *   node scripts/build-catalog.mjs          # validate + write catalog.json
@@ -14,6 +14,7 @@ import process from "node:process";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const RECOMPILERS_DIR = path.join(ROOT, "recompilers");
+const PORTS_DIR = path.join(ROOT, "ports");
 const OUTPUT_PATH = path.join(ROOT, "catalog.json");
 const CHECK_ONLY = process.argv.includes("--check");
 
@@ -42,22 +43,27 @@ const ALLOWED_INSTALL_METHODS = new Set([
   "git_clone_only",
 ]);
 
+const ALLOWED_PORT_STRATEGIES = new Set([
+  "github_release",
+  "github_release_flatpak",
+  "build_recipe",
+]);
+
 const ALLOWED_INPUT_KINDS = new Set(["directory", "file", "text"]);
 const SAFE_REPO_REGEX =
   /^https:\/\/(github\.com|gitlab\.com|codeberg\.org)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/;
 const SAFE_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,48}$/;
 
-function validateEntry(entry, filename) {
+function validateRecompiler(entry, filename) {
   const errors = [];
-  const err = (msg) => errors.push(`${filename}: ${msg}`);
+  const err = (msg) => errors.push(`recompilers/${filename}: ${msg}`);
 
   if (entry.schema_version !== 1) err("schema_version must be 1");
   if (typeof entry.id !== "string" || !SAFE_ID_REGEX.test(entry.id)) {
     err("id must match ^[a-z0-9][a-z0-9-]{1,48}$");
   }
-  const expectedFilename = `${entry.id}.json`;
-  if (filename !== expectedFilename) {
-    err(`filename must match id (${expectedFilename})`);
+  if (filename !== `${entry.id}.json`) {
+    err(`filename must match id (${entry.id}.json)`);
   }
   if (typeof entry.name !== "string" || entry.name.trim().length < 2) {
     err("name is required (min 2 chars)");
@@ -69,7 +75,7 @@ function validateEntry(entry, filename) {
     err("description must be at least 10 characters");
   }
   if (typeof entry.repo_url !== "string" || !SAFE_REPO_REGEX.test(entry.repo_url)) {
-    err("repo_url must be a valid https:// GitHub, GitLab, or Codeberg repository URL");
+    err("repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL");
   }
   if (entry.mode !== "cli_recompiler") {
     err("mode must be 'cli_recompiler'");
@@ -105,7 +111,6 @@ function validateEntry(entry, filename) {
     }
   }
 
-  // Verify every {placeholder} in args_template and expected_output_binary matches a declared input
   const placeholderRegex = /\{([a-zA-Z0-9_]+)\}/g;
   for (const arg of r.args_template || []) {
     for (const match of arg.matchAll(placeholderRegex)) {
@@ -122,7 +127,6 @@ function validateEntry(entry, filename) {
     }
   }
 
-  // Validate install spec
   const inst = r.install;
   if (!inst || typeof inst !== "object") {
     err("recompiler.install is required");
@@ -143,44 +147,116 @@ function validateEntry(entry, filename) {
       Array.isArray(inst.post_install_commands) &&
       inst.post_install_commands.some((cmd) => /curl\s+.*\|\s*(sh|bash)/i.test(cmd))
     ) {
-      err("piping remote scripts to sh/bash is prohibited in post_install_commands");
+      err("piping remote scripts to sh/bash is prohibited");
     }
   }
 
   return errors;
 }
 
-const files = fs
-  .readdirSync(RECOMPILERS_DIR)
-  .filter((f) => f.endsWith(".json"))
-  .sort();
+function validatePort(entry, filename) {
+  const errors = [];
+  const err = (msg) => errors.push(`ports/${filename}: ${msg}`);
 
-const entries = [];
-const allErrors = [];
-const seenIds = new Set();
-
-for (const file of files) {
-  const fullPath = path.join(RECOMPILERS_DIR, file);
-  let parsed;
-  try {
-    parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
-  } catch (e) {
-    allErrors.push(`${file}: invalid JSON (${e.message})`);
-    continue;
+  if (entry.schema_version !== 1) err("schema_version must be 1");
+  if (typeof entry.id !== "string" || !SAFE_ID_REGEX.test(entry.id)) {
+    err("id must match ^[a-z0-9][a-z0-9-]{1,48}$");
+  }
+  if (filename !== `${entry.id}.json`) {
+    err(`filename must match id (${entry.id}.json)`);
+  }
+  if (typeof entry.name !== "string" || entry.name.trim().length < 2) {
+    err("name is required");
+  }
+  if (typeof entry.game_title !== "string" || entry.game_title.trim().length < 2) {
+    err("game_title is required");
+  }
+  if (!ALLOWED_PLATFORMS.has(entry.platform)) {
+    err(`unsupported platform '${entry.platform}'`);
+  }
+  if (typeof entry.description !== "string" || entry.description.length < 10) {
+    err("description must be at least 10 characters");
+  }
+  if (typeof entry.repo_url !== "string" || !SAFE_REPO_REGEX.test(entry.repo_url)) {
+    err("repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL");
   }
 
-  const errs = validateEntry(parsed, file);
-  if (errs.length > 0) {
-    allErrors.push(...errs);
-    continue;
+  const inst = entry.install;
+  if (!inst || typeof inst !== "object") {
+    err("install object is required");
+    return errors;
   }
-  if (seenIds.has(parsed.id)) {
-    allErrors.push(`${file}: duplicate id '${parsed.id}'`);
-    continue;
+  if (!ALLOWED_PORT_STRATEGIES.has(inst.strategy)) {
+    err(`invalid install.strategy '${inst.strategy}'`);
   }
-  seenIds.add(parsed.id);
-  entries.push(parsed);
+  if (inst.strategy === "github_release" || inst.strategy === "github_release_flatpak") {
+    if (typeof inst.asset_pattern !== "string" || !inst.asset_pattern.trim()) {
+      err("asset_pattern is required for GitHub release strategies");
+    } else {
+      try {
+        new RegExp(inst.asset_pattern, "i");
+      } catch (e) {
+        err(`invalid asset_pattern regex: ${e.message}`);
+      }
+    }
+  }
+  if (inst.strategy === "github_release_flatpak") {
+    if (typeof inst.flatpak_app_id !== "string" || !inst.flatpak_app_id.includes(".")) {
+      err("flatpak_app_id is required for github_release_flatpak");
+    }
+  }
+  if (inst.strategy === "build_recipe") {
+    if (!Array.isArray(inst.build_steps) || inst.build_steps.length === 0) {
+      err("build_steps must be non-empty for build_recipe");
+    }
+    if (
+      Array.isArray(inst.build_steps) &&
+      inst.build_steps.some((cmd) => /curl\s+.*\|\s*(sh|bash)/i.test(cmd))
+    ) {
+      err("piping remote scripts to sh/bash is prohibited in build_steps");
+    }
+  }
+
+  return errors;
 }
+
+function loadDir(dirPath, validator) {
+  if (!fs.existsSync(dirPath)) return { entries: [], errors: [] };
+  const files = fs
+    .readdirSync(dirPath)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  const entries = [];
+  const errors = [];
+  const seenIds = new Set();
+
+  for (const file of files) {
+    const fullPath = path.join(dirPath, file);
+    let parsed;
+    try {
+      parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+    } catch (e) {
+      errors.push(`${path.basename(dirPath)}/${file}: invalid JSON (${e.message})`);
+      continue;
+    }
+    const errs = validator(parsed, file);
+    if (errs.length > 0) {
+      errors.push(...errs);
+      continue;
+    }
+    if (seenIds.has(parsed.id)) {
+      errors.push(`${path.basename(dirPath)}/${file}: duplicate id '${parsed.id}'`);
+      continue;
+    }
+    seenIds.add(parsed.id);
+    entries.push(parsed);
+  }
+  return { entries, errors };
+}
+
+const recompResult = loadDir(RECOMPILERS_DIR, validateRecompiler);
+const portResult = loadDir(PORTS_DIR, validatePort);
+const allErrors = [...recompResult.errors, ...portResult.errors];
 
 if (allErrors.length > 0) {
   console.error("Catalog validation failed:\n");
@@ -188,7 +264,6 @@ if (allErrors.length > 0) {
   process.exit(1);
 }
 
-// Sort deterministically by platform priority, then name
 const PLATFORM_PRIORITY = [
   "Switch",
   "PSP",
@@ -207,17 +282,21 @@ const PLATFORM_PRIORITY = [
   "Multi",
 ];
 
-entries.sort((a, b) => {
+const sortByPlatformThenName = (a, b) => {
   const pa = PLATFORM_PRIORITY.indexOf(a.platform);
   const pb = PLATFORM_PRIORITY.indexOf(b.platform);
   if (pa !== pb) return pa - pb;
   return a.name.localeCompare(b.name);
-});
+};
+
+recompResult.entries.sort(sortByPlatformThenName);
+portResult.entries.sort(sortByPlatformThenName);
 
 const catalog = {
-  catalog_version: 1,
+  catalog_version: 2,
   repository: "https://github.com/no5tyle/hand-compiled-catalog",
-  recompilers: entries,
+  recompilers: recompResult.entries,
+  ports: portResult.entries,
 };
 
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`;
@@ -232,8 +311,12 @@ if (CHECK_ONLY) {
     );
     process.exit(1);
   }
-  console.log(`Validated ${entries.length} recompilers; catalog.json is up to date.`);
+  console.log(
+    `Validated ${recompResult.entries.length} recompilers and ${portResult.entries.length} ports; catalog.json is up to date.`
+  );
 } else {
   fs.writeFileSync(OUTPUT_PATH, serialized, "utf8");
-  console.log(`Validated ${entries.length} recompilers and wrote catalog.json.`);
+  console.log(
+    `Validated ${recompResult.entries.length} recompilers and ${portResult.entries.length} ports; wrote catalog.json.`
+  );
 }

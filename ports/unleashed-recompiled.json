@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "unleashed-recompiled",
+  "name": "Unleashed Recompiled",
+  "game_title": "Sonic Unleashed",
+  "platform": "Xbox 360",
+  "author": "hedge-dev",
+  "description": "Xbox 360 static recompilation of Sonic Unleashed built with XenonRecomp & XenosRecomp. Distributed officially on Linux as a Flatpak bundle.",
+  "repo_url": "https://github.com/hedge-dev/UnleashedRecomp",
+  "requires_mmap_min_addr_zero": true,
+  "tags": ["Xbox 360", "Recomp", "Flatpak"],
+  "asset_prompt": {
+    "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
+    "kind": "directory",
+    "extensions": [],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Unleashed Recompiled includes an interactive installer wizard on first launch to import your Xbox 360 ISO/files, Title Update, and DLC."
+  },
+  "install": {
+    "strategy": "github_release_flatpak",
+    "asset_pattern": "Flatpak\\.zip$",
+    "binary_hint": null,
+    "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
+    "build_steps": [],
+    "launch_args": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "goemon64-recompiled",
+  "name": "Goemon 64: Recompiled",
+  "game_title": "Mystical Ninja Starring Goemon",
+  "platform": "N64",
+  "author": "klorfmorf",
+  "description": "Static recompilation of Mystical Ninja Starring Goemon powered by N64Recomp and RT64 with native Linux x64 support.",
+  "repo_url": "https://github.com/klorfmorf/Goemon64Recomp",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Recomp", "Vulkan"],
+  "asset_prompt": {
+    "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Provide your legally dumped ROM now or via the port's built-in selector."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux-X64-Release\\.zip$",
+    "binary_hint": "Goemon64Recompiled",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

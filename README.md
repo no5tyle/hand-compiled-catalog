@@ -6,8 +6,9 @@ Keeping recompiler definitions in this standalone repository lets contributors a
 
 ## How It Works
 
-- Each recompiler lives in `recompilers/<id>.json`.
-- `node scripts/build-catalog.mjs` validates every entry against `schema/recompiler.schema.json` and generates the merged `catalog.json` at the repo root.
+- **Generic CLI Recompilers** live in `recompilers/<id>.json` (validated against `schema/recompiler.schema.json`).
+- **Playable Game Port Recipes** live in `ports/<id>.json` (validated against `schema/port.schema.json`), supporting official Linux GitHub Releases (`.zip`, `.tar.gz`, `.AppImage`), Flatpak release bundles, and multi-step source build recipes.
+- `node scripts/build-catalog.mjs` validates both directories and generates the merged `catalog.json` at the repo root.
 - Hand Compiled fetches `https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/catalog.json` on demand (and caches it locally for offline handheld use).
 
 ## Submitting a New Recompiler (PR Guide)

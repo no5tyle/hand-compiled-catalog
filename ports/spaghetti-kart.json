@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "spaghetti-kart",
+  "name": "SpaghettiKart",
+  "game_title": "Mario Kart 64",
+  "platform": "N64",
+  "author": "HarbourMasters",
+  "description": "Native Linux port of Mario Kart 64 with widescreen, modern controller support, custom tracks, and high-refresh gameplay.",
+  "repo_url": "https://github.com/HarbourMasters/SpaghettiKart",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port"],
+  "asset_prompt": {
+    "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Provide your legally dumped Mario Kart 64 US ROM to generate assets on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "linux\\.zip$",
+    "binary_hint": "Spaghettify",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}
