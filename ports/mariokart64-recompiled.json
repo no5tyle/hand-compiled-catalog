@@ -22,6 +22,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
+      "kind": "file",
+      "default_dir": "$ROMS/n64",
+      "extensions": [
+        "z64",
+        "n64",
+        "v64"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Supply your legally dumped Mario Kart 64 US ROM now or via the built-in first-run selector."
+    }
+  ],
   "asset_prompt": {
     "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
     "kind": "file",

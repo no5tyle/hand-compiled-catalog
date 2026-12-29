@@ -22,6 +22,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
+      "kind": "file",
+      "default_dir": "$ROMS/n64",
+      "extensions": [
+        "z64",
+        "n64",
+        "v64"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "You can select your legally dumped US 1.0 ROM now or via Zelda 64: Recompiled's built-in first-run selector."
+    }
+  ],
   "asset_prompt": {
     "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
     "kind": "file",

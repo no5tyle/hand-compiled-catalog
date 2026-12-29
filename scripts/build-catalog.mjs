@@ -67,6 +67,8 @@ const SAFE_REPO_REGEX =
 const SAFE_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,48}$/;
 const DEP_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,40}$/;
 const DEP_SPEC_REGEX = /^([a-z0-9][a-z0-9-]{1,40})(?:>=([0-9]+(?:\.[0-9]+){0,2}))?$/;
+const FOLDER_TOKEN_REGEX =
+  /^\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(?:\/[A-Za-z0-9._-]+)*$/;
 const RAW_PKG_MGR_REGEX =
   /(^|[;&|]\s*)(sudo\s+)?(dnf|yum|pacman|apt|apt-get|zypper|apk|brew)\s+(install|-S|-Sy|-Syu|add)\b/i;
 const REMOTE_PIPE_REGEX = /curl\s+.*\|\s*(sh|bash)/i;
@@ -327,6 +329,17 @@ function validateRecompiler(entry, filename, registry) {
     if (!ALLOWED_INPUT_KINDS.has(field.kind)) {
       err(`invalid input kind '${field.kind}' for '${field.key}'`);
     }
+    if (
+      field.default_dir !== undefined &&
+      field.default_dir !== null &&
+      (typeof field.default_dir !== "string" ||
+        !FOLDER_TOKEN_REGEX.test(field.default_dir) ||
+        field.default_dir.includes(".."))
+    ) {
+      err(
+        `input '${field.key}' default_dir must start with a folder token ($ROMS, $BIOS, $KEYS, $FIRMWARE, $SAVES, $MODS)`
+      );
+    }
   }
 
   const placeholderRegex = /\{([a-zA-Z0-9_]+)\}/g;
@@ -459,6 +472,43 @@ function validatePort(entry, filename, registry) {
     kind: "port",
     strategy: inst.strategy,
   });
+
+  if (!Array.isArray(entry.required_files) || entry.required_files.length === 0) {
+    err("required_files must be a non-empty array declaring expected user files and default_dir tokens");
+  } else {
+    const seenFileIds = new Set();
+    for (const rf of entry.required_files) {
+      if (!rf || typeof rf !== "object") {
+        err("required_files entries must be objects");
+        continue;
+      }
+      if (typeof rf.id !== "string" || !/^[a-z0-9_]+$/.test(rf.id)) {
+        err(`invalid required_files id '${rf.id}'`);
+      } else if (seenFileIds.has(rf.id)) {
+        err(`duplicate required_files id '${rf.id}'`);
+      } else {
+        seenFileIds.add(rf.id);
+      }
+      if (typeof rf.label !== "string" || rf.label.trim().length < 2) {
+        err(`required_files[${rf.id}] missing label`);
+      }
+      if (rf.kind !== "file" && rf.kind !== "directory") {
+        err(`required_files[${rf.id}] kind must be 'file' or 'directory'`);
+      }
+      if (
+        typeof rf.default_dir !== "string" ||
+        !FOLDER_TOKEN_REGEX.test(rf.default_dir) ||
+        rf.default_dir.includes("..")
+      ) {
+        err(
+          `required_files[${rf.id}] default_dir '${rf.default_dir}' must start with a folder token ($ROMS, $BIOS, $KEYS, $FIRMWARE, $SAVES, $MODS)`
+        );
+      }
+      if (typeof rf.required !== "boolean") {
+        err(`required_files[${rf.id}] missing boolean 'required'`);
+      }
+    }
+  }
 
   return errors;
 }

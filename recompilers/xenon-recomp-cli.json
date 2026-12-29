@@ -44,7 +44,8 @@
         "placeholder": "/home/deck/Games/Xbox360/game_recomp.toml",
         "default_value": "",
         "required": true,
-        "help_text": "TOML describing the XEX path, output folder, and switch tables."
+        "help_text": "TOML describing the XEX path, output folder, and switch tables.",
+        "default_dir": "$ROMS/xbox360"
       },
       {
         "key": "ppc_context_header",
@@ -53,7 +54,8 @@
         "placeholder": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/ppc_context.h",
         "default_value": "",
         "required": true,
-        "help_text": null
+        "help_text": null,
+        "default_dir": "$ROMS/xbox360"
       },
       {
         "key": "extra_args",

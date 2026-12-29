@@ -21,6 +21,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
+      "kind": "file",
+      "default_dir": "$ROMS/ps1",
+      "extensions": [
+        "bin",
+        "iso",
+        "cue"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Extract or point REDRIVER2 at your legally dumped Driver 2 PS1 disc files."
+    }
+  ],
   "asset_prompt": {
     "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
     "kind": "file",

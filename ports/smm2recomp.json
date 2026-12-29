@@ -60,6 +60,40 @@
       }
     ]
   },
+  "required_files": [
+    {
+      "id": "game_dump",
+      "label": "Super Mario Maker 2 v3.0.3 Dump Folder",
+      "kind": "directory",
+      "default_dir": "$ROMS/switch",
+      "extensions": [],
+      "target_filename": null,
+      "required": true,
+      "help_text": "Extracted v3.0.3 base-romfs (or smm2-romfs), update-exefs (or smm2-v303-exefs), and update-romfs (or smm2-v303-romfs)."
+    },
+    {
+      "id": "prod_keys",
+      "label": "Nintendo Switch prod.keys",
+      "kind": "file",
+      "default_dir": "$KEYS",
+      "extensions": [
+        "keys"
+      ],
+      "target_filename": "prod.keys",
+      "required": true,
+      "help_text": "Your legally dumped Nintendo Switch prod.keys file (never logged or copied publicly)."
+    },
+    {
+      "id": "switch_firmware",
+      "label": "Nintendo Switch Firmware (registered NCA folder)",
+      "kind": "directory",
+      "default_dir": "$FIRMWARE/switch",
+      "extensions": [],
+      "target_filename": null,
+      "required": true,
+      "help_text": "Switch firmware folder containing system .nca files used by sysdata.py to extract nintendo_ext_003.bfttf (title 0100000000000810)."
+    }
+  ],
   "asset_prompt": {
     "label": "Extracted Super Mario Maker 2 v3.0.3 Dump Folder",
     "kind": "directory",
@@ -75,7 +109,8 @@
     "flatpak_app_id": null,
     "build_steps": [
       "make -C recomp venv",
-      "BASE_ROMFS=$( [ -d '{asset_path}/base-romfs' ] && echo '{asset_path}/base-romfs' || echo '{asset_path}/smm2-romfs' ); UPD_EXEFS=$( [ -d '{asset_path}/update-exefs' ] && echo '{asset_path}/update-exefs' || echo '{asset_path}/smm2-v303-exefs' ); UPD_ROMFS=$( [ -d '{asset_path}/update-romfs' ] && echo '{asset_path}/update-romfs' || echo '{asset_path}/smm2-v303-romfs' ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+      "GAME_DUMP='{file:game_dump}'; BASE_ROMFS=$( [ -d \"$GAME_DUMP/base-romfs\" ] && echo \"$GAME_DUMP/base-romfs\" || echo \"$GAME_DUMP/smm2-romfs\" ); UPD_EXEFS=$( [ -d \"$GAME_DUMP/update-exefs\" ] && echo \"$GAME_DUMP/update-exefs\" || echo \"$GAME_DUMP/smm2-v303-exefs\" ); UPD_ROMFS=$( [ -d \"$GAME_DUMP/update-romfs\" ] && echo \"$GAME_DUMP/update-romfs\" || echo \"$GAME_DUMP/smm2-v303-romfs\" ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+      "if [ -n '{file:prod_keys}' ] && [ -n '{file:switch_firmware}' ]; then recomp/tools/venv/bin/python recomp/games/smm2/sysdata.py --firmware '{file:switch_firmware}' --keys '{file:prod_keys}' --data recomp/private/smm2; fi",
       "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
     ],
     "launch_args": []

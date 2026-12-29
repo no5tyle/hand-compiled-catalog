@@ -42,7 +42,8 @@
         "placeholder": "/home/deck/Games/N64/game.toml",
         "default_value": "",
         "required": true,
-        "help_text": "TOML specifying the ROM, ELF symbols, and output C directory."
+        "help_text": "TOML specifying the ROM, ELF symbols, and output C directory.",
+        "default_dir": "$ROMS/n64"
       },
       {
         "key": "extra_args",

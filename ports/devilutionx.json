@@ -21,6 +21,20 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "DIABDAT.MPQ Game File — Optional",
+      "kind": "file",
+      "default_dir": "$ROMS/ps1",
+      "extensions": [
+        "mpq"
+      ],
+      "target_filename": "diabdat.mpq",
+      "required": false,
+      "help_text": "Supply DIABDAT.MPQ from your legally owned copy of Diablo (or GOG/CD release)."
+    }
+  ],
   "asset_prompt": {
     "label": "DIABDAT.MPQ Game File — Optional",
     "kind": "file",

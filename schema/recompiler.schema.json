@@ -157,6 +157,10 @@
               "key": { "type": "string", "pattern": "^[a-z0-9_]+$" },
               "label": { "type": "string", "minLength": 1 },
               "kind": { "type": "string", "enum": ["directory", "file", "text"] },
+              "default_dir": {
+                "type": ["string", "null"],
+                "pattern": "^\\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(/[A-Za-z0-9._-]+)*$"
+              },
               "placeholder": { "type": "string" },
               "default_value": { "type": "string" },
               "required": { "type": "boolean" },

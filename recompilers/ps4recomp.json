@@ -45,7 +45,8 @@
         "placeholder": "/home/deck/Games/PS4/CUSA00000/eboot.bin",
         "default_value": "",
         "required": true,
-        "help_text": "Decrypted PS4 application ELF from a dumped package."
+        "help_text": "Decrypted PS4 application ELF from a dumped package.",
+        "default_dir": "$ROMS/ps4"
       },
       {
         "key": "output_dir",

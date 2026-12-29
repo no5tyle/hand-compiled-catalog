@@ -52,7 +52,8 @@
         "placeholder": "/home/deck/Games/Switch/MyTitle",
         "default_value": "",
         "required": true,
-        "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories."
+        "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories.",
+        "default_dir": "$ROMS/switch"
       },
       {
         "key": "output_dir",

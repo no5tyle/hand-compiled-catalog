@@ -577,7 +577,8 @@
             "placeholder": "/home/deck/Games/Switch/MyTitle",
             "default_value": "",
             "required": true,
-            "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories."
+            "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories.",
+            "default_dir": "$ROMS/switch"
           },
           {
             "key": "output_dir",
@@ -652,7 +653,8 @@
             "placeholder": "/home/deck/Games/PSP/Game/EBOOT.BIN",
             "default_value": "",
             "required": true,
-            "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image."
+            "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image.",
+            "default_dir": "$ROMS/psp"
           },
           {
             "key": "output_dir",
@@ -727,7 +729,8 @@
             "placeholder": "/home/deck/Games/PS1/SLUS_000.00",
             "default_value": "",
             "required": true,
-            "help_text": "PS-EXE binary or CUE/BIN disc dump."
+            "help_text": "PS-EXE binary or CUE/BIN disc dump.",
+            "default_dir": "$ROMS/ps1"
           },
           {
             "key": "output_dir",
@@ -800,7 +803,8 @@
             "placeholder": "/home/deck/Games/PS2/game_recomp.toml",
             "default_value": "",
             "required": true,
-            "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches."
+            "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches.",
+            "default_dir": "$ROMS/ps2"
           },
           {
             "key": "extra_args",
@@ -867,7 +871,8 @@
             "placeholder": "/home/deck/Games/PS3/USRDIR/EBOOT.ELF",
             "default_value": "",
             "required": true,
-            "help_text": "Decrypted PS3 PPU ELF extracted from EBOOT.BIN."
+            "help_text": "Decrypted PS3 PPU ELF extracted from EBOOT.BIN.",
+            "default_dir": "$ROMS/ps3"
           },
           {
             "key": "output_dir",
@@ -943,7 +948,8 @@
             "placeholder": "/home/deck/Games/PS4/CUSA00000/eboot.bin",
             "default_value": "",
             "required": true,
-            "help_text": "Decrypted PS4 application ELF from a dumped package."
+            "help_text": "Decrypted PS4 application ELF from a dumped package.",
+            "default_dir": "$ROMS/ps4"
           },
           {
             "key": "output_dir",
@@ -1016,7 +1022,8 @@
             "placeholder": "/home/deck/Games/N64/game.toml",
             "default_value": "",
             "required": true,
-            "help_text": "TOML specifying the ROM, ELF symbols, and output C directory."
+            "help_text": "TOML specifying the ROM, ELF symbols, and output C directory.",
+            "default_dir": "$ROMS/n64"
           },
           {
             "key": "extra_args",
@@ -1081,7 +1088,8 @@
             "placeholder": "/home/deck/Games/GameCube/main.dol",
             "default_value": "",
             "required": true,
-            "help_text": "Extracted PowerPC .dol binary or GameCube disc image."
+            "help_text": "Extracted PowerPC .dol binary or GameCube disc image.",
+            "default_dir": "$ROMS/gamecube"
           },
           {
             "key": "output_dir",
@@ -1156,7 +1164,8 @@
             "placeholder": "/home/deck/Games/Xbox360/game_recomp.toml",
             "default_value": "",
             "required": true,
-            "help_text": "TOML describing the XEX path, output folder, and switch tables."
+            "help_text": "TOML describing the XEX path, output folder, and switch tables.",
+            "default_dir": "$ROMS/xbox360"
           },
           {
             "key": "ppc_context_header",
@@ -1165,7 +1174,8 @@
             "placeholder": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/ppc_context.h",
             "default_value": "",
             "required": true,
-            "help_text": null
+            "help_text": null,
+            "default_dir": "$ROMS/xbox360"
           },
           {
             "key": "extra_args",
@@ -1249,6 +1259,40 @@
           }
         ]
       },
+      "required_files": [
+        {
+          "id": "game_dump",
+          "label": "Super Mario Maker 2 v3.0.3 Dump Folder",
+          "kind": "directory",
+          "default_dir": "$ROMS/switch",
+          "extensions": [],
+          "target_filename": null,
+          "required": true,
+          "help_text": "Extracted v3.0.3 base-romfs (or smm2-romfs), update-exefs (or smm2-v303-exefs), and update-romfs (or smm2-v303-romfs)."
+        },
+        {
+          "id": "prod_keys",
+          "label": "Nintendo Switch prod.keys",
+          "kind": "file",
+          "default_dir": "$KEYS",
+          "extensions": [
+            "keys"
+          ],
+          "target_filename": "prod.keys",
+          "required": true,
+          "help_text": "Your legally dumped Nintendo Switch prod.keys file (never logged or copied publicly)."
+        },
+        {
+          "id": "switch_firmware",
+          "label": "Nintendo Switch Firmware (registered NCA folder)",
+          "kind": "directory",
+          "default_dir": "$FIRMWARE/switch",
+          "extensions": [],
+          "target_filename": null,
+          "required": true,
+          "help_text": "Switch firmware folder containing system .nca files used by sysdata.py to extract nintendo_ext_003.bfttf (title 0100000000000810)."
+        }
+      ],
       "asset_prompt": {
         "label": "Extracted Super Mario Maker 2 v3.0.3 Dump Folder",
         "kind": "directory",
@@ -1264,7 +1308,8 @@
         "flatpak_app_id": null,
         "build_steps": [
           "make -C recomp venv",
-          "BASE_ROMFS=$( [ -d '{asset_path}/base-romfs' ] && echo '{asset_path}/base-romfs' || echo '{asset_path}/smm2-romfs' ); UPD_EXEFS=$( [ -d '{asset_path}/update-exefs' ] && echo '{asset_path}/update-exefs' || echo '{asset_path}/smm2-v303-exefs' ); UPD_ROMFS=$( [ -d '{asset_path}/update-romfs' ] && echo '{asset_path}/update-romfs' || echo '{asset_path}/smm2-v303-romfs' ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+          "GAME_DUMP='{file:game_dump}'; BASE_ROMFS=$( [ -d \"$GAME_DUMP/base-romfs\" ] && echo \"$GAME_DUMP/base-romfs\" || echo \"$GAME_DUMP/smm2-romfs\" ); UPD_EXEFS=$( [ -d \"$GAME_DUMP/update-exefs\" ] && echo \"$GAME_DUMP/update-exefs\" || echo \"$GAME_DUMP/smm2-v303-exefs\" ); UPD_ROMFS=$( [ -d \"$GAME_DUMP/update-romfs\" ] && echo \"$GAME_DUMP/update-romfs\" || echo \"$GAME_DUMP/smm2-v303-romfs\" ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+          "if [ -n '{file:prod_keys}' ] && [ -n '{file:switch_firmware}' ]; then recomp/tools/venv/bin/python recomp/games/smm2/sysdata.py --firmware '{file:switch_firmware}' --keys '{file:prod_keys}' --data recomp/private/smm2; fi",
           "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
         ],
         "launch_args": []
@@ -1293,6 +1338,20 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "DIABDAT.MPQ Game File — Optional",
+          "kind": "file",
+          "default_dir": "$ROMS/ps1",
+          "extensions": [
+            "mpq"
+          ],
+          "target_filename": "diabdat.mpq",
+          "required": false,
+          "help_text": "Supply DIABDAT.MPQ from your legally owned copy of Diablo (or GOG/CD release)."
+        }
+      ],
       "asset_prompt": {
         "label": "DIABDAT.MPQ Game File — Optional",
         "kind": "file",
@@ -1335,6 +1394,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
+          "kind": "file",
+          "default_dir": "$ROMS/ps1",
+          "extensions": [
+            "bin",
+            "iso",
+            "cue"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Extract or point REDRIVER2 at your legally dumped Driver 2 PS1 disc files."
+        }
+      ],
       "asset_prompt": {
         "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
         "kind": "file",
@@ -1380,6 +1455,18 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_data_dir",
+          "label": "Legend of Dragoon PS1 Discs Folder — Optional",
+          "kind": "directory",
+          "default_dir": "$ROMS/ps1",
+          "extensions": [],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Place your legally dumped 4-disc .bin/.cue or .iso files into the Severed Chains isos/ directory."
+        }
+      ],
       "asset_prompt": {
         "label": "Legend of Dragoon PS1 Discs Folder — Optional",
         "kind": "directory",
@@ -1420,6 +1507,18 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_data_dir",
+          "label": "Tomb Raider Game Data Folder — Optional",
+          "kind": "directory",
+          "default_dir": "$ROMS/ps1",
+          "extensions": [],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Supply original Tomb Raider I or II data files inside the TRX game folder."
+        }
+      ],
       "asset_prompt": {
         "label": "Tomb Raider Game Data Folder — Optional",
         "kind": "directory",
@@ -1461,6 +1560,20 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
+          "kind": "file",
+          "default_dir": "$ROMS/ps2",
+          "extensions": [
+            "iso"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "OpenGOAL Launcher guides you through selecting your legally dumped Jak 1, Jak II, or Jak 3 PS2 ISO."
+        }
+      ],
       "asset_prompt": {
         "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
         "kind": "file",
@@ -1505,6 +1618,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Assets are extracted automatically from your legally dumped ROM on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Majora's Mask ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1550,6 +1679,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Supply your legally dumped Banjo-Kazooie ROM here or inside the port's first-run prompt."
+        }
+      ],
       "asset_prompt": {
         "label": "Banjo-Kazooie US 1.0 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -1595,6 +1740,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Select your Dinosaur Planet ROM now or during first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -1640,6 +1801,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Ghostship extracts assets from your legally dumped ROM automatically on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1685,6 +1862,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Provide your legally dumped ROM now or via the port's built-in selector."
+        }
+      ],
       "asset_prompt": {
         "label": "Mystical Ninja Starring Goemon ROM (.z64) — Optional",
         "kind": "file",
@@ -1730,6 +1923,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Supply your legally dumped Mario Kart 64 US ROM now or via the built-in first-run selector."
+        }
+      ],
       "asset_prompt": {
         "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -1775,6 +1984,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": "data/pd.ntsc-final.z64",
+          "required": false,
+          "help_text": "Place your legally dumped NTSC v1.1 ROM into data/pd.ntsc-final.z64."
+        }
+      ],
       "asset_prompt": {
         "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
         "kind": "file",
@@ -1820,6 +2045,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Ship of Harkinian extracts assets automatically from your legally dumped ROM on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1865,6 +2106,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": "baserom.us.z64",
+          "required": false,
+          "help_text": "Supply your legally dumped US Super Mario 64 ROM to extract assets on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1910,6 +2167,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Provide your legally dumped Mario Kart 64 US ROM to generate assets on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Mario Kart 64 US ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -1955,6 +2228,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Provide your legally dumped Star Fox 64 US 1.1 ROM now or during first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -2001,6 +2290,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select on first launch)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Place or select your legally dumped Star Fox 64 ROM to extract assets on first launch."
+        }
+      ],
       "asset_prompt": {
         "label": "Star Fox 64 US 1.1 ROM (.z64) — Optional (or select on first launch)",
         "kind": "file",
@@ -2046,6 +2351,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/n64",
+          "extensions": [
+            "z64",
+            "n64",
+            "v64"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "You can select your legally dumped US 1.0 ROM now or via Zelda 64: Recompiled's built-in first-run selector."
+        }
+      ],
       "asset_prompt": {
         "label": "Majora's Mask US 1.0 ROM (.z64) — Optional (or select in-app)",
         "kind": "file",
@@ -2091,6 +2412,18 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_data_dir",
+          "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
+          "kind": "directory",
+          "default_dir": "$ROMS/xbox360",
+          "extensions": [],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Unleashed Recompiled includes an interactive installer wizard on first launch to import your Xbox 360 ISO/files, Title Update, and DLC."
+        }
+      ],
       "asset_prompt": {
         "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
         "kind": "directory",
@@ -2131,6 +2464,22 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
+          "kind": "file",
+          "default_dir": "$ROMS/multi",
+          "extensions": [
+            "bin",
+            "md",
+            "gen"
+          ],
+          "target_filename": "Sonic_Knuckles_wSonic3.bin",
+          "required": false,
+          "help_text": "Supply your legally owned Sonic 3 & Knuckles ROM (e.g. from Sega Mega Drive & Genesis Classics)."
+        }
+      ],
       "asset_prompt": {
         "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
         "kind": "file",
@@ -2175,6 +2524,20 @@
         ],
         "tools": []
       },
+      "required_files": [
+        {
+          "id": "game_rom",
+          "label": "Data.rsdk Game Asset File",
+          "kind": "file",
+          "default_dir": "$ROMS/multi",
+          "extensions": [
+            "rsdk"
+          ],
+          "target_filename": "Data.rsdk",
+          "required": false,
+          "help_text": "Copy Data.rsdk from your legally owned PC or console copy of Sonic Mania."
+        }
+      ],
       "asset_prompt": {
         "label": "Data.rsdk Game Asset File",
         "kind": "file",

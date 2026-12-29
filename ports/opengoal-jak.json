@@ -22,6 +22,20 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
+      "kind": "file",
+      "default_dir": "$ROMS/ps2",
+      "extensions": [
+        "iso"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "OpenGOAL Launcher guides you through selecting your legally dumped Jak 1, Jak II, or Jak 3 PS2 ISO."
+    }
+  ],
   "asset_prompt": {
     "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
     "kind": "file",

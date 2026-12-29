@@ -45,7 +45,8 @@
         "placeholder": "/home/deck/Games/PS3/USRDIR/EBOOT.ELF",
         "default_value": "",
         "required": true,
-        "help_text": "Decrypted PS3 PPU ELF extracted from EBOOT.BIN."
+        "help_text": "Decrypted PS3 PPU ELF extracted from EBOOT.BIN.",
+        "default_dir": "$ROMS/ps3"
       },
       {
         "key": "output_dir",

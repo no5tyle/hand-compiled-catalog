@@ -42,7 +42,8 @@
         "placeholder": "/home/deck/Games/PS2/game_recomp.toml",
         "default_value": "",
         "required": true,
-        "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches."
+        "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches.",
+        "default_dir": "$ROMS/ps2"
       },
       {
         "key": "extra_args",

@@ -21,6 +21,20 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Data.rsdk Game Asset File",
+      "kind": "file",
+      "default_dir": "$ROMS/multi",
+      "extensions": [
+        "rsdk"
+      ],
+      "target_filename": "Data.rsdk",
+      "required": false,
+      "help_text": "Copy Data.rsdk from your legally owned PC or console copy of Sonic Mania."
+    }
+  ],
   "asset_prompt": {
     "label": "Data.rsdk Game Asset File",
     "kind": "file",

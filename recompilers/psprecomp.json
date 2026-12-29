@@ -44,7 +44,8 @@
         "placeholder": "/home/deck/Games/PSP/Game/EBOOT.BIN",
         "default_value": "",
         "required": true,
-        "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image."
+        "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image.",
+        "default_dir": "$ROMS/psp"
       },
       {
         "key": "output_dir",

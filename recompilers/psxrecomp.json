@@ -44,7 +44,8 @@
         "placeholder": "/home/deck/Games/PS1/SLUS_000.00",
         "default_value": "",
         "required": true,
-        "help_text": "PS-EXE binary or CUE/BIN disc dump."
+        "help_text": "PS-EXE binary or CUE/BIN disc dump.",
+        "default_dir": "$ROMS/ps1"
       },
       {
         "key": "output_dir",

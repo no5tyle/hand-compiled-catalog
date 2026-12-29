@@ -21,6 +21,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
+      "kind": "file",
+      "default_dir": "$ROMS/multi",
+      "extensions": [
+        "bin",
+        "md",
+        "gen"
+      ],
+      "target_filename": "Sonic_Knuckles_wSonic3.bin",
+      "required": false,
+      "help_text": "Supply your legally owned Sonic 3 & Knuckles ROM (e.g. from Sega Mega Drive & Genesis Classics)."
+    }
+  ],
   "asset_prompt": {
     "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
     "kind": "file",

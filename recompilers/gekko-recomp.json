@@ -43,7 +43,8 @@
         "placeholder": "/home/deck/Games/GameCube/main.dol",
         "default_value": "",
         "required": true,
-        "help_text": "Extracted PowerPC .dol binary or GameCube disc image."
+        "help_text": "Extracted PowerPC .dol binary or GameCube disc image.",
+        "default_dir": "$ROMS/gamecube"
       },
       {
         "key": "output_dir",

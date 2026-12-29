@@ -21,6 +21,18 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_data_dir",
+      "label": "Tomb Raider Game Data Folder — Optional",
+      "kind": "directory",
+      "default_dir": "$ROMS/ps1",
+      "extensions": [],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Supply original Tomb Raider I or II data files inside the TRX game folder."
+    }
+  ],
   "asset_prompt": {
     "label": "Tomb Raider Game Data Folder — Optional",
     "kind": "directory",

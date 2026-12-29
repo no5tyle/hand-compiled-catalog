@@ -22,6 +22,18 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_data_dir",
+      "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
+      "kind": "directory",
+      "default_dir": "$ROMS/xbox360",
+      "extensions": [],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Unleashed Recompiled includes an interactive installer wizard on first launch to import your Xbox 360 ISO/files, Title Update, and DLC."
+    }
+  ],
   "asset_prompt": {
     "label": "Xbox 360 Game Dump Directory — Optional (installed via first-run wizard)",
     "kind": "directory",

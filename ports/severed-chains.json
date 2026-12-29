@@ -22,6 +22,18 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_data_dir",
+      "label": "Legend of Dragoon PS1 Discs Folder — Optional",
+      "kind": "directory",
+      "default_dir": "$ROMS/ps1",
+      "extensions": [],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Place your legally dumped 4-disc .bin/.cue or .iso files into the Severed Chains isos/ directory."
+    }
+  ],
   "asset_prompt": {
     "label": "Legend of Dragoon PS1 Discs Folder — Optional",
     "kind": "directory",

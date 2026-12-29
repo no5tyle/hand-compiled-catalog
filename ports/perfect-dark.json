@@ -22,6 +22,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
+      "kind": "file",
+      "default_dir": "$ROMS/n64",
+      "extensions": [
+        "z64",
+        "n64",
+        "v64"
+      ],
+      "target_filename": "data/pd.ntsc-final.z64",
+      "required": false,
+      "help_text": "Place your legally dumped NTSC v1.1 ROM into data/pd.ntsc-final.z64."
+    }
+  ],
   "asset_prompt": {
     "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
     "kind": "file",

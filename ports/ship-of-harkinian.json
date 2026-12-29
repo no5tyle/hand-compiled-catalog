@@ -22,6 +22,22 @@
     ],
     "tools": []
   },
+  "required_files": [
+    {
+      "id": "game_rom",
+      "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
+      "kind": "file",
+      "default_dir": "$ROMS/n64",
+      "extensions": [
+        "z64",
+        "n64",
+        "v64"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Ship of Harkinian extracts assets automatically from your legally dumped ROM on first launch."
+    }
+  ],
   "asset_prompt": {
     "label": "Ocarina of Time ROM (.z64) — Optional (or select on first launch)",
     "kind": "file",
