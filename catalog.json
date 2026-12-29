@@ -570,6 +570,172 @@
   "ports": [
     {
       "schema_version": 1,
+      "id": "devilutionx",
+      "name": "DevilutionX",
+      "game_title": "Diablo & Hellfire",
+      "platform": "PS1",
+      "author": "diasurgical",
+      "description": "Open-source native Linux AppImage port of Diablo and Hellfire with full gamepad controls, widescreen, high framerate, shared stash, and multiplayer.",
+      "repo_url": "https://github.com/diasurgical/devilutionX",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS1",
+        "Port",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "DIABDAT.MPQ Game File — Optional",
+        "kind": "file",
+        "extensions": [
+          "mpq"
+        ],
+        "target_filename": "diabdat.mpq",
+        "required": false,
+        "help_text": "Supply DIABDAT.MPQ from your legally owned copy of Diablo (or GOG/CD release)."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "linux-x86_64\\.appimage$",
+        "binary_hint": null,
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "redriver2",
+      "name": "REDRIVER2",
+      "game_title": "Driver 2",
+      "platform": "PS1",
+      "author": "OpenDriver2",
+      "description": "Native Linux open-source reverse-engineered PC port of PlayStation 1 classic Driver 2 with widescreen, draw distance boosts, and analog controller support.",
+      "repo_url": "https://github.com/OpenDriver2/REDRIVER2",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS1",
+        "Port"
+      ],
+      "asset_prompt": {
+        "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
+        "kind": "file",
+        "extensions": [
+          "bin",
+          "iso",
+          "cue"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Extract or point REDRIVER2 at your legally dumped Driver 2 PS1 disc files."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux_Release\\.tar\\.gz$",
+        "binary_hint": "REDRIVER2",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "severed-chains",
+      "name": "Severed Chains",
+      "game_title": "The Legend of Dragoon",
+      "platform": "PS1",
+      "author": "Legend-of-Dragoon-Modding",
+      "description": "Native reverse-engineered engine port of PS1 RPG The Legend of Dragoon with instant loading, 60 FPS, widescreen, modding, and dedicated Steam Deck support.",
+      "repo_url": "https://github.com/Legend-of-Dragoon-Modding/Severed-Chains",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS1",
+        "Port",
+        "RPG"
+      ],
+      "asset_prompt": {
+        "label": "Legend of Dragoon PS1 Discs Folder — Optional",
+        "kind": "directory",
+        "extensions": [],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Place your legally dumped 4-disc .bin/.cue or .iso files into the Severed Chains isos/ directory."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Severed_Chains_Linux\\.tar\\.gz$",
+        "binary_hint": "SeveredChains",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "trx-tomb-raider",
+      "name": "TRX (Tomb Raider I & II)",
+      "game_title": "Tomb Raider I & II",
+      "platform": "PS1",
+      "author": "LostArtefacts",
+      "description": "Polished open-source native Linux engine port of Tomb Raider I & II (formerly TR1X/TR2X) with 60 FPS, widescreen, controller support, and quality-of-life fixes.",
+      "repo_url": "https://github.com/LostArtefacts/TRX",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS1",
+        "Port"
+      ],
+      "asset_prompt": {
+        "label": "Tomb Raider Game Data Folder — Optional",
+        "kind": "directory",
+        "extensions": [],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Supply original Tomb Raider I or II data files inside the TRX game folder."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "TRX",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "opengoal-jak",
+      "name": "OpenGOAL (Jak Trilogy)",
+      "game_title": "Jak and Daxter / Jak II / Jak 3",
+      "platform": "PS2",
+      "author": "open-goal",
+      "description": "Full native x86-64 decompilation & recompilation of the PS2 Jak and Daxter series with 60–144+ FPS, native widescreen, texture packs, and Steam Deck support.",
+      "repo_url": "https://github.com/open-goal/launcher",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS2",
+        "Decomp",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
+        "kind": "file",
+        "extensions": [
+          "iso"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "OpenGOAL Launcher guides you through selecting your legally dumped Jak 1, Jak II, or Jak 3 PS2 ISO."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "amd64\\.AppImage$",
+        "binary_hint": null,
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "2ship2harkinian",
       "name": "2Ship2Harkinian",
       "game_title": "The Legend of Zelda: Majora's Mask",
@@ -642,6 +808,77 @@
     },
     {
       "schema_version": 1,
+      "id": "dinosaur-planet-recompiled",
+      "name": "Dinosaur Planet: Recompiled",
+      "game_title": "Dinosaur Planet",
+      "platform": "N64",
+      "author": "DinosaurPlanetRecomp",
+      "description": "Static recompilation of Rare's unreleased N64 Dinosaur Planet prototype powered by N64Recomp and RT64, shipped as a portable Linux x64 AppImage.",
+      "repo_url": "https://github.com/DinosaurPlanetRecomp/dino-recomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "AppImage"
+      ],
+      "asset_prompt": {
+        "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Select your Dinosaur Planet ROM now or during first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-x64\\.AppImage$",
+        "binary_hint": null,
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ghostship",
+      "name": "Ghostship",
+      "game_title": "Super Mario 64",
+      "platform": "N64",
+      "author": "HarbourMasters",
+      "description": "HarbourMasters native Linux port of Super Mario 64 built on libultraship with modern renderer, enhancements, widescreen, and Steam Deck friendly UI.",
+      "repo_url": "https://github.com/HarbourMasters/Ghostship",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port"
+      ],
+      "asset_prompt": {
+        "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Ghostship extracts assets from your legally dumped ROM automatically on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "Ghostship",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "goemon64-recompiled",
       "name": "Goemon 64: Recompiled",
       "game_title": "Mystical Ninja Starring Goemon",
@@ -678,6 +915,78 @@
     },
     {
       "schema_version": 1,
+      "id": "mariokart64-recompiled",
+      "name": "Mario Kart 64: Recompiled",
+      "game_title": "Mario Kart 64",
+      "platform": "N64",
+      "author": "sonicdcer",
+      "description": "Static recompilation of Mario Kart 64 built on N64Recomp and RT64 with native widescreen, high framerate, instant loading, and modern controller support.",
+      "repo_url": "https://github.com/sonicdcer/MarioKart64Recomp",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Recomp",
+        "Vulkan"
+      ],
+      "asset_prompt": {
+        "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "Supply your legally dumped Mario Kart 64 US ROM now or via the built-in first-run selector."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "MarioKart64Recompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "perfect-dark",
+      "name": "Perfect Dark PC Port",
+      "game_title": "Perfect Dark",
+      "platform": "N64",
+      "author": "fgsfdsfgs",
+      "description": "Widely acclaimed native C port of Rare's Perfect Dark with unlocked framerates, widescreen, modern dual-analog and mouse/keyboard controls, and mod support.",
+      "repo_url": "https://github.com/fgsfdsfgs/perfect_dark",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port",
+        "FPS"
+      ],
+      "asset_prompt": {
+        "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": "data/pd.ntsc-final.z64",
+        "required": false,
+        "help_text": "Place your legally dumped NTSC v1.1 ROM into data/pd.ntsc-final.z64."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "x86_64-linux\\.tar\\.gz$",
+        "binary_hint": "pd.x86_64",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "ship-of-harkinian",
       "name": "Ship of Harkinian",
       "game_title": "The Legend of Zelda: Ocarina of Time",
@@ -707,6 +1016,42 @@
         "strategy": "github_release",
         "asset_pattern": "\\.appimage$",
         "binary_hint": "soh.appimage",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "sm64coopdx",
+      "name": "sm64coopdx",
+      "game_title": "Super Mario 64",
+      "platform": "N64",
+      "author": "coop-deluxe",
+      "description": "Feature-rich native Linux port of Super Mario 64 with online co-op, Lua modding, widescreen, high framerate, and built-in Steam Deck controller support.",
+      "repo_url": "https://github.com/coop-deluxe/sm64coopdx",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "Port",
+        "Co-op"
+      ],
+      "asset_prompt": {
+        "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
+        "kind": "file",
+        "extensions": [
+          "z64",
+          "n64",
+          "v64"
+        ],
+        "target_filename": "baserom.us.z64",
+        "required": false,
+        "help_text": "Supply your legally dumped US Super Mario 64 ROM to extract assets on first launch."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "sm64coopdx_Linux\\.zip$",
+        "binary_hint": "sm64coopdx",
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
@@ -883,6 +1228,74 @@
         "asset_pattern": "Flatpak\\.zip$",
         "binary_hint": null,
         "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "sonic3-air",
+      "name": "Sonic 3 A.I.R.",
+      "game_title": "Sonic the Hedgehog 3 & Knuckles",
+      "platform": "Multi",
+      "author": "Eukaryot",
+      "description": "Celebrated native Linux widescreen remaster and engine port of Sonic 3 & Knuckles with 60 FPS, Drop Dash, modding, and full Steam Deck controller support.",
+      "repo_url": "https://github.com/Eukaryot/sonic3air",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "Port",
+        "Sega"
+      ],
+      "asset_prompt": {
+        "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
+        "kind": "file",
+        "extensions": [
+          "bin",
+          "md",
+          "gen"
+        ],
+        "target_filename": "Sonic_Knuckles_wSonic3.bin",
+        "required": false,
+        "help_text": "Supply your legally owned Sonic 3 & Knuckles ROM (e.g. from Sega Mega Drive & Genesis Classics)."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "sonic3air_game\\.tar\\.gz$",
+        "binary_hint": "sonic3air_linux",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "sonic-mania-decomp",
+      "name": "Sonic Mania (RSDKv5)",
+      "game_title": "Sonic Mania",
+      "platform": "Multi",
+      "author": "RSDKModding",
+      "description": "Native Linux open-source decompilation of the RSDKv5 Retro Engine powering Sonic Mania with native performance, bug fixes, and built-in mod support.",
+      "repo_url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "Decomp",
+        "Port"
+      ],
+      "asset_prompt": {
+        "label": "Data.rsdk Game Asset File",
+        "kind": "file",
+        "extensions": [
+          "rsdk"
+        ],
+        "target_filename": "Data.rsdk",
+        "required": false,
+        "help_text": "Copy Data.rsdk from your legally owned PC or console copy of Sonic Mania."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "mania-linux\\.zip$",
+        "binary_hint": "RSDKv5",
+        "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
       }

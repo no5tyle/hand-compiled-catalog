@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sm64coopdx",
+  "name": "sm64coopdx",
+  "game_title": "Super Mario 64",
+  "platform": "N64",
+  "author": "coop-deluxe",
+  "description": "Feature-rich native Linux port of Super Mario 64 with online co-op, Lua modding, widescreen, high framerate, and built-in Steam Deck controller support.",
+  "repo_url": "https://github.com/coop-deluxe/sm64coopdx",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port", "Co-op"],
+  "asset_prompt": {
+    "label": "Super Mario 64 US ROM (baserom.us.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": "baserom.us.z64",
+    "required": false,
+    "help_text": "Supply your legally dumped US Super Mario 64 ROM to extract assets on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "sm64coopdx_Linux\\.zip$",
+    "binary_hint": "sm64coopdx",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

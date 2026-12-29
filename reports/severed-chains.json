@@ -1,0 +1,29 @@
+{
+  "port_id": "severed-chains",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 7,
+      "notes": "Instant battle transitions, crisp 60 FPS battles, zero emulation lag on Additions.",
+      "verified_version": "3.0.0",
+      "date": "2026-12-18"
+    },
+    {
+      "hardware": "Steam Deck LCD",
+      "os": "CachyOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 7,
+      "notes": "Locked 60 FPS in widescreen with native gamepad prompts.",
+      "verified_version": "3.0.0",
+      "date": "2026-12-22"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "trx-tomb-raider",
+  "name": "TRX (Tomb Raider I & II)",
+  "game_title": "Tomb Raider I & II",
+  "platform": "PS1",
+  "author": "LostArtefacts",
+  "description": "Polished open-source native Linux engine port of Tomb Raider I & II (formerly TR1X/TR2X) with 60 FPS, widescreen, controller support, and quality-of-life fixes.",
+  "repo_url": "https://github.com/LostArtefacts/TRX",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS1", "Port"],
+  "asset_prompt": {
+    "label": "Tomb Raider Game Data Folder — Optional",
+    "kind": "directory",
+    "extensions": [],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Supply original Tomb Raider I or II data files inside the TRX game folder."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux\\.zip$",
+    "binary_hint": "TRX",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

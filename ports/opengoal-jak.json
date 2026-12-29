@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "opengoal-jak",
+  "name": "OpenGOAL (Jak Trilogy)",
+  "game_title": "Jak and Daxter / Jak II / Jak 3",
+  "platform": "PS2",
+  "author": "open-goal",
+  "description": "Full native x86-64 decompilation & recompilation of the PS2 Jak and Daxter series with 60–144+ FPS, native widescreen, texture packs, and Steam Deck support.",
+  "repo_url": "https://github.com/open-goal/launcher",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS2", "Decomp", "AppImage"],
+  "asset_prompt": {
+    "label": "PS2 Jak ISO — Optional (imported inside OpenGOAL Launcher)",
+    "kind": "file",
+    "extensions": ["iso"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "OpenGOAL Launcher guides you through selecting your legally dumped Jak 1, Jak II, or Jak 3 PS2 ISO."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "amd64\\.AppImage$",
+    "binary_hint": null,
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

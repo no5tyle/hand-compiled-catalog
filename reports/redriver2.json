@@ -1,0 +1,17 @@
+{
+  "port_id": "redriver2",
+  "reports": [
+    {
+      "hardware": "Steam Deck LCD",
+      "os": "CachyOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "gold",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 7,
+      "notes": "Huge draw-distance upgrade over PS1 original; smooth 60 FPS once disc assets are copied.",
+      "verified_version": "7.4-rc2",
+      "date": "2026-12-20"
+    }
+  ]
+}

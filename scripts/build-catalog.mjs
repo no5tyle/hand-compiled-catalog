@@ -15,8 +15,18 @@ import process from "node:process";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const RECOMPILERS_DIR = path.join(ROOT, "recompilers");
 const PORTS_DIR = path.join(ROOT, "ports");
+const REPORTS_DIR = path.join(ROOT, "reports");
 const OUTPUT_PATH = path.join(ROOT, "catalog.json");
+const SCORES_OUTPUT_PATH = path.join(ROOT, "scores.json");
 const CHECK_ONLY = process.argv.includes("--check");
+
+const RATING_WEIGHTS = {
+  platinum: 100,
+  gold: 85,
+  silver: 70,
+  bronze: 50,
+  borked: 15,
+};
 
 const ALLOWED_PLATFORMS = new Set([
   "Switch",
@@ -301,22 +311,165 @@ const catalog = {
 
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`;
 
+// --- Aggregate community performance reports into scores.json ---
+function scoreToTier(score) {
+  if (score >= 92) return "platinum";
+  if (score >= 78) return "gold";
+  if (score >= 62) return "silver";
+  if (score >= 35) return "bronze";
+  return "borked";
+}
+
+function buildScores(validPortIds) {
+  const portsScores = {};
+  const reportErrors = [];
+
+  if (fs.existsSync(REPORTS_DIR)) {
+    const files = fs
+      .readdirSync(REPORTS_DIR)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+
+    for (const file of files) {
+      let parsed;
+      try {
+        parsed = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, file), "utf8"));
+      } catch (e) {
+        reportErrors.push(`reports/${file}: invalid JSON (${e.message})`);
+        continue;
+      }
+      if (!validPortIds.has(parsed.port_id)) {
+        reportErrors.push(`reports/${file}: unknown port_id '${parsed.port_id}'`);
+        continue;
+      }
+      if (file !== `${parsed.port_id}.json`) {
+        reportErrors.push(`reports/${file}: filename must match port_id`);
+        continue;
+      }
+      if (!Array.isArray(parsed.reports) || parsed.reports.length === 0) {
+        reportErrors.push(`reports/${file}: reports must be a non-empty array`);
+        continue;
+      }
+
+      const validReports = [];
+      for (const r of parsed.reports) {
+        if (!Object.prototype.hasOwnProperty.call(RATING_WEIGHTS, r.rating)) {
+          reportErrors.push(`reports/${file}: invalid rating '${r.rating}'`);
+          continue;
+        }
+        if (typeof r.hardware !== "string" || typeof r.os !== "string") {
+          reportErrors.push(`reports/${file}: report missing hardware or os`);
+          continue;
+        }
+        validReports.push(r);
+      }
+
+      if (validReports.length === 0) continue;
+
+      const avgScore = Math.round(
+        validReports.reduce((acc, r) => acc + RATING_WEIGHTS[r.rating], 0) /
+          validReports.length
+      );
+      const fpsValues = validReports
+        .map((r) => r.fps_avg)
+        .filter((v) => typeof v === "number" && v > 0);
+      const avgFps =
+        fpsValues.length > 0
+          ? Math.round(fpsValues.reduce((a, b) => a + b, 0) / fpsValues.length)
+          : null;
+      const tdpValues = validReports
+        .map((r) => r.tdp_watts)
+        .filter((v) => typeof v === "number" && v > 0);
+      const avgTdp =
+        tdpValues.length > 0
+          ? Math.round(tdpValues.reduce((a, b) => a + b, 0) / tdpValues.length)
+          : null;
+
+      // Per-hardware breakdown
+      const byHardware = {};
+      for (const r of validReports) {
+        if (!byHardware[r.hardware]) byHardware[r.hardware] = [];
+        byHardware[r.hardware].push(r);
+      }
+      const hardwareSummary = {};
+      for (const [hw, list] of Object.entries(byHardware)) {
+        const hwScore = Math.round(
+          list.reduce((a, r) => a + RATING_WEIGHTS[r.rating], 0) / list.length
+        );
+        const hwFps = list
+          .map((r) => r.fps_avg)
+          .filter((v) => typeof v === "number" && v > 0);
+        const hwTdp = list
+          .map((r) => r.tdp_watts)
+          .filter((v) => typeof v === "number" && v > 0);
+        hardwareSummary[hw] = {
+          tier: scoreToTier(hwScore),
+          score: hwScore,
+          report_count: list.length,
+          avg_fps:
+            hwFps.length > 0
+              ? Math.round(hwFps.reduce((a, b) => a + b, 0) / hwFps.length)
+              : null,
+          avg_tdp_watts:
+            hwTdp.length > 0
+              ? Math.round(hwTdp.reduce((a, b) => a + b, 0) / hwTdp.length)
+              : null,
+        };
+      }
+
+      portsScores[parsed.port_id] = {
+        port_id: parsed.port_id,
+        tier: scoreToTier(avgScore),
+        score: avgScore,
+        report_count: validReports.length,
+        avg_fps: avgFps,
+        avg_tdp_watts: avgTdp,
+        by_hardware: hardwareSummary,
+        reports: validReports,
+      };
+    }
+  }
+
+  return {
+    scoresDoc: {
+      scores_version: 1,
+      portal_url: "https://no5tyle.github.io/hand-compiled-catalog/",
+      ports: portsScores,
+    },
+    reportErrors,
+  };
+}
+
+const validPortIds = new Set(portResult.entries.map((p) => p.id));
+const { scoresDoc, reportErrors } = buildScores(validPortIds);
+if (reportErrors.length > 0) {
+  console.error("Performance report validation failed:\n");
+  for (const e of reportErrors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+const serializedScores = `${JSON.stringify(scoresDoc, null, 2)}\n`;
+
 if (CHECK_ONLY) {
   const current = fs.existsSync(OUTPUT_PATH)
     ? fs.readFileSync(OUTPUT_PATH, "utf8")
     : "";
-  if (current !== serialized) {
+  const currentScores = fs.existsSync(SCORES_OUTPUT_PATH)
+    ? fs.readFileSync(SCORES_OUTPUT_PATH, "utf8")
+    : "";
+  if (current !== serialized || currentScores !== serializedScores) {
     console.error(
-      "catalog.json is out of date. Run `node scripts/build-catalog.mjs` and commit the updated catalog.json."
+      "catalog.json or scores.json is out of date. Run `node scripts/build-catalog.mjs` and commit."
     );
     process.exit(1);
   }
   console.log(
-    `Validated ${recompResult.entries.length} recompilers and ${portResult.entries.length} ports; catalog.json is up to date.`
+    `Validated ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports.`
   );
 } else {
   fs.writeFileSync(OUTPUT_PATH, serialized, "utf8");
+  fs.writeFileSync(SCORES_OUTPUT_PATH, serializedScores, "utf8");
   console.log(
-    `Validated ${recompResult.entries.length} recompilers and ${portResult.entries.length} ports; wrote catalog.json.`
+    `Validated ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json and scores.json.`
   );
 }

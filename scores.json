@@ -1,0 +1,856 @@
+{
+  "scores_version": 1,
+  "portal_url": "https://no5tyle.github.io/hand-compiled-catalog/",
+  "ports": {
+    "banjo-recompiled": {
+      "port_id": "banjo-recompiled",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 3,
+      "avg_fps": 98,
+      "avg_tdp_watts": 9,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 8
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 8
+        },
+        "Legion Go": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 144,
+          "avg_tdp_watts": 12
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "Runs locked 90 FPS at native 16:10 with RT64 Vulkan.",
+          "verified_version": "1.0.2",
+          "date": "2026-12-14"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "Zero stutter, native controller bindings work immediately.",
+          "verified_version": "1.0.2",
+          "date": "2026-12-21"
+        },
+        {
+          "hardware": "Legion Go",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 144,
+          "resolution": "1920x1200",
+          "tdp_watts": 12,
+          "notes": "Silky smooth 144 FPS at 1200p.",
+          "verified_version": "1.0.2",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    "devilutionx": {
+      "port_id": "devilutionx",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 75,
+      "avg_tdp_watts": 5,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 5
+        },
+        "Linux Desktop": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": null
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 5,
+          "notes": "Runs effortlessly at ~5W TDP with full gamepad radial menu and native widescreen.",
+          "verified_version": "1.5.5",
+          "date": "2026-12-15"
+        },
+        {
+          "hardware": "Linux Desktop",
+          "os": "Ubuntu",
+          "gpu": "Intel Iris Xe",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1920x1080",
+          "tdp_watts": null,
+          "notes": "AppImage launches instantly on any Linux distro.",
+          "verified_version": "1.5.5",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "dinosaur-planet-recompiled": {
+      "port_id": "dinosaur-planet-recompiled",
+      "tier": "gold",
+      "score": 85,
+      "report_count": 1,
+      "avg_fps": 60,
+      "avg_tdp_watts": 8,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 8
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "gold",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "AppImage runs smoothly at 60 FPS; occasional prototype-era quirks as expected.",
+          "verified_version": "0.3.1",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    "goemon64-recompiled": {
+      "port_id": "goemon64-recompiled",
+      "tier": "gold",
+      "score": 85,
+      "report_count": 2,
+      "avg_fps": 90,
+      "avg_tdp_watts": 8,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 8
+        },
+        "Linux Desktop": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 120,
+          "avg_tdp_watts": null
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "gold",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "Playable start to finish at 60 FPS; minor dev-build UI quirks occasionally.",
+          "verified_version": "0.2.0-dev",
+          "date": "2026-12-16"
+        },
+        {
+          "hardware": "Linux Desktop",
+          "os": "Arch Linux",
+          "gpu": "AMD Radeon RX 6700 XT",
+          "rating": "gold",
+          "fps_avg": 120,
+          "resolution": "2560x1440",
+          "tdp_watts": null,
+          "notes": "Great performance with RT64 Vulkan backend.",
+          "verified_version": "0.2.0-dev",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    "mariokart64-recompiled": {
+      "port_id": "mariokart64-recompiled",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 75,
+      "avg_tdp_watts": 7,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 7
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 7
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Locked 90 FPS in 16:10 widescreen, 4-player splitscreen holds 60+ FPS effortlessly.",
+          "verified_version": "1.0.0",
+          "date": "2026-12-18"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Zero issues; works immediately after selecting US ROM.",
+          "verified_version": "1.0.0",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    "opengoal-jak": {
+      "port_id": "opengoal-jak",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 3,
+      "avg_fps": 90,
+      "avg_tdp_watts": 9,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 8
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 8
+        },
+        "Legion Go": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 120,
+          "avg_tdp_watts": 12
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "Jak 1 and Jak II both run locked 60–90 FPS at very low power draw (~7-8W).",
+          "verified_version": "2.13.3",
+          "date": "2026-12-17"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "AppImage launches cleanly in Gaming Mode; ISO extraction takes ~2 minutes.",
+          "verified_version": "2.13.3",
+          "date": "2026-12-23"
+        },
+        {
+          "hardware": "Legion Go",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 120,
+          "resolution": "1920x1200",
+          "tdp_watts": 12,
+          "notes": "Flawless 120 FPS with HD texture packs.",
+          "verified_version": "2.13.3",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    "perfect-dark": {
+      "port_id": "perfect-dark",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 165,
+      "avg_tdp_watts": 6,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 6
+        },
+        "Linux Desktop": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 240,
+          "avg_tdp_watts": null
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 6,
+          "notes": "Locked 90 FPS with dual-analog and gyro aiming; ~6W TDP gives 7+ hours battery.",
+          "verified_version": "ci-dev-build",
+          "date": "2026-12-18"
+        },
+        {
+          "hardware": "Linux Desktop",
+          "os": "Fedora",
+          "gpu": "NVIDIA RTX 4070",
+          "rating": "platinum",
+          "fps_avg": 240,
+          "resolution": "2560x1440",
+          "tdp_watts": null,
+          "notes": "Razor-sharp mouse & keyboard FPS experience at 240 Hz.",
+          "verified_version": "ci-dev-build",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    "redriver2": {
+      "port_id": "redriver2",
+      "tier": "gold",
+      "score": 85,
+      "report_count": 1,
+      "avg_fps": 60,
+      "avg_tdp_watts": 7,
+      "by_hardware": {
+        "Steam Deck LCD": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 7
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "gold",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Huge draw-distance upgrade over PS1 original; smooth 60 FPS once disc assets are copied.",
+          "verified_version": "7.4-rc2",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    "severed-chains": {
+      "port_id": "severed-chains",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 60,
+      "avg_tdp_watts": 7,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 7
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 7
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Instant battle transitions, crisp 60 FPS battles, zero emulation lag on Additions.",
+          "verified_version": "3.0.0",
+          "date": "2026-12-18"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Locked 60 FPS in widescreen with native gamepad prompts.",
+          "verified_version": "3.0.0",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    "ship-of-harkinian": {
+      "port_id": "ship-of-harkinian",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 75,
+      "avg_tdp_watts": 6,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 6
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 6
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 6,
+          "notes": "AppImage runs natively at 90 FPS with gyro aiming, free camera, and randomizer.",
+          "verified_version": "9.3.3",
+          "date": "2026-12-19"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 6,
+          "notes": "Flawless native performance; 3DS texture pack runs locked 60 FPS.",
+          "verified_version": "9.3.3",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    "sm64coopdx": {
+      "port_id": "sm64coopdx",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 105,
+      "avg_tdp_watts": 8,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 6
+        },
+        "ROG Ally": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 120,
+          "avg_tdp_watts": 9
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 6,
+          "notes": "60–90 FPS with online co-op lobbies and Lua mods working smoothly.",
+          "verified_version": "1.5.1",
+          "date": "2026-12-19"
+        },
+        {
+          "hardware": "ROG Ally",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 120,
+          "resolution": "1920x1080",
+          "tdp_watts": 9,
+          "notes": "Locked 120 FPS at 1080p.",
+          "verified_version": "1.5.1",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    "sonic-mania-decomp": {
+      "port_id": "sonic-mania-decomp",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 1,
+      "avg_fps": 60,
+      "avg_tdp_watts": 5,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 5
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 5,
+          "notes": "Native RSDKv5 build runs locked 60 FPS at 5W with full mod support.",
+          "verified_version": "1.1.1",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    "sonic3-air": {
+      "port_id": "sonic3-air",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 1,
+      "avg_fps": 60,
+      "avg_tdp_watts": 5,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 5
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 5,
+          "notes": "Flawless 60 FPS widescreen with zero tinkering after pointing at Sonic 3 & Knuckles ROM.",
+          "verified_version": "26.03.28.0",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    "starfox64-recompiled": {
+      "port_id": "starfox64-recompiled",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 2,
+      "avg_fps": 105,
+      "avg_tdp_watts": 9,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 7
+        },
+        "ROG Ally": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 120,
+          "avg_tdp_watts": 10
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Locked 90 FPS in widescreen with RT64; crisp controls.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-16"
+        },
+        {
+          "hardware": "ROG Ally",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 120,
+          "resolution": "1920x1080",
+          "tdp_watts": 10,
+          "notes": "Locked 120 FPS at 1080p.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    "trx-tomb-raider": {
+      "port_id": "trx-tomb-raider",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 1,
+      "avg_fps": 90,
+      "avg_tdp_watts": 5,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 5
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 5,
+          "notes": "Locked 90 FPS at 5W TDP with modern dual-analog controls and widescreen.",
+          "verified_version": "1.13",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    "unleashed-recompiled": {
+      "port_id": "unleashed-recompiled",
+      "tier": "platinum",
+      "score": 93,
+      "report_count": 4,
+      "avg_fps": 81,
+      "avg_tdp_watts": 14,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 13
+        },
+        "Steam Deck LCD": {
+          "tier": "gold",
+          "score": 85,
+          "report_count": 1,
+          "avg_fps": 58,
+          "avg_tdp_watts": 14
+        },
+        "ROG Ally": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 15
+        },
+        "Linux Desktop": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 144,
+          "avg_tdp_watts": null
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "gold",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 13,
+          "notes": "Requires vm.mmap_min_addr=0. Runs 60 FPS in most stages with occasional dips to 45–50 in heavy Adabat water sections.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-12"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "gold",
+          "fps_avg": 58,
+          "resolution": "1280x800",
+          "tdp_watts": 14,
+          "notes": "Smooth after enabling vm.mmap_min_addr=0 via Hand Compiled settings. Recommended 60 FPS cap.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-22"
+        },
+        {
+          "hardware": "ROG Ally",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1920x1080",
+          "tdp_watts": 15,
+          "notes": "Solid 60 FPS at 1080p at 15W TDP.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-19"
+        },
+        {
+          "hardware": "Linux Desktop",
+          "os": "Arch Linux",
+          "gpu": "AMD Radeon RX 7800 XT",
+          "rating": "platinum",
+          "fps_avg": 144,
+          "resolution": "2560x1440",
+          "tdp_watts": null,
+          "notes": "Locked 144 FPS at 1440p with 4x MSAA.",
+          "verified_version": "1.0.3",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    "zelda64-recompiled": {
+      "port_id": "zelda64-recompiled",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 3,
+      "avg_fps": 90,
+      "avg_tdp_watts": 9,
+      "by_hardware": {
+        "Steam Deck OLED": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 90,
+          "avg_tdp_watts": 7
+        },
+        "Steam Deck LCD": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 60,
+          "avg_tdp_watts": 8
+        },
+        "ROG Ally": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": 120,
+          "avg_tdp_watts": 11
+        }
+      },
+      "reports": [
+        {
+          "hardware": "Steam Deck OLED",
+          "os": "SteamOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 90,
+          "resolution": "1280x800",
+          "tdp_watts": 7,
+          "notes": "Locked 90 FPS at native 16:10 with RT64 Vulkan backend and full dual-analog camera.",
+          "verified_version": "1.2.2",
+          "date": "2026-12-15"
+        },
+        {
+          "hardware": "Steam Deck LCD",
+          "os": "CachyOS",
+          "gpu": "AMD Van Gogh (RDNA 2)",
+          "rating": "platinum",
+          "fps_avg": 60,
+          "resolution": "1280x800",
+          "tdp_watts": 8,
+          "notes": "Flawless 60 FPS out of the box in Gaming Mode with native gamepad layout.",
+          "verified_version": "1.2.2",
+          "date": "2026-12-20"
+        },
+        {
+          "hardware": "ROG Ally",
+          "os": "Bazzite",
+          "gpu": "AMD Z1 Extreme (RDNA 3)",
+          "rating": "platinum",
+          "fps_avg": 120,
+          "resolution": "1920x1080",
+          "tdp_watts": 11,
+          "notes": "Locked 120 FPS at 1080p with HD texture packs enabled.",
+          "verified_version": "1.2.2",
+          "date": "2026-12-18"
+        }
+      ]
+    }
+  }
+}

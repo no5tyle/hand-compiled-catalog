@@ -1,0 +1,29 @@
+{
+  "port_id": "goemon64-recompiled",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "gold",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 8,
+      "notes": "Playable start to finish at 60 FPS; minor dev-build UI quirks occasionally.",
+      "verified_version": "0.2.0-dev",
+      "date": "2026-12-16"
+    },
+    {
+      "hardware": "Linux Desktop",
+      "os": "Arch Linux",
+      "gpu": "AMD Radeon RX 6700 XT",
+      "rating": "gold",
+      "fps_avg": 120,
+      "resolution": "2560x1440",
+      "tdp_watts": null,
+      "notes": "Great performance with RT64 Vulkan backend.",
+      "verified_version": "0.2.0-dev",
+      "date": "2026-12-20"
+    }
+  ]
+}

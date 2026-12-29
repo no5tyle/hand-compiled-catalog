@@ -1,0 +1,29 @@
+{
+  "port_id": "devilutionx",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 90,
+      "resolution": "1280x800",
+      "tdp_watts": 5,
+      "notes": "Runs effortlessly at ~5W TDP with full gamepad radial menu and native widescreen.",
+      "verified_version": "1.5.5",
+      "date": "2026-12-15"
+    },
+    {
+      "hardware": "Linux Desktop",
+      "os": "Ubuntu",
+      "gpu": "Intel Iris Xe",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1920x1080",
+      "tdp_watts": null,
+      "notes": "AppImage launches instantly on any Linux distro.",
+      "verified_version": "1.5.5",
+      "date": "2026-12-17"
+    }
+  ]
+}

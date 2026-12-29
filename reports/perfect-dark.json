@@ -1,0 +1,29 @@
+{
+  "port_id": "perfect-dark",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 90,
+      "resolution": "1280x800",
+      "tdp_watts": 6,
+      "notes": "Locked 90 FPS with dual-analog and gyro aiming; ~6W TDP gives 7+ hours battery.",
+      "verified_version": "ci-dev-build",
+      "date": "2026-12-18"
+    },
+    {
+      "hardware": "Linux Desktop",
+      "os": "Fedora",
+      "gpu": "NVIDIA RTX 4070",
+      "rating": "platinum",
+      "fps_avg": 240,
+      "resolution": "2560x1440",
+      "tdp_watts": null,
+      "notes": "Razor-sharp mouse & keyboard FPS experience at 240 Hz.",
+      "verified_version": "ci-dev-build",
+      "date": "2026-12-14"
+    }
+  ]
+}

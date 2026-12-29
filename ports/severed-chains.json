@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "severed-chains",
+  "name": "Severed Chains",
+  "game_title": "The Legend of Dragoon",
+  "platform": "PS1",
+  "author": "Legend-of-Dragoon-Modding",
+  "description": "Native reverse-engineered engine port of PS1 RPG The Legend of Dragoon with instant loading, 60 FPS, widescreen, modding, and dedicated Steam Deck support.",
+  "repo_url": "https://github.com/Legend-of-Dragoon-Modding/Severed-Chains",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS1", "Port", "RPG"],
+  "asset_prompt": {
+    "label": "Legend of Dragoon PS1 Discs Folder — Optional",
+    "kind": "directory",
+    "extensions": [],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Place your legally dumped 4-disc .bin/.cue or .iso files into the Severed Chains isos/ directory."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Severed_Chains_Linux\\.tar\\.gz$",
+    "binary_hint": "SeveredChains",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

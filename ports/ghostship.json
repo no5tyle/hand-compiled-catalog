@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "ghostship",
+  "name": "Ghostship",
+  "game_title": "Super Mario 64",
+  "platform": "N64",
+  "author": "HarbourMasters",
+  "description": "HarbourMasters native Linux port of Super Mario 64 built on libultraship with modern renderer, enhancements, widescreen, and Steam Deck friendly UI.",
+  "repo_url": "https://github.com/HarbourMasters/Ghostship",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port"],
+  "asset_prompt": {
+    "label": "Super Mario 64 US ROM (.z64) — Optional (or select on first launch)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Ghostship extracts assets from your legally dumped ROM automatically on first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux\\.zip$",
+    "binary_hint": "Ghostship",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

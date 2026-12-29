@@ -1,0 +1,17 @@
+{
+  "port_id": "sonic3-air",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 5,
+      "notes": "Flawless 60 FPS widescreen with zero tinkering after pointing at Sonic 3 & Knuckles ROM.",
+      "verified_version": "26.03.28.0",
+      "date": "2026-12-21"
+    }
+  ]
+}

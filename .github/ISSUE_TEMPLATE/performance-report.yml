@@ -1,0 +1,85 @@
+name: Performance Report
+description: Submit a hardware & Linux distro performance score for a game port in Hand Compiled
+title: "[Report] <Port Name> on <Hardware> (<OS>)"
+labels: ["performance-report"]
+body:
+  - type: input
+    id: port_id
+    attributes:
+      label: Port ID
+      description: Catalog ID of the game port (e.g., zelda64-recompiled, unleashed-recompiled, opengoal-jak)
+      placeholder: zelda64-recompiled
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Hardware Profile
+      options:
+        - Steam Deck OLED
+        - Steam Deck LCD
+        - ROG Ally
+        - ROG Ally X
+        - Legion Go
+        - Linux Desktop
+        - Linux Laptop
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Linux Distribution
+      options:
+        - SteamOS
+        - Bazzite
+        - CachyOS
+        - Arch Linux
+        - Fedora
+        - Ubuntu
+        - ChimeraOS
+        - NixOS
+        - Other Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Compatibility & Performance Rating
+      description: "Platinum = flawless out-of-the-box; Gold = runs great with minor setup; Silver = playable with minor issues; Bronze = runs with noticeable issues; Borked = won't launch or unplayable."
+      options:
+        - platinum
+        - gold
+        - silver
+        - bronze
+        - borked
+    validations:
+      required: true
+  - type: input
+    id: fps_avg
+    attributes:
+      label: Average FPS
+      placeholder: "60"
+    validations:
+      required: true
+  - type: input
+    id: resolution
+    attributes:
+      label: Resolution
+      placeholder: "1280x800"
+  - type: input
+    id: tdp_watts
+    attributes:
+      label: Typical TDP (Watts, optional for handhelds)
+      placeholder: "8"
+  - type: input
+    id: verified_version
+    attributes:
+      label: Port Release Version
+      placeholder: "1.2.2"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes & Recommended Settings
+      description: Share launch flags, controller quirks, or TDP/FPS tips.
+    validations:
+      required: true

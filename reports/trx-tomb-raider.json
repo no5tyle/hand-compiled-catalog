@@ -1,0 +1,17 @@
+{
+  "port_id": "trx-tomb-raider",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 90,
+      "resolution": "1280x800",
+      "tdp_watts": 5,
+      "notes": "Locked 90 FPS at 5W TDP with modern dual-analog controls and widescreen.",
+      "verified_version": "1.13",
+      "date": "2026-12-18"
+    }
+  ]
+}

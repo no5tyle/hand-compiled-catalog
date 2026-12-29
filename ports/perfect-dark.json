@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "perfect-dark",
+  "name": "Perfect Dark PC Port",
+  "game_title": "Perfect Dark",
+  "platform": "N64",
+  "author": "fgsfdsfgs",
+  "description": "Widely acclaimed native C port of Rare's Perfect Dark with unlocked framerates, widescreen, modern dual-analog and mouse/keyboard controls, and mod support.",
+  "repo_url": "https://github.com/fgsfdsfgs/perfect_dark",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Port", "FPS"],
+  "asset_prompt": {
+    "label": "Perfect Dark NTSC Final ROM (pd.ntsc-final.z64)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": "data/pd.ntsc-final.z64",
+    "required": false,
+    "help_text": "Place your legally dumped NTSC v1.1 ROM into data/pd.ntsc-final.z64."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "x86_64-linux\\.tar\\.gz$",
+    "binary_hint": "pd.x86_64",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

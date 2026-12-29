@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "dinosaur-planet-recompiled",
+  "name": "Dinosaur Planet: Recompiled",
+  "game_title": "Dinosaur Planet",
+  "platform": "N64",
+  "author": "DinosaurPlanetRecomp",
+  "description": "Static recompilation of Rare's unreleased N64 Dinosaur Planet prototype powered by N64Recomp and RT64, shipped as a portable Linux x64 AppImage.",
+  "repo_url": "https://github.com/DinosaurPlanetRecomp/dino-recomp",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Recomp", "AppImage"],
+  "asset_prompt": {
+    "label": "Dinosaur Planet ROM (.z64) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Select your Dinosaur Planet ROM now or during first launch."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux-x64\\.AppImage$",
+    "binary_hint": null,
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

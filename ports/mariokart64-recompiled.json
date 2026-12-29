@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "mariokart64-recompiled",
+  "name": "Mario Kart 64: Recompiled",
+  "game_title": "Mario Kart 64",
+  "platform": "N64",
+  "author": "sonicdcer",
+  "description": "Static recompilation of Mario Kart 64 built on N64Recomp and RT64 with native widescreen, high framerate, instant loading, and modern controller support.",
+  "repo_url": "https://github.com/sonicdcer/MarioKart64Recomp",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["N64", "Recomp", "Vulkan"],
+  "asset_prompt": {
+    "label": "Mario Kart 64 US ROM (.z64) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": ["z64", "n64", "v64"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Supply your legally dumped Mario Kart 64 US ROM now or via the built-in first-run selector."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux-X64-Release\\.zip$",
+    "binary_hint": "MarioKart64Recompiled",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

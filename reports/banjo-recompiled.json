@@ -1,0 +1,41 @@
+{
+  "port_id": "banjo-recompiled",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 90,
+      "resolution": "1280x800",
+      "tdp_watts": 8,
+      "notes": "Runs locked 90 FPS at native 16:10 with RT64 Vulkan.",
+      "verified_version": "1.0.2",
+      "date": "2026-12-14"
+    },
+    {
+      "hardware": "Steam Deck LCD",
+      "os": "CachyOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 8,
+      "notes": "Zero stutter, native controller bindings work immediately.",
+      "verified_version": "1.0.2",
+      "date": "2026-12-21"
+    },
+    {
+      "hardware": "Legion Go",
+      "os": "Bazzite",
+      "gpu": "AMD Z1 Extreme (RDNA 3)",
+      "rating": "platinum",
+      "fps_avg": 144,
+      "resolution": "1920x1200",
+      "tdp_watts": 12,
+      "notes": "Silky smooth 144 FPS at 1200p.",
+      "verified_version": "1.0.2",
+      "date": "2026-12-19"
+    }
+  ]
+}

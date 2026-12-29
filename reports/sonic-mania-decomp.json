@@ -1,0 +1,17 @@
+{
+  "port_id": "sonic-mania-decomp",
+  "reports": [
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "SteamOS",
+      "gpu": "AMD Van Gogh (RDNA 2)",
+      "rating": "platinum",
+      "fps_avg": 60,
+      "resolution": "1280x800",
+      "tdp_watts": 5,
+      "notes": "Native RSDKv5 build runs locked 60 FPS at 5W with full mod support.",
+      "verified_version": "1.1.1",
+      "date": "2026-12-16"
+    }
+  ]
+}

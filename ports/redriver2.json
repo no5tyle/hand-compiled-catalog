@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "redriver2",
+  "name": "REDRIVER2",
+  "game_title": "Driver 2",
+  "platform": "PS1",
+  "author": "OpenDriver2",
+  "description": "Native Linux open-source reverse-engineered PC port of PlayStation 1 classic Driver 2 with widescreen, draw distance boosts, and analog controller support.",
+  "repo_url": "https://github.com/OpenDriver2/REDRIVER2",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS1", "Port"],
+  "asset_prompt": {
+    "label": "Driver 2 PS1 Disc Image (.bin/.iso) — Optional",
+    "kind": "file",
+    "extensions": ["bin", "iso", "cue"],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Extract or point REDRIVER2 at your legally dumped Driver 2 PS1 disc files."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux_Release\\.tar\\.gz$",
+    "binary_hint": "REDRIVER2",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sonic3-air",
+  "name": "Sonic 3 A.I.R.",
+  "game_title": "Sonic the Hedgehog 3 & Knuckles",
+  "platform": "Multi",
+  "author": "Eukaryot",
+  "description": "Celebrated native Linux widescreen remaster and engine port of Sonic 3 & Knuckles with 60 FPS, Drop Dash, modding, and full Steam Deck controller support.",
+  "repo_url": "https://github.com/Eukaryot/sonic3air",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["Port", "Sega"],
+  "asset_prompt": {
+    "label": "Sonic 3 & Knuckles Steam ROM (Sonic_Knuckles_wSonic3.bin)",
+    "kind": "file",
+    "extensions": ["bin", "md", "gen"],
+    "target_filename": "Sonic_Knuckles_wSonic3.bin",
+    "required": false,
+    "help_text": "Supply your legally owned Sonic 3 & Knuckles ROM (e.g. from Sega Mega Drive & Genesis Classics)."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "sonic3air_game\\.tar\\.gz$",
+    "binary_hint": "sonic3air_linux",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

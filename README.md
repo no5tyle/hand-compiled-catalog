@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-light.png">
-  <img alt="Hand Compiled — Community Catalog" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-dark.png" width="100%">
+  <img alt="Hand Compiled — Community Catalog & Performance DB" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-dark.png" width="100%">
 </picture>
 
 <br />
@@ -13,10 +13,10 @@
   <a href="https://github.com/no5tyle/hand-compiled-catalog/actions/workflows/ci.yml">
     <img alt="Catalog Validation CI" src="https://img.shields.io/github/actions/workflow/status/no5tyle/hand-compiled-catalog/ci.yml?branch=main&label=Catalog%20CI&style=flat-square&color=10b981">
   </a>
-  <a href="https://github.com/no5tyle/hand-compiled">
-    <img alt="Hand Compiled Launcher" src="https://img.shields.io/badge/Launcher-Hand%20Compiled-2563eb?style=flat-square">
+  <a href="https://no5tyle.github.io/hand-compiled-catalog/">
+    <img alt="Compatibility Portal" src="https://img.shields.io/badge/Web%20Portal-Hand%20Compiled%20DB-2563eb?style=flat-square">
   </a>
-  <img alt="9 Ports" src="https://img.shields.io/badge/Ports-9-171717?style=flat-square">
+  <img alt="21 Ports" src="https://img.shields.io/badge/Ports-21-171717?style=flat-square">
   <img alt="9 Recompilers" src="https://img.shields.io/badge/Recompilers-9-171717?style=flat-square">
   <a href="LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-525252?style=flat-square">
@@ -24,31 +24,43 @@
 </p>
 
 <p>
-  <strong>Community-maintained registry of playable game port recipes and generic CLI recompilers for <a href="https://github.com/no5tyle/hand-compiled">Hand Compiled</a>.</strong><br />
-  Submit a single JSON pull request to add a new port or console recompiler — users receive updates immediately via <strong>Refresh Catalog</strong>.
+  <strong>Community registry of playable game port recipes, generic CLI recompilers, and hardware/OS performance scores for <a href="https://github.com/no5tyle/hand-compiled">Hand Compiled</a>.</strong><br />
+  Browse benchmarks live at <a href="https://no5tyle.github.io/hand-compiled-catalog/"><strong>no5tyle.github.io/hand-compiled-catalog</strong></a> or sync directly inside the launcher.
 </p>
 
 </div>
 
 ---
 
-## Catalog Contents
+## Playable Game Ports (`ports/` — 21 Verified Linux Releases)
 
-### Playable Game Ports (`ports/`)
-
-| Port | Original Game | Console | Delivery | Upstream |
+| Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
 | **Zelda 64: Recompiled** | Majora's Mask | `N64` | Linux x64 Zip | [Zelda64Recomp/Zelda64Recomp](https://github.com/Zelda64Recomp/Zelda64Recomp) |
 | **Banjo: Recompiled** | Banjo-Kazooie | `N64` | Linux x64 Tarball | [BanjoRecomp/BanjoRecomp](https://github.com/BanjoRecomp/BanjoRecomp) |
 | **Star Fox 64: Recompiled** | Star Fox 64 | `N64` | Linux x64 Zip | [sonicdcer/Starfox64Recomp](https://github.com/sonicdcer/Starfox64Recomp) |
+| **Mario Kart 64: Recompiled** | Mario Kart 64 | `N64` | Linux x64 Zip | [sonicdcer/MarioKart64Recomp](https://github.com/sonicdcer/MarioKart64Recomp) |
 | **Goemon 64: Recompiled** | Mystical Ninja Starring Goemon | `N64` | Linux x64 Zip | [klorfmorf/Goemon64Recomp](https://github.com/klorfmorf/Goemon64Recomp) |
-| **Unleashed Recompiled** | Sonic Unleashed | `Xbox 360` | Flatpak Bundle | [hedge-dev/UnleashedRecomp](https://github.com/hedge-dev/UnleashedRecomp) |
+| **Dinosaur Planet: Recompiled** | Dinosaur Planet | `N64` | AppImage | [DinosaurPlanetRecomp/dino-recomp](https://github.com/DinosaurPlanetRecomp/dino-recomp) |
+| **Perfect Dark PC Port** | Perfect Dark | `N64` | Linux x86_64 Tarball | [fgsfdsfgs/perfect_dark](https://github.com/fgsfdsfgs/perfect_dark) |
+| **sm64coopdx** | Super Mario 64 | `N64` | Linux Zip | [coop-deluxe/sm64coopdx](https://github.com/coop-deluxe/sm64coopdx) |
+| **Ghostship** | Super Mario 64 | `N64` | Linux Zip | [HarbourMasters/Ghostship](https://github.com/HarbourMasters/Ghostship) |
 | **Ship of Harkinian** | Ocarina of Time | `N64` | AppImage | [HarbourMasters/Shipwright](https://github.com/HarbourMasters/Shipwright) |
 | **2Ship2Harkinian** | Majora's Mask | `N64` | Linux Zip | [HarbourMasters/2ship2harkinian](https://github.com/HarbourMasters/2ship2harkinian) |
 | **Starship** | Star Fox 64 | `N64` | Linux Zip | [HarbourMasters/Starship](https://github.com/HarbourMasters/Starship) |
 | **SpaghettiKart** | Mario Kart 64 | `N64` | Linux Zip | [HarbourMasters/SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart) |
+| **OpenGOAL (Jak Trilogy)** | Jak 1, Jak II, Jak 3 | `PS2` | AppImage | [open-goal/launcher](https://github.com/open-goal/launcher) |
+| **REDRIVER2** | Driver 2 | `PS1` | Linux Tarball | [OpenDriver2/REDRIVER2](https://github.com/OpenDriver2/REDRIVER2) |
+| **Severed Chains** | The Legend of Dragoon | `PS1` | Linux Tarball | [Legend-of-Dragoon-Modding/Severed-Chains](https://github.com/Legend-of-Dragoon-Modding/Severed-Chains) |
+| **TRX (Tomb Raider I & II)** | Tomb Raider I & II | `PS1` | Linux Zip | [LostArtefacts/TRX](https://github.com/LostArtefacts/TRX) |
+| **DevilutionX** | Diablo & Hellfire | `PS1` | AppImage | [diasurgical/devilutionX](https://github.com/diasurgical/devilutionX) |
+| **Unleashed Recompiled** | Sonic Unleashed | `Xbox 360` | Flatpak Bundle | [hedge-dev/UnleashedRecomp](https://github.com/hedge-dev/UnleashedRecomp) |
+| **Sonic Mania (RSDKv5)** | Sonic Mania | `Multi` | Linux Zip | [RSDKModding/Sonic-Mania-Decompilation](https://github.com/RSDKModding/Sonic-Mania-Decompilation) |
+| **Sonic 3 A.I.R.** | Sonic 3 & Knuckles | `Multi` | Linux Tarball | [Eukaryot/sonic3air](https://github.com/Eukaryot/sonic3air) |
 
-### Generic CLI Recompilers (`recompilers/`)
+---
+
+## Generic CLI Recompilers (`recompilers/`)
 
 | Tool | Console | Install Method | Upstream |
 | :--- | :---: | :--- | :--- |
@@ -64,22 +76,16 @@
 
 ---
 
-## Submitting a PR
+## Community Performance Reports (`reports/` → `scores.json`)
 
-1. Fork this repository and add a JSON file matching its `"id"`:
-   - New playable game port → `ports/<id>.json` ([`schema/port.schema.json`](schema/port.schema.json))
-   - New generic CLI recompiler → `recompilers/<id>.json` ([`schema/recompiler.schema.json`](schema/recompiler.schema.json))
-2. Validate and rebuild the merged [`catalog.json`](catalog.json):
-   ```bash
-   node scripts/build-catalog.mjs
-   ```
-3. Commit your new JSON file alongside the updated `catalog.json` and open a Pull Request. CI verifies schema conformance and `catalog.json` sync automatically.
+Each port's hardware and Linux distro benchmarks live in `reports/<port_id>.json` and are aggregated by `node scripts/build-catalog.mjs` into `scores.json` + the [Hand Compiled DB Web Portal](https://no5tyle.github.io/hand-compiled-catalog/).
+
+- **Submit a benchmark in 30 seconds:** Use our [Performance Report Form](https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml) or open a PR editing `reports/<port_id>.json` and running `node scripts/build-catalog.mjs`.
+- **Rating tiers:** `platinum` (100) · `gold` (85) · `silver` (70) · `bronze` (50) · `borked` (15).
 
 > [!IMPORTANT]
 > **Security & Legal Policy:** All PRs require maintainer review before merging to `main`. Remote shell pipes (`curl ... | sh`), untrusted mirrors, ROMs, BIOS files, encryption keys, and compiled binaries are strictly prohibited.
 
----
-
 ## License
 
-Catalog metadata and validation scripts are licensed under the **[MIT License](LICENSE)**. Upstream recompilers and game ports remain subject to their respective repository licenses.
+Catalog metadata, portal, and scripts are licensed under the **[MIT License](LICENSE)**. Upstream recompilers and game ports remain subject to their respective repository licenses.
