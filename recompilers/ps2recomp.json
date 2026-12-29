@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "ps2recomp",
+  "name": "PS2Recomp",
+  "game_title": "PlayStation 2 (Emotion Engine) Static Recompiler",
+  "platform": "PS2",
+  "version": "0.4.0",
+  "description": "Parses PlayStation 2 ELF executables, decodes Emotion Engine MIPS R5900 instructions, and emits native C++ source code.",
+  "author": "ran-j",
+  "repo_url": "https://github.com/ran-j/PS2Recomp",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS2", "MIPS R5900"],
+  "recompiler": {
+    "command": "./ps2recomp",
+    "args_template": ["{config_toml}", "{extra_args}"],
+    "working_dir": "~/.local/share/hand-compiled/tools/ps2recomp/build",
+    "expected_output_binary": null,
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "config_toml",
+        "label": "PS2Recomp Config (TOML)",
+        "kind": "file",
+        "placeholder": "/home/deck/Games/PS2/game_recomp.toml",
+        "default_value": "",
+        "required": true,
+        "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches."
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "--single-file",
+        "default_value": "",
+        "required": false,
+        "help_text": null
+      }
+    ],
+    "install": {
+      "method": "git_cmake",
+      "install_dir": "~/.local/share/hand-compiled/tools/ps2recomp",
+      "check_binary": "build/ps2recomp",
+      "post_install_commands": []
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "psprecomp",
+  "name": "psprecomp",
+  "game_title": "PlayStation Portable (Allegrex MIPS) Recompiler",
+  "platform": "PSP",
+  "version": "0.2.0",
+  "description": "Statically recompiles PSP Allegrex MIPS PRX/ELF binaries into native C++ linked against a host GU/GE and kernel runtime.",
+  "author": "sp00nznet",
+  "repo_url": "https://github.com/sp00nznet/psprecomp",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PSP", "MIPS"],
+  "recompiler": {
+    "command": "./psprecomp",
+    "args_template": ["{psp_binary}", "-o", "{output_dir}", "{extra_args}"],
+    "working_dir": "~/.local/share/hand-compiled/tools/psprecomp/build",
+    "expected_output_binary": "{output_dir}/psp_recomp",
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "psp_binary",
+        "label": "PSP EBOOT.BIN / ISO",
+        "kind": "file",
+        "placeholder": "/home/deck/Games/PSP/Game/EBOOT.BIN",
+        "default_value": "",
+        "required": true,
+        "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image."
+      },
+      {
+        "key": "output_dir",
+        "label": "Output Directory",
+        "kind": "directory",
+        "placeholder": "~/.local/share/hand-compiled/compiled/psp-title",
+        "default_value": "~/.local/share/hand-compiled/compiled/psp-title",
+        "required": true,
+        "help_text": null
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "--build-native",
+        "default_value": "",
+        "required": false,
+        "help_text": null
+      }
+    ],
+    "install": {
+      "method": "git_cmake",
+      "install_dir": "~/.local/share/hand-compiled/tools/psprecomp",
+      "check_binary": "build/psprecomp",
+      "post_install_commands": []
+    }
+  }
+}

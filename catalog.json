@@ -1,0 +1,570 @@
+{
+  "catalog_version": 1,
+  "repository": "https://github.com/no5tyle/hand-compiled-catalog",
+  "recompilers": [
+    {
+      "schema_version": 1,
+      "id": "switch2recomp",
+      "name": "Switch2RECOMP",
+      "game_title": "Nintendo Switch / Switch 2 Static Recompiler",
+      "platform": "Switch",
+      "version": "0.4.0",
+      "description": "Translates Nintendo Switch AArch64 ExeFS modules and RomFS assets ahead-of-time into native C/C++ Linux binaries.",
+      "author": "SwitchRECOMP-Dev",
+      "repo_url": "https://github.com/SwitchRECOMP-Dev/Switch2RECOMP",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": true,
+      "tags": [
+        "Switch",
+        "AArch64"
+      ],
+      "recompiler": {
+        "command": "python3",
+        "args_template": [
+          "switchrecomp.py",
+          "{exefs_romfs_dir}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/switch2recomp",
+        "expected_output_binary": "{output_dir}/game_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "exefs_romfs_dir",
+            "label": "ExeFS / RomFS Directory",
+            "kind": "directory",
+            "placeholder": "/home/deck/Games/Switch/MyTitle",
+            "default_value": "",
+            "required": true,
+            "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/switch-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/switch-title",
+            "required": true,
+            "help_text": "Destination folder for generated source and compiled executable."
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--jobs 8 --optimize",
+            "default_value": "",
+            "required": false,
+            "help_text": "Optional arguments forwarded to switchrecomp.py."
+          }
+        ],
+        "install": {
+          "method": "git_python",
+          "install_dir": "~/.local/share/hand-compiled/tools/switch2recomp",
+          "check_binary": "switchrecomp.py",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "psprecomp",
+      "name": "psprecomp",
+      "game_title": "PlayStation Portable (Allegrex MIPS) Recompiler",
+      "platform": "PSP",
+      "version": "0.2.0",
+      "description": "Statically recompiles PSP Allegrex MIPS PRX/ELF binaries into native C++ linked against a host GU/GE and kernel runtime.",
+      "author": "sp00nznet",
+      "repo_url": "https://github.com/sp00nznet/psprecomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PSP",
+        "MIPS"
+      ],
+      "recompiler": {
+        "command": "./psprecomp",
+        "args_template": [
+          "{psp_binary}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/psprecomp/build",
+        "expected_output_binary": "{output_dir}/psp_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "psp_binary",
+            "label": "PSP EBOOT.BIN / ISO",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/PSP/Game/EBOOT.BIN",
+            "default_value": "",
+            "required": true,
+            "help_text": "Decrypted PSP executable (EBOOT.BIN / PRX / ELF) or ISO image."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/psp-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/psp-title",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--build-native",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/psprecomp",
+          "check_binary": "build/psprecomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "psxrecomp",
+      "name": "psxrecomp",
+      "game_title": "PlayStation 1 (MIPS R3000A) Static Recompiler",
+      "platform": "PS1",
+      "version": "0.3.0",
+      "description": "RetroPortingToolKit static recompiler translating PS1 MIPS R3000A executables and disc overlays into native C++ applications.",
+      "author": "RetroPortingToolKit",
+      "repo_url": "https://github.com/RetroPortingToolKit/psxrecomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS1",
+        "MIPS"
+      ],
+      "recompiler": {
+        "command": "./psxrecomp",
+        "args_template": [
+          "{psx_image}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/psxrecomp/build",
+        "expected_output_binary": "{output_dir}/psx_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "psx_image",
+            "label": "PS1 Executable or Disc Image",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/PS1/SLUS_000.00",
+            "default_value": "",
+            "required": true,
+            "help_text": "PS-EXE binary or CUE/BIN disc dump."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/ps1-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/ps1-title",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--overlays",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/psxrecomp",
+          "check_binary": "build/psxrecomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ps2recomp",
+      "name": "PS2Recomp",
+      "game_title": "PlayStation 2 (Emotion Engine) Static Recompiler",
+      "platform": "PS2",
+      "version": "0.4.0",
+      "description": "Parses PlayStation 2 ELF executables, decodes Emotion Engine MIPS R5900 instructions, and emits native C++ source code.",
+      "author": "ran-j",
+      "repo_url": "https://github.com/ran-j/PS2Recomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "PS2",
+        "MIPS R5900"
+      ],
+      "recompiler": {
+        "command": "./ps2recomp",
+        "args_template": [
+          "{config_toml}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/ps2recomp/build",
+        "expected_output_binary": null,
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "config_toml",
+            "label": "PS2Recomp Config (TOML)",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/PS2/game_recomp.toml",
+            "default_value": "",
+            "required": true,
+            "help_text": "TOML specifying the PS2 ELF binary, output directory, and patches."
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--single-file",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/ps2recomp",
+          "check_binary": "build/ps2recomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ps3recomp",
+      "name": "ps3recomp",
+      "game_title": "PlayStation 3 (Cell PPU) Static Recompiler",
+      "platform": "PS3",
+      "version": "0.2.0",
+      "description": "PowerPC / Cell Broadband Engine static analysis and recompilation toolkit with native LV2/RSX runtime stubs.",
+      "author": "sp00nznet",
+      "repo_url": "https://github.com/sp00nznet/ps3recomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": true,
+      "tags": [
+        "PS3",
+        "Cell PPU"
+      ],
+      "recompiler": {
+        "command": "./ps3recomp",
+        "args_template": [
+          "{eboot_elf}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/ps3recomp/build",
+        "expected_output_binary": "{output_dir}/ps3_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "eboot_elf",
+            "label": "Decrypted EBOOT.ELF",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/PS3/USRDIR/EBOOT.ELF",
+            "default_value": "",
+            "required": true,
+            "help_text": "Decrypted PS3 PPU ELF extracted from EBOOT.BIN."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/ps3-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/ps3-title",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--ppu-only",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/ps3recomp",
+          "check_binary": "build/ps3recomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "ps4recomp",
+      "name": "PS4Recomp",
+      "game_title": "PlayStation 4 Ahead-of-Time Recompiler",
+      "platform": "PS4",
+      "version": "0.1.0",
+      "description": "Experimental AOT recompiler translating PlayStation 4 x86-64 ELF modules into native executables with host runtime shims.",
+      "author": "wie-project",
+      "repo_url": "https://github.com/wie-project/PS4Recomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": true,
+      "tags": [
+        "PS4",
+        "Experimental"
+      ],
+      "recompiler": {
+        "command": "./ps4recomp",
+        "args_template": [
+          "{eboot_bin}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/ps4recomp/build",
+        "expected_output_binary": "{output_dir}/ps4_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "eboot_bin",
+            "label": "PS4 eboot.bin / ELF",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/PS4/CUSA00000/eboot.bin",
+            "default_value": "",
+            "required": true,
+            "help_text": "Decrypted PS4 application ELF from a dumped package."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/ps4-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/ps4-title",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "--target linux",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/ps4recomp",
+          "check_binary": "build/ps4recomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "n64recomp",
+      "name": "N64Recomp",
+      "game_title": "Nintendo 64 (MIPS) Static Recompiler",
+      "platform": "N64",
+      "version": "1.1.0",
+      "description": "Statically recompiles Nintendo 64 MIPS ROMs into portable C code for native widescreen, high-framerate Linux builds.",
+      "author": "N64Recomp",
+      "repo_url": "https://github.com/N64Recomp/N64Recomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "N64",
+        "MIPS"
+      ],
+      "recompiler": {
+        "command": "./N64Recomp",
+        "args_template": [
+          "{recomp_toml}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/n64recomp/build",
+        "expected_output_binary": null,
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "recomp_toml",
+            "label": "Recompiler Config (TOML)",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/N64/game.toml",
+            "default_value": "",
+            "required": true,
+            "help_text": "TOML specifying the ROM, ELF symbols, and output C directory."
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/n64recomp",
+          "check_binary": "build/N64Recomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "gekko-recomp",
+      "name": "GekkoRecomp",
+      "game_title": "GameCube / Wii (PowerPC Gekko) Recompiler",
+      "platform": "GameCube",
+      "version": "0.2.0",
+      "description": "Statically translates GameCube and Wii PowerPC .dol executables into native host code with hardware abstraction runtimes.",
+      "author": "Producdevity",
+      "repo_url": "https://github.com/Producdevity/gekko-recomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "GameCube",
+        "Wii",
+        "PowerPC"
+      ],
+      "recompiler": {
+        "command": "./gekko-recomp",
+        "args_template": [
+          "{dol_or_iso}",
+          "-o",
+          "{output_dir}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/gekko-recomp/target/release",
+        "expected_output_binary": "{output_dir}/gekko_recomp",
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "dol_or_iso",
+            "label": "GameCube .DOL or .ISO",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/GameCube/main.dol",
+            "default_value": "",
+            "required": true,
+            "help_text": "Extracted PowerPC .dol binary or GameCube disc image."
+          },
+          {
+            "key": "output_dir",
+            "label": "Output Directory",
+            "kind": "directory",
+            "placeholder": "~/.local/share/hand-compiled/compiled/gc-title",
+            "default_value": "~/.local/share/hand-compiled/compiled/gc-title",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cargo",
+          "install_dir": "~/.local/share/hand-compiled/tools/gekko-recomp",
+          "check_binary": "target/release/gekko-recomp",
+          "post_install_commands": []
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "xenon-recomp-cli",
+      "name": "XenonRecomp",
+      "game_title": "Xbox 360 (Xenon PowerPC) Static Recompiler",
+      "platform": "Xbox 360",
+      "version": "0.3.0",
+      "description": "Statically recompiles Xbox 360 PowerPC XEX executables into C++ source files (pairs with XenosRecomp for shaders).",
+      "author": "hedge-dev",
+      "repo_url": "https://github.com/hedge-dev/XenonRecomp",
+      "mode": "cli_recompiler",
+      "requires_mmap_min_addr_zero": true,
+      "tags": [
+        "Xbox 360",
+        "PowerPC"
+      ],
+      "recompiler": {
+        "command": "./XenonRecomp",
+        "args_template": [
+          "{toml_config}",
+          "{ppc_context_header}",
+          "{extra_args}"
+        ],
+        "working_dir": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/build",
+        "expected_output_binary": null,
+        "prefer_distrobox": true,
+        "env": {},
+        "inputs": [
+          {
+            "key": "toml_config",
+            "label": "Recompiler TOML Config",
+            "kind": "file",
+            "placeholder": "/home/deck/Games/Xbox360/game_recomp.toml",
+            "default_value": "",
+            "required": true,
+            "help_text": "TOML describing the XEX path, output folder, and switch tables."
+          },
+          {
+            "key": "ppc_context_header",
+            "label": "PPC Context Header",
+            "kind": "file",
+            "placeholder": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/ppc_context.h",
+            "default_value": "",
+            "required": true,
+            "help_text": null
+          },
+          {
+            "key": "extra_args",
+            "label": "Extra CLI Flags",
+            "kind": "text",
+            "placeholder": "",
+            "default_value": "",
+            "required": false,
+            "help_text": null
+          }
+        ],
+        "install": {
+          "method": "git_cmake",
+          "install_dir": "~/.local/share/hand-compiled/tools/xenon-recomp-cli",
+          "check_binary": "build/XenonRecomp",
+          "post_install_commands": []
+        }
+      }
+    }
+  ]
+}

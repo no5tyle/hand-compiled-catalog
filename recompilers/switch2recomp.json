@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "switch2recomp",
+  "name": "Switch2RECOMP",
+  "game_title": "Nintendo Switch / Switch 2 Static Recompiler",
+  "platform": "Switch",
+  "version": "0.4.0",
+  "description": "Translates Nintendo Switch AArch64 ExeFS modules and RomFS assets ahead-of-time into native C/C++ Linux binaries.",
+  "author": "SwitchRECOMP-Dev",
+  "repo_url": "https://github.com/SwitchRECOMP-Dev/Switch2RECOMP",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": true,
+  "tags": ["Switch", "AArch64"],
+  "recompiler": {
+    "command": "python3",
+    "args_template": [
+      "switchrecomp.py",
+      "{exefs_romfs_dir}",
+      "-o",
+      "{output_dir}",
+      "{extra_args}"
+    ],
+    "working_dir": "~/.local/share/hand-compiled/tools/switch2recomp",
+    "expected_output_binary": "{output_dir}/game_recomp",
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "exefs_romfs_dir",
+        "label": "ExeFS / RomFS Directory",
+        "kind": "directory",
+        "placeholder": "/home/deck/Games/Switch/MyTitle",
+        "default_value": "",
+        "required": true,
+        "help_text": "Folder containing dumped exefs/ and romfs/ subdirectories."
+      },
+      {
+        "key": "output_dir",
+        "label": "Output Directory",
+        "kind": "directory",
+        "placeholder": "~/.local/share/hand-compiled/compiled/switch-title",
+        "default_value": "~/.local/share/hand-compiled/compiled/switch-title",
+        "required": true,
+        "help_text": "Destination folder for generated source and compiled executable."
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "--jobs 8 --optimize",
+        "default_value": "",
+        "required": false,
+        "help_text": "Optional arguments forwarded to switchrecomp.py."
+      }
+    ],
+    "install": {
+      "method": "git_python",
+      "install_dir": "~/.local/share/hand-compiled/tools/switch2recomp",
+      "check_binary": "switchrecomp.py",
+      "post_install_commands": []
+    }
+  }
+}

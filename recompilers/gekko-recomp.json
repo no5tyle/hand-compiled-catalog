@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "gekko-recomp",
+  "name": "GekkoRecomp",
+  "game_title": "GameCube / Wii (PowerPC Gekko) Recompiler",
+  "platform": "GameCube",
+  "version": "0.2.0",
+  "description": "Statically translates GameCube and Wii PowerPC .dol executables into native host code with hardware abstraction runtimes.",
+  "author": "Producdevity",
+  "repo_url": "https://github.com/Producdevity/gekko-recomp",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["GameCube", "Wii", "PowerPC"],
+  "recompiler": {
+    "command": "./gekko-recomp",
+    "args_template": ["{dol_or_iso}", "-o", "{output_dir}", "{extra_args}"],
+    "working_dir": "~/.local/share/hand-compiled/tools/gekko-recomp/target/release",
+    "expected_output_binary": "{output_dir}/gekko_recomp",
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "dol_or_iso",
+        "label": "GameCube .DOL or .ISO",
+        "kind": "file",
+        "placeholder": "/home/deck/Games/GameCube/main.dol",
+        "default_value": "",
+        "required": true,
+        "help_text": "Extracted PowerPC .dol binary or GameCube disc image."
+      },
+      {
+        "key": "output_dir",
+        "label": "Output Directory",
+        "kind": "directory",
+        "placeholder": "~/.local/share/hand-compiled/compiled/gc-title",
+        "default_value": "~/.local/share/hand-compiled/compiled/gc-title",
+        "required": true,
+        "help_text": null
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "",
+        "default_value": "",
+        "required": false,
+        "help_text": null
+      }
+    ],
+    "install": {
+      "method": "git_cargo",
+      "install_dir": "~/.local/share/hand-compiled/tools/gekko-recomp",
+      "check_binary": "target/release/gekko-recomp",
+      "post_install_commands": []
+    }
+  }
+}

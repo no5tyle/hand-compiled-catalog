@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "xenon-recomp-cli",
+  "name": "XenonRecomp",
+  "game_title": "Xbox 360 (Xenon PowerPC) Static Recompiler",
+  "platform": "Xbox 360",
+  "version": "0.3.0",
+  "description": "Statically recompiles Xbox 360 PowerPC XEX executables into C++ source files (pairs with XenosRecomp for shaders).",
+  "author": "hedge-dev",
+  "repo_url": "https://github.com/hedge-dev/XenonRecomp",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": true,
+  "tags": ["Xbox 360", "PowerPC"],
+  "recompiler": {
+    "command": "./XenonRecomp",
+    "args_template": ["{toml_config}", "{ppc_context_header}", "{extra_args}"],
+    "working_dir": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/build",
+    "expected_output_binary": null,
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "toml_config",
+        "label": "Recompiler TOML Config",
+        "kind": "file",
+        "placeholder": "/home/deck/Games/Xbox360/game_recomp.toml",
+        "default_value": "",
+        "required": true,
+        "help_text": "TOML describing the XEX path, output folder, and switch tables."
+      },
+      {
+        "key": "ppc_context_header",
+        "label": "PPC Context Header",
+        "kind": "file",
+        "placeholder": "~/.local/share/hand-compiled/tools/xenon-recomp-cli/ppc_context.h",
+        "default_value": "",
+        "required": true,
+        "help_text": null
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "",
+        "default_value": "",
+        "required": false,
+        "help_text": null
+      }
+    ],
+    "install": {
+      "method": "git_cmake",
+      "install_dir": "~/.local/share/hand-compiled/tools/xenon-recomp-cli",
+      "check_binary": "build/XenonRecomp",
+      "post_install_commands": []
+    }
+  }
+}

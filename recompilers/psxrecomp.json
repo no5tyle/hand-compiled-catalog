@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "psxrecomp",
+  "name": "psxrecomp",
+  "game_title": "PlayStation 1 (MIPS R3000A) Static Recompiler",
+  "platform": "PS1",
+  "version": "0.3.0",
+  "description": "RetroPortingToolKit static recompiler translating PS1 MIPS R3000A executables and disc overlays into native C++ applications.",
+  "author": "RetroPortingToolKit",
+  "repo_url": "https://github.com/RetroPortingToolKit/psxrecomp",
+  "mode": "cli_recompiler",
+  "requires_mmap_min_addr_zero": false,
+  "tags": ["PS1", "MIPS"],
+  "recompiler": {
+    "command": "./psxrecomp",
+    "args_template": ["{psx_image}", "-o", "{output_dir}", "{extra_args}"],
+    "working_dir": "~/.local/share/hand-compiled/tools/psxrecomp/build",
+    "expected_output_binary": "{output_dir}/psx_recomp",
+    "prefer_distrobox": true,
+    "env": {},
+    "inputs": [
+      {
+        "key": "psx_image",
+        "label": "PS1 Executable or Disc Image",
+        "kind": "file",
+        "placeholder": "/home/deck/Games/PS1/SLUS_000.00",
+        "default_value": "",
+        "required": true,
+        "help_text": "PS-EXE binary or CUE/BIN disc dump."
+      },
+      {
+        "key": "output_dir",
+        "label": "Output Directory",
+        "kind": "directory",
+        "placeholder": "~/.local/share/hand-compiled/compiled/ps1-title",
+        "default_value": "~/.local/share/hand-compiled/compiled/ps1-title",
+        "required": true,
+        "help_text": null
+      },
+      {
+        "key": "extra_args",
+        "label": "Extra CLI Flags",
+        "kind": "text",
+        "placeholder": "--overlays",
+        "default_value": "",
+        "required": false,
+        "help_text": null
+      }
+    ],
+    "install": {
+      "method": "git_cmake",
+      "install_dir": "~/.local/share/hand-compiled/tools/psxrecomp",
+      "check_binary": "build/psxrecomp",
+      "post_install_commands": []
+    }
+  }
+}
