@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "smm2recomp",
+  "name": "SMM2 Recomp",
+  "game_title": "Super Mario Maker 2",
+  "platform": "Switch",
+  "author": "smm2recomp",
+  "description": "Native Linux Vulkan static recompilation of Super Mario Maker 2 (v3.0.3) with OpenCourse World, SMM1 100 Mario Challenge, and mod support. Requires your own v3.0.3 dump, Switch prod.keys, and firmware fonts.",
+  "repo_url": "https://github.com/smm2recomp/smm2recomp",
+  "cover_art": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/c_scale,w_600/ncom/en_US/games/switch/s/super-mario-maker-2-switch/hero",
+  "requires_mmap_min_addr_zero": false,
+  "tags": [
+    "Switch",
+    "Recomp",
+    "Vulkan",
+    "SDL3"
+  ],
+  "dependencies": {
+    "build": [
+      "git",
+      "make",
+      "clang",
+      "lld",
+      "pkg-config",
+      "python3",
+      "python3-pip",
+      "sdl3>=3.2.0",
+      "vulkan",
+      "vma",
+      "shaderc"
+    ],
+    "runtime": [
+      "sdl3>=3.2.0",
+      "vulkan",
+      "shaderc",
+      "system-fonts"
+    ],
+    "tools": [
+      "hactool"
+    ],
+    "min_container_base": {
+      "fedora": "42"
+    },
+    "system_data": [
+      {
+        "id": "ryujinx_prod_keys",
+        "source": "ryujinx",
+        "title_id": null,
+        "output_file": "prod.keys",
+        "extractor": null,
+        "required": true
+      },
+      {
+        "id": "switch_ext_font",
+        "source": "ryujinx_firmware",
+        "title_id": "0100000000000810",
+        "output_file": "nintendo_ext_003.bfttf",
+        "extractor": "recomp/games/smm2/sysdata.py",
+        "required": true
+      }
+    ]
+  },
+  "asset_prompt": {
+    "label": "Extracted Super Mario Maker 2 v3.0.3 Dump Folder",
+    "kind": "directory",
+    "extensions": [],
+    "target_filename": null,
+    "required": true,
+    "help_text": "Folder containing extracted base-romfs (or smm2-romfs), update-exefs (or smm2-v303-exefs), and update-romfs (or smm2-v303-romfs) from your legally dumped v3.0.3 copy."
+  },
+  "install": {
+    "strategy": "build_recipe",
+    "asset_pattern": null,
+    "binary_hint": "smm2recomp",
+    "flatpak_app_id": null,
+    "build_steps": [
+      "make -C recomp venv",
+      "BASE_ROMFS=$( [ -d '{asset_path}/base-romfs' ] && echo '{asset_path}/base-romfs' || echo '{asset_path}/smm2-romfs' ); UPD_EXEFS=$( [ -d '{asset_path}/update-exefs' ] && echo '{asset_path}/update-exefs' || echo '{asset_path}/smm2-v303-exefs' ); UPD_ROMFS=$( [ -d '{asset_path}/update-romfs' ] && echo '{asset_path}/update-romfs' || echo '{asset_path}/smm2-v303-romfs' ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+      "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
+    ],
+    "launch_args": []
+  }
+}

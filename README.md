@@ -16,7 +16,7 @@
   <a href="https://no5tyle.github.io/hand-compiled-catalog/">
     <img alt="Compatibility Portal" src="https://img.shields.io/badge/Web%20Portal-Hand%20Compiled%20DB-2563eb?style=flat-square">
   </a>
-  <img alt="21 Ports" src="https://img.shields.io/badge/Ports-21-171717?style=flat-square">
+  <img alt="22 Ports" src="https://img.shields.io/badge/Ports-22-171717?style=flat-square">
   <img alt="9 Recompilers" src="https://img.shields.io/badge/Recompilers-9-171717?style=flat-square">
   <a href="LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-525252?style=flat-square">
@@ -32,10 +32,11 @@
 
 ---
 
-## Playable Game Ports (`ports/` — 21 Verified Linux Releases)
+## Playable Game Ports (`ports/` — 22 Verified Linux Releases & Recipes)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
+| **SMM2 Recomp** | Super Mario Maker 2 (v3.0.3) | `Switch` | Source Build Recipe | [smm2recomp/smm2recomp](https://github.com/smm2recomp/smm2recomp) |
 | **Zelda 64: Recompiled** | Majora's Mask | `N64` | Linux x64 Zip | [Zelda64Recomp/Zelda64Recomp](https://github.com/Zelda64Recomp/Zelda64Recomp) |
 | **Banjo: Recompiled** | Banjo-Kazooie | `N64` | Linux x64 Tarball | [BanjoRecomp/BanjoRecomp](https://github.com/BanjoRecomp/BanjoRecomp) |
 | **Star Fox 64: Recompiled** | Star Fox 64 | `N64` | Linux x64 Zip | [sonicdcer/Starfox64Recomp](https://github.com/sonicdcer/Starfox64Recomp) |

@@ -119,7 +119,7 @@
       "packages": {
         "fedora": ["python3"],
         "arch": ["python"],
-        "debian": ["python3"]
+        "debian": ["python3", "python3-venv"]
       },
       "diagnostic_patterns": ["python3: command not found", "python3: not found"]
     },
@@ -204,7 +204,7 @@
       "packages": {
         "fedora": ["VulkanMemoryAllocator-devel"],
         "arch": ["vulkan-memory-allocator"],
-        "debian": ["libvma-dev"]
+        "debian": ["libvulkan-memory-allocator-dev"]
       },
       "diagnostic_patterns": ["vk_mem_alloc.h: No such file", "VulkanMemoryAllocator"]
     },
