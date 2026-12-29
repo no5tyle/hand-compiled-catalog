@@ -1,0 +1,82 @@
+name: Approve & Ingest Performance Report
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  ingest-report:
+    if: >-
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'performance-report') &&
+      !contains(github.event.issue.labels.*.name, 'ingested')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Parse, validate, and ingest issue report
+        id: ingest
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: node scripts/ingest-issue-report.mjs
+
+      - name: Report validation error on issue
+        if: steps.ingest.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ERR_MSG: ${{ steps.ingest.outputs.error_message }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Could not ingest this performance report: \`${ERR_MSG:-Validation failed — check workflow logs}\`. Removed the \`approved\` label; fix the issue body and re-apply \`approved\` to retry."
+          gh issue edit "$ISSUE_NUMBER" --remove-label "approved"
+          exit 1
+
+      - name: Commit updated report and scores.json
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PORT_ID: ${{ steps.ingest.outputs.port_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/${PORT_ID}.json" scores.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Add performance report for ${PORT_ID} (from #${ISSUE_NUMBER})"
+            git push origin main
+          fi
+
+      - name: Trigger GitHub Pages redeploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Confirm and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PORT_ID: ${{ steps.ingest.outputs.port_id }}
+          RATING: ${{ steps.ingest.outputs.rating }}
+          FPS: ${{ steps.ingest.outputs.fps_avg }}
+          HW: ${{ steps.ingest.outputs.hardware }}
+          OS_NAME: ${{ steps.ingest.outputs.os }}
+        run: |
+          gh issue edit "$ISSUE_NUMBER" --add-label "ingested"
+          gh issue comment "$ISSUE_NUMBER" --body "Approved and published to \`reports/${PORT_ID}.json\` and \`scores.json\` (**${RATING}** · ${FPS} FPS on ${HW} / ${OS_NAME}). Live shortly on [Hand Compiled DB](https://no5tyle.github.io/hand-compiled-catalog/) and inside Hand Compiled via **Refresh Catalog**."
+          gh issue close "$ISSUE_NUMBER" --reason completed

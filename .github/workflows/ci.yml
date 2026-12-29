@@ -19,5 +19,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate manifests and verify catalog.json is synced
-        run: node scripts/build-catalog.mjs --check
+      - name: Validate manifests, report ingestion parser, and verify catalog/scores sync
+        run: |
+          node scripts/ingest-issue-report.mjs --self-test
+          node scripts/build-catalog.mjs --check
