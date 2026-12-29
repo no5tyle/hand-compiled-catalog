@@ -1,4 +1,12 @@
-# Hand Compiled — Recompiler Catalog
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-light.png">
+    <img alt="Hand Compiled — Recompiler & Game Port Catalog" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/branding/readme-banner-dark.png" width="100%">
+  </picture>
+</p>
+
+# Hand Compiled — Recompiler & Port Catalog
 
 Community-maintained registry of static game recompilers consumed by [Hand Compiled](https://github.com/no5tyle/hand-compiled).
 
