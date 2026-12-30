@@ -11,6 +11,7 @@
     />
     <style>
       :root {
+        color-scheme: light dark;
         --bg: #fafafa;
         --surface: #ffffff;
         --surface-2: #f4f4f5;
@@ -22,17 +23,19 @@
         --accent-text: #ffffff;
         --discord: #5865f2;
       }
-      html.dark {
-        --bg: #0e0f12;
-        --surface: #16181d;
-        --surface-2: #1f2229;
-        --border: #262a33;
-        --text: #f4f4f5;
-        --muted: #a1a1aa;
-        --subtle: #71717a;
-        --accent: #3b82f6;
-        --accent-text: #ffffff;
-        --discord: #5865f2;
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0f12;
+          --surface: #16181d;
+          --surface-2: #1f2229;
+          --border: #262a33;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --subtle: #71717a;
+          --accent: #3b82f6;
+          --accent-text: #ffffff;
+          --discord: #5865f2;
+        }
       }
       * { box-sizing: border-box; }
       body {
@@ -302,7 +305,6 @@
           <a class="nav-tab active" href="./support.html">Support</a>
         </nav>
         <div class="nav-actions">
-          <button id="theme-toggle" class="btn" type="button">Dark</button>
           <a class="btn btn-discord" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Join Discord</a>
         </div>
       </div>
@@ -424,19 +426,5 @@ sudo sysctl --system</code></pre>
         </div>
       </div>
     </footer>
-
-    <script>
-      const root = document.documentElement;
-      const toggle = document.getElementById("theme-toggle");
-      const savedTheme = localStorage.getItem("hc-db-theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const applyTheme = (dark) => {
-        root.classList.toggle("dark", dark);
-        toggle.textContent = dark ? "Light" : "Dark";
-        localStorage.setItem("hc-db-theme", dark ? "dark" : "light");
-      };
-      applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
-      toggle.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
-    </script>
   </body>
 </html>
