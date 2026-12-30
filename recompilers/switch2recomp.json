@@ -28,11 +28,20 @@
       "python3-pip",
       "cmake",
       "ninja",
+      "gcc",
       "clang",
-      "lld"
+      "lld",
+      "sdl2",
+      "opengl",
+      "egl",
+      "x11"
     ],
     "runtime": [
-      "python3"
+      "python3",
+      "sdl2",
+      "opengl",
+      "egl",
+      "x11"
     ],
     "tools": [
       "hactool"

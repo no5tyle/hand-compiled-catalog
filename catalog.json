@@ -4,7 +4,7 @@
   "counts": {
     "ports": 22,
     "recompilers": 9,
-    "dependencies": 22
+    "dependencies": 24
   },
   "dependencies": {
     "git": {
@@ -396,14 +396,16 @@
       ]
     },
     "opengl": {
-      "label": "OpenGL (Mesa)",
+      "label": "OpenGL (Mesa / libglvnd)",
       "kind": "system_package",
       "probe": {
-        "pkg_config": "gl"
+        "pkg_config": "gl",
+        "header": "GL/glcorearb.h"
       },
       "packages": {
         "fedora": [
-          "mesa-libGL-devel"
+          "mesa-libGL-devel",
+          "libglvnd-devel"
         ],
         "arch": [
           "mesa"
@@ -414,7 +416,56 @@
       },
       "diagnostic_patterns": [
         "GL/gl.h: No such file",
+        "GL/glcorearb.h: No such file",
         "libGL.so.1"
+      ]
+    },
+    "egl": {
+      "label": "EGL (Mesa / libglvnd)",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "egl",
+        "header": "EGL/egl.h"
+      },
+      "packages": {
+        "fedora": [
+          "mesa-libEGL-devel",
+          "libglvnd-devel"
+        ],
+        "arch": [
+          "mesa"
+        ],
+        "debian": [
+          "libegl-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "EGL/egl.h: No such file",
+        "libEGL.so.1"
+      ]
+    },
+    "x11": {
+      "label": "X11 Development Libraries",
+      "kind": "system_package",
+      "probe": {
+        "pkg_config": "x11",
+        "header": "X11/Xlib.h"
+      },
+      "packages": {
+        "fedora": [
+          "libX11-devel"
+        ],
+        "arch": [
+          "libx11"
+        ],
+        "debian": [
+          "libx11-dev"
+        ]
+      },
+      "diagnostic_patterns": [
+        "X11/Xlib.h: No such file",
+        "libX11.so.6",
+        "cannot find -lX11"
       ]
     },
     "zlib": {
@@ -564,11 +615,20 @@
           "python3-pip",
           "cmake",
           "ninja",
+          "gcc",
           "clang",
-          "lld"
+          "lld",
+          "sdl2",
+          "opengl",
+          "egl",
+          "x11"
         ],
         "runtime": [
-          "python3"
+          "python3",
+          "sdl2",
+          "opengl",
+          "egl",
+          "x11"
         ],
         "tools": [
           "hactool"
