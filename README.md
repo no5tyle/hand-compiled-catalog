@@ -60,7 +60,7 @@
 ---
 
 <!-- CATALOG:PORTS:START -->
-## Playable Game Ports (`ports/` — 25 Entries)
+## Playable Game Ports (`ports/` — 26 Entries)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
@@ -86,6 +86,7 @@
 | **Zelda 64: Recompiled** | The Legend of Zelda: Majora's Mask | `N64` | Linux Zip | [Zelda64Recomp/Zelda64Recomp](https://github.com/Zelda64Recomp/Zelda64Recomp) |
 | **Halo 2 Recomp** | Halo 2 | `Xbox` | AppImage | [dalves408/halo2-recomp](https://github.com/dalves408/halo2-recomp) |
 | **OpenCE** | Halo: Combat Evolved | `Xbox` | Linux Zip | [OpenCommunityEdition/OpenCE](https://github.com/OpenCommunityEdition/OpenCE) |
+| **ToeJam & Earl III Recomp** | ToeJam & Earl III: Mission to Earth | `Xbox` | Windows (Proton) | [orkosoftware/tje3-recomp](https://github.com/orkosoftware/tje3-recomp) |
 | **Unleashed Recompiled** | Sonic Unleashed | `Xbox 360` | Flatpak Bundle | [hedge-dev/UnleashedRecomp](https://github.com/hedge-dev/UnleashedRecomp) |
 | **Sonic 3 A.I.R.** | Sonic the Hedgehog 3 & Knuckles | `Multi` | Linux Tarball | [Eukaryot/sonic3air](https://github.com/Eukaryot/sonic3air) |
 | **Sonic Mania (RSDKv5)** | Sonic Mania | `Multi` | Linux Zip | [RSDKModding/Sonic-Mania-Decompilation](https://github.com/RSDKModding/Sonic-Mania-Decompilation) |
