@@ -104,6 +104,64 @@
         "type": "string"
       }
     },
+    "artwork_source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Searchable game artwork database used to pick game title and cover art when adding compiled binaries to Steam.",
+      "required": [
+        "provider",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "libretro_thumbnails",
+            "gametdb",
+            "x360db",
+            "ps_store",
+            "titledb",
+            "steamgriddb"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "index_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "base_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "image_template": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "search_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        }
+      }
+    },
     "dependencies": {
       "type": "object",
       "description": "Declarative capability IDs resolved from dependencies.json.",

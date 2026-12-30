@@ -15,6 +15,12 @@
     "PSP",
     "MIPS"
   ],
+  "artwork_source": {
+    "provider": "libretro_thumbnails",
+    "label": "Libretro Thumbnails (PSP)",
+    "index_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Boxarts/",
+    "base_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Boxarts/"
+  },
   "dependencies": {
     "build": [
       "git",

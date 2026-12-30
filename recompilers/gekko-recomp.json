@@ -16,6 +16,12 @@
     "Wii",
     "PowerPC"
   ],
+  "artwork_source": {
+    "provider": "libretro_thumbnails",
+    "label": "Libretro Thumbnails (GameCube)",
+    "index_url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Boxarts/",
+    "base_url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Boxarts/"
+  },
   "dependencies": {
     "build": [
       "git",

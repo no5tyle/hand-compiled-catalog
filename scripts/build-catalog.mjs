@@ -66,6 +66,14 @@ const ALLOWED_PORT_STRATEGIES = new Set([
 ]);
 
 const ALLOWED_INPUT_KINDS = new Set(["directory", "file", "text"]);
+const ALLOWED_ARTWORK_PROVIDERS = new Set([
+  "libretro_thumbnails",
+  "gametdb",
+  "x360db",
+  "ps_store",
+  "titledb",
+  "steamgriddb",
+]);
 const SAFE_REPO_REGEX =
   /^https:\/\/(github\.com|gitlab\.com|codeberg\.org)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/;
 const SAFE_ID_REGEX = /^[a-z0-9][a-z0-9-]{1,48}$/;
@@ -305,6 +313,47 @@ function validateRecompiler(entry, filename, registry) {
   }
   if (entry.mode !== "cli_recompiler") {
     err("mode must be 'cli_recompiler'");
+  }
+
+  if (entry.artwork_source !== undefined && entry.artwork_source !== null) {
+    const src = entry.artwork_source;
+    if (typeof src !== "object" || Array.isArray(src)) {
+      err("artwork_source must be an object or null");
+    } else {
+      if (!ALLOWED_ARTWORK_PROVIDERS.has(src.provider)) {
+        err(`unsupported artwork_source.provider '${src.provider}'`);
+      }
+      if (typeof src.label !== "string" || src.label.trim().length < 2) {
+        err("artwork_source.label is required (min 2 chars)");
+      }
+      for (const field of ["index_url", "base_url", "image_template", "search_url"]) {
+        if (
+          src[field] !== undefined &&
+          src[field] !== null &&
+          (typeof src[field] !== "string" || !src[field].startsWith("https://"))
+        ) {
+          err(`artwork_source.${field} must be an https:// URL or null`);
+        }
+      }
+      if (src.provider === "libretro_thumbnails" && (!src.index_url || !src.base_url)) {
+        err("libretro_thumbnails artwork_source requires index_url and base_url");
+      }
+      if (
+        (src.provider === "gametdb" || src.provider === "x360db") &&
+        (!src.index_url || !src.image_template)
+      ) {
+        err(`${src.provider} artwork_source requires index_url and image_template`);
+      }
+      if (
+        src.provider === "ps_store" &&
+        (!src.search_url || !src.search_url.includes("{query}"))
+      ) {
+        err("ps_store artwork_source requires search_url containing '{query}'");
+      }
+      if (src.provider === "titledb" && !src.index_url) {
+        err("titledb artwork_source requires index_url");
+      }
+    }
   }
 
   const r = entry.recompiler;

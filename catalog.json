@@ -551,6 +551,12 @@
         "Switch",
         "AArch64"
       ],
+      "artwork_source": {
+        "provider": "gametdb",
+        "label": "GameTDB (Nintendo Switch)",
+        "index_url": "https://www.gametdb.com/switchtdb.txt",
+        "image_template": "https://art.gametdb.com/switch/cover/{region}/{id}.jpg"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -635,6 +641,12 @@
         "PSP",
         "MIPS"
       ],
+      "artwork_source": {
+        "provider": "libretro_thumbnails",
+        "label": "Libretro Thumbnails (PSP)",
+        "index_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Boxarts/",
+        "base_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Boxarts/"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -711,6 +723,12 @@
         "PS1",
         "MIPS"
       ],
+      "artwork_source": {
+        "provider": "libretro_thumbnails",
+        "label": "Libretro Thumbnails (PlayStation)",
+        "index_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/",
+        "base_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -787,6 +805,12 @@
         "PS2",
         "MIPS R5900"
       ],
+      "artwork_source": {
+        "provider": "libretro_thumbnails",
+        "label": "Libretro Thumbnails (PlayStation 2)",
+        "index_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/",
+        "base_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -852,6 +876,12 @@
         "PS3",
         "Cell PPU"
       ],
+      "artwork_source": {
+        "provider": "gametdb",
+        "label": "GameTDB (PlayStation 3)",
+        "index_url": "https://www.gametdb.com/ps3tdb.txt",
+        "image_template": "https://art.gametdb.com/ps3/cover/{region}/{id}.jpg"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -929,6 +959,11 @@
         "PS4",
         "Experimental"
       ],
+      "artwork_source": {
+        "provider": "ps_store",
+        "label": "PlayStation Store (PS4)",
+        "search_url": "https://store.playstation.com/store/api/chihiro/00_09_000/tumbler/US/en/999/{query}?suggested_size=12&mode=game"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -1006,6 +1041,12 @@
         "N64",
         "MIPS"
       ],
+      "artwork_source": {
+        "provider": "libretro_thumbnails",
+        "label": "Libretro Thumbnails (Nintendo 64)",
+        "index_url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/",
+        "base_url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -1072,6 +1113,12 @@
         "Wii",
         "PowerPC"
       ],
+      "artwork_source": {
+        "provider": "libretro_thumbnails",
+        "label": "Libretro Thumbnails (GameCube)",
+        "index_url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Boxarts/",
+        "base_url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Boxarts/"
+      },
       "dependencies": {
         "build": [
           "git",
@@ -1146,6 +1193,12 @@
         "Xbox 360",
         "PowerPC"
       ],
+      "artwork_source": {
+        "provider": "x360db",
+        "label": "Xenia x360db (Xbox 360)",
+        "index_url": "https://raw.githubusercontent.com/xenia-manager/x360db/main/games.json",
+        "image_template": "https://raw.githubusercontent.com/xenia-manager/x360db/main/titles/{id}/artwork/boxart.jpg"
+      },
       "dependencies": {
         "build": [
           "git",

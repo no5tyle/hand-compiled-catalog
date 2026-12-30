@@ -15,6 +15,12 @@
     "PS3",
     "Cell PPU"
   ],
+  "artwork_source": {
+    "provider": "gametdb",
+    "label": "GameTDB (PlayStation 3)",
+    "index_url": "https://www.gametdb.com/ps3tdb.txt",
+    "image_template": "https://art.gametdb.com/ps3/cover/{region}/{id}.jpg"
+  },
   "dependencies": {
     "build": [
       "git",
