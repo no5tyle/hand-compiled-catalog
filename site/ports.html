@@ -336,11 +336,13 @@
                 (os === "all" || r.os === os)
             );
             const tier = score?.tier || "unrated";
+            const fpsValues = matchingReports
+              .map((r) => r.fps_avg)
+              .filter((v) => typeof v === "number" && v > 0);
             const avgFps =
-              matchingReports.length > 0
+              fpsValues.length > 0
                 ? Math.round(
-                    matchingReports.reduce((a, r) => a + (r.fps_avg || 0), 0) /
-                      matchingReports.length
+                    fpsValues.reduce((a, b) => a + b, 0) / fpsValues.length
                   )
                 : score?.avg_fps ?? null;
             const tdps = matchingReports
@@ -394,7 +396,7 @@
                               <div class="report-item">
                                 <div class="report-head">
                                   <span>${r.hardware} · ${r.os}</span>
-                                  <span>${(r.rating || "").toUpperCase()} · ${r.fps_avg} FPS${r.tdp_watts ? ` · ${r.tdp_watts}W` : ""}</span>
+                                  <span>${(r.rating || "").toUpperCase()}${r.fps_avg ? ` · ${r.fps_avg} FPS` : ""}${r.tdp_watts ? ` · ${r.tdp_watts}W` : ""}</span>
                                 </div>
                                 <div style="color: var(--muted)">${r.notes || ""}</div>
                               </div>`

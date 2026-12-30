@@ -64,10 +64,8 @@ body:
   - type: input
     id: fps_avg
     attributes:
-      label: Average FPS
+      label: Average FPS (optional)
       placeholder: "60"
-    validations:
-      required: true
   - type: input
     id: resolution
     attributes:

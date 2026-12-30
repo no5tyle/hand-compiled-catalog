@@ -82,7 +82,7 @@ body:
   - type: input
     id: fps_avg
     attributes:
-      label: Average FPS (optional if build failed)
+      label: Average FPS (optional)
       placeholder: "60"
   - type: input
     id: resolution

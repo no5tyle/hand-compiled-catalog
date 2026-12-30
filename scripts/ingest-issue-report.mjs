@@ -150,7 +150,8 @@ export function buildReportFromIssue({
     }
 
     const fpsAvg = parsePositiveInt(
-      fields.get("average fps (optional if build failed)") ??
+      fields.get("average fps (optional)") ??
+        fields.get("average fps (optional if build failed)") ??
         fields.get("average fps"),
       "Average FPS",
       false
@@ -243,8 +244,12 @@ export function buildReportFromIssue({
     );
   }
 
-  const fpsAvg = parsePositiveInt(fields.get("average fps"), "Average FPS", true);
-  if (fpsAvg > 1000) {
+  const fpsAvg = parsePositiveInt(
+    fields.get("average fps (optional)") ?? fields.get("average fps"),
+    "Average FPS",
+    false
+  );
+  if (fpsAvg && fpsAvg > 1000) {
     throw new Error(`Average FPS looks implausible (${fpsAvg}).`);
   }
 
@@ -329,6 +334,15 @@ Locked 60 FPS in Gaming Mode with native controller support.
     throw new Error("portId mismatch");
   }
   if (portParsed.report.fps_avg !== 60) throw new Error("fps_avg mismatch");
+
+  const noFpsParsed = buildReportFromIssue({
+    body: samplePortBody.replace("### Average FPS\n\n60 FPS", "### Average FPS (optional)\n\n_No response_"),
+    issueNumber: 46,
+    issueAuthor: "tester",
+  });
+  if (noFpsParsed.report.fps_avg !== null) {
+    throw new Error("Expected omitted Average FPS to parse as null");
+  }
 
   const otherHwParsed = buildReportFromIssue({
     body: samplePortBody.replace(
