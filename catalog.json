@@ -786,6 +786,26 @@
           "if [ -n '{file:ocw_config}' ] && [ -f '{file:ocw_config}' ]; then install -m 600 '{file:ocw_config}' \"$HOME/.local/share/smm2recomp/ocw-config.json\"; echo '[Hand Compiled] Installed ocw-config.json (mode 600).'; fi"
         ],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "build_recipe",
+        "binary_hint": "smm2recomp",
+        "build_steps": [
+          "make -C recomp venv",
+          "GAME_DUMP='{file:game_dump}'; BASE_ROMFS=$( [ -d \"$GAME_DUMP/base-romfs\" ] && echo \"$GAME_DUMP/base-romfs\" || echo \"$GAME_DUMP/smm2-romfs\" ); UPD_EXEFS=$( [ -d \"$GAME_DUMP/update-exefs\" ] && echo \"$GAME_DUMP/update-exefs\" || echo \"$GAME_DUMP/smm2-v303-exefs\" ); UPD_ROMFS=$( [ -d \"$GAME_DUMP/update-romfs\" ] && echo \"$GAME_DUMP/update-romfs\" || echo \"$GAME_DUMP/smm2-v303-romfs\" ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+          "if [ -n '{file:prod_keys}' ] && [ -n '{file:switch_firmware}' ]; then recomp/tools/venv/bin/python recomp/games/smm2/sysdata.py --firmware '{file:switch_firmware}' --keys '{file:prod_keys}' --data recomp/private/smm2; fi",
+          "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
+        ],
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -945,6 +965,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "linux-x86_64\\.appimage$",
+        "binary_hint": null,
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1005,6 +1040,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux_Release\\.tar\\.gz$",
+        "binary_hint": "REDRIVER2",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1058,6 +1108,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Severed_Chains_Linux\\.tar\\.gz$",
+        "binary_hint": "SeveredChains",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1110,6 +1175,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "TRX",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1167,6 +1247,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "amd64\\.AppImage$",
+        "binary_hint": null,
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1229,6 +1324,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "2ship.appimage",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1290,6 +1400,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64\\.tar\\.gz$",
+        "binary_hint": "BanjoRecompiled",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1351,6 +1476,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-x64\\.AppImage$",
+        "binary_hint": null,
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1412,6 +1552,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "Ghostship",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1473,6 +1628,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "Goemon64Recompiled",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1534,6 +1704,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "MarioKart64Recompiled",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1595,6 +1780,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "x86_64-linux\\.tar\\.gz$",
+        "binary_hint": "pd.x86_64",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1656,6 +1856,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "\\.appimage$",
+        "binary_hint": "soh.appimage",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1717,6 +1932,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "sm64coopdx_Linux\\.zip$",
+        "binary_hint": "sm64coopdx",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1778,6 +2008,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "linux\\.zip$",
+        "binary_hint": "Spaghettify",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1839,6 +2084,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64-Release\\.zip$",
+        "binary_hint": "Starfox64Recompiled",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1901,6 +2161,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux\\.zip$",
+        "binary_hint": "Starship.appimage",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -1962,6 +2237,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "Linux-X64\\.zip$",
+        "binary_hint": "Zelda64Recompiled",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -2190,6 +2480,15 @@
         "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release_flatpak",
+        "asset_pattern": "Flatpak\\.zip$",
+        "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
+        "replace_in_place": true,
+        "preserve_files": [
+          "recomplauncher.json"
+        ]
       }
     },
     {
@@ -2250,6 +2549,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "sonic3air_game\\.tar\\.gz$",
+        "binary_hint": "sonic3air_linux",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     },
     {
@@ -2306,6 +2620,21 @@
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
+      },
+      "update": {
+        "strategy": "github_release",
+        "asset_pattern": "mania-linux\\.zip$",
+        "binary_hint": "RSDKv5",
+        "replace_in_place": true,
+        "preserve_files": [
+          "saves/",
+          "*.ini",
+          "*.cfg",
+          "*.toml",
+          "*.json",
+          "mods/",
+          "textures/"
+        ]
       }
     }
   ]

@@ -54,5 +54,20 @@
     "flatpak_app_id": null,
     "build_steps": [],
     "launch_args": []
+  },
+  "update": {
+    "strategy": "github_release",
+    "asset_pattern": "amd64\\.AppImage$",
+    "binary_hint": null,
+    "replace_in_place": true,
+    "preserve_files": [
+      "saves/",
+      "*.ini",
+      "*.cfg",
+      "*.toml",
+      "*.json",
+      "mods/",
+      "textures/"
+    ]
   }
 }

@@ -129,5 +129,25 @@
       "if [ -n '{file:ocw_config}' ] && [ -f '{file:ocw_config}' ]; then install -m 600 '{file:ocw_config}' \"$HOME/.local/share/smm2recomp/ocw-config.json\"; echo '[Hand Compiled] Installed ocw-config.json (mode 600).'; fi"
     ],
     "launch_args": []
+  },
+  "update": {
+    "strategy": "build_recipe",
+    "binary_hint": "smm2recomp",
+    "build_steps": [
+      "make -C recomp venv",
+      "GAME_DUMP='{file:game_dump}'; BASE_ROMFS=$( [ -d \"$GAME_DUMP/base-romfs\" ] && echo \"$GAME_DUMP/base-romfs\" || echo \"$GAME_DUMP/smm2-romfs\" ); UPD_EXEFS=$( [ -d \"$GAME_DUMP/update-exefs\" ] && echo \"$GAME_DUMP/update-exefs\" || echo \"$GAME_DUMP/smm2-v303-exefs\" ); UPD_ROMFS=$( [ -d \"$GAME_DUMP/update-romfs\" ] && echo \"$GAME_DUMP/update-romfs\" || echo \"$GAME_DUMP/smm2-v303-romfs\" ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
+      "if [ -n '{file:prod_keys}' ] && [ -n '{file:switch_firmware}' ]; then recomp/tools/venv/bin/python recomp/games/smm2/sysdata.py --firmware '{file:switch_firmware}' --keys '{file:prod_keys}' --data recomp/private/smm2; fi",
+      "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
+    ],
+    "replace_in_place": true,
+    "preserve_files": [
+      "saves/",
+      "*.ini",
+      "*.cfg",
+      "*.toml",
+      "*.json",
+      "mods/",
+      "textures/"
+    ]
   }
 }
