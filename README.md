@@ -60,12 +60,13 @@
 ---
 
 <!-- CATALOG:PORTS:START -->
-## Playable Game Ports (`ports/` — 26 Entries)
+## Playable Game Ports (`ports/` — 27 Entries)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
 | **Savage Wind** | The Legend of Zelda: Breath of the Wild | `Switch` | AppImage | [Revivedx/SavageWindRecomp](https://github.com/Revivedx/SavageWindRecomp) |
 | **SMM2 Recomp** | Super Mario Maker 2 | `Switch` | Source Build Recipe | [smm2recomp/smm2recomp](https://github.com/smm2recomp/smm2recomp) |
+| **TotK Recomp** | The Legend of Zelda: Tears of the Kingdom | `Switch` | AppImage | [valentderah/totk-pc-recomp](https://github.com/valentderah/totk-pc-recomp) |
 | **DevilutionX** | Diablo & Hellfire | `PS1` | AppImage | [diasurgical/devilutionX](https://github.com/diasurgical/devilutionX) |
 | **REDRIVER2** | Driver 2 | `PS1` | Linux Tarball | [OpenDriver2/REDRIVER2](https://github.com/OpenDriver2/REDRIVER2) |
 | **Severed Chains** | The Legend of Dragoon | `PS1` | Linux Tarball | [Legend-of-Dragoon-Modding/Severed-Chains](https://github.com/Legend-of-Dragoon-Modding/Severed-Chains) |

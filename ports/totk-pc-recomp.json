@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/port.schema.json",
+  "schema_version": 1,
+  "id": "totk-pc-recomp",
+  "name": "TotK Recomp",
+  "game_title": "The Legend of Zelda: Tears of the Kingdom",
+  "platform": "Switch",
+  "author": "valentderah",
+  "description": "Native Linux/Steam Deck Vulkan static recompilation of Tears of the Kingdom (v1.1.0, v1.2.1, or v1.4.3). Ships a self-contained GUI setup AppImage that unpacks NSP, XCI, NSZ, and XCZ dumps directly — no external hactool required.",
+  "repo_url": "https://github.com/valentderah/totk-pc-recomp",
+  "cover_art": "https://art.gametdb.com/switch/cover/US/AXN7A.jpg",
+  "requires_mmap_min_addr_zero": false,
+  "tags": [
+    "Switch",
+    "Recomp",
+    "Vulkan",
+    "AppImage"
+  ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "vulkan"
+    ],
+    "tools": []
+  },
+  "required_files": [
+    {
+      "id": "game_files",
+      "label": "TotK Base + Update Dump (Optional — select inside TotK Setup)",
+      "kind": "directory",
+      "default_dir": "$ROMS/switch",
+      "extensions": [],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Leave blank and pick your base game + 1.1.0/1.2.1/1.4.3 update (.nsp, .xci, .nsz, or .xcz) directly inside TotK Setup's GUI wizard. It bundles its own unpacker (no external hactool needed)."
+    }
+  ],
+  "asset_prompt": {
+    "label": "TotK Base + Update Dump (Optional — select inside TotK Setup)",
+    "kind": "directory",
+    "extensions": [],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Pick your .nsp, .xci, .nsz, or .xcz base + update files inside TotK Setup's built-in wizard."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "TotK-Setup-.*x86_64.*\\.AppImage$",
+    "binary_hint": "TotK-Setup",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}
