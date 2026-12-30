@@ -736,6 +736,18 @@
           "target_filename": null,
           "required": true,
           "help_text": "Switch firmware folder containing system .nca files used by sysdata.py to extract nintendo_ext_003.bfttf (title 0100000000000810)."
+        },
+        {
+          "id": "ocw_config",
+          "label": "OpenCourse World ocw-config.json (Optional)",
+          "kind": "file",
+          "default_dir": "$KEYS",
+          "extensions": [
+            "json"
+          ],
+          "target_filename": "ocw-config.json",
+          "required": false,
+          "help_text": "Optional OpenCourse World config file ({ \"domain\": \"server.opencourse.world\", \"token\": \"<22 chars>\" }) copied to ~/.local/share/smm2recomp/ocw-config.json with mode 600 (contents are never logged)."
         }
       ],
       "asset_prompt": {
@@ -755,7 +767,9 @@
           "make -C recomp venv",
           "GAME_DUMP='{file:game_dump}'; BASE_ROMFS=$( [ -d \"$GAME_DUMP/base-romfs\" ] && echo \"$GAME_DUMP/base-romfs\" || echo \"$GAME_DUMP/smm2-romfs\" ); UPD_EXEFS=$( [ -d \"$GAME_DUMP/update-exefs\" ] && echo \"$GAME_DUMP/update-exefs\" || echo \"$GAME_DUMP/smm2-v303-exefs\" ); UPD_ROMFS=$( [ -d \"$GAME_DUMP/update-romfs\" ] && echo \"$GAME_DUMP/update-romfs\" || echo \"$GAME_DUMP/smm2-v303-romfs\" ); make -C recomp smm2 DUMP_BASE_ROMFS=\"$BASE_ROMFS\" DUMP_UPDATE_EXEFS=\"$UPD_EXEFS\" DUMP_UPDATE_ROMFS=\"$UPD_ROMFS\"",
           "if [ -n '{file:prod_keys}' ] && [ -n '{file:switch_firmware}' ]; then recomp/tools/venv/bin/python recomp/games/smm2/sysdata.py --firmware '{file:switch_firmware}' --keys '{file:prod_keys}' --data recomp/private/smm2; fi",
-          "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so'"
+          "mkdir -p '{output_dir}' && cp recomp/build/smm2/smm2recomp '{output_dir}/smm2recomp' && cp recomp/build/smm2/smm2game.so '{output_dir}/smm2game.so' && if [ -f recomp/build/smm2/smm2game.so.id ]; then cp recomp/build/smm2/smm2game.so.id '{output_dir}/smm2game.so.id'; fi",
+          "SMM2_DATA=\"$HOME/.local/share/smm2recomp\"; SMM2_SRC=\"$(pwd)/recomp/private/smm2\"; mkdir -p \"$SMM2_DATA\"; for sub in extracted fonts sysdata; do if [ -d \"$SMM2_SRC/$sub\" ]; then if [ -L \"$SMM2_DATA/$sub\" ] || [ ! -e \"$SMM2_DATA/$sub\" ]; then ln -sfn \"$SMM2_SRC/$sub\" \"$SMM2_DATA/$sub\"; fi; fi; done",
+          "if [ -n '{file:ocw_config}' ] && [ -f '{file:ocw_config}' ]; then install -m 600 '{file:ocw_config}' \"$HOME/.local/share/smm2recomp/ocw-config.json\"; echo '[Hand Compiled] Installed ocw-config.json (mode 600).'; fi"
         ],
         "launch_args": []
       }
