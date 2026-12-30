@@ -581,7 +581,7 @@
         ],
         "build_steps": [
           "cp config.mk.template config.mk",
-          "python3 -c 'from pathlib import Path; p = Path(\"nca.c\"); s = p.read_text(); old = \"sb->relocation_header.offset + sb->relocation_header.size != sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size != ctx->size\"; new = \"sb->relocation_header.offset + sb->relocation_header.size > sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size > ctx->size\"; p.write_text(s.replace(old, new, 1)) if old in s else None'",
+          "python3 -c 'from pathlib import Path; p = Path(\"nca.c\"); s = p.read_text(); old1 = \"sb->relocation_header.offset + sb->relocation_header.size != sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size != ctx->size\"; new1 = \"sb->relocation_header.offset + sb->relocation_header.size > sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size > ctx->size\"; old2 = \"if (ctx->bktr_ctx.subsection_block->total_size != sb->subsection_header.offset) {\"; new2 = \"if (ctx->bktr_ctx.subsection_block->total_size != sb->subsection_header.offset && (sb->relocation_header.size > sb->subsection_header.offset || ctx->bktr_ctx.subsection_block->total_size != sb->subsection_header.offset - sb->relocation_header.size)) {\"; s = s.replace(old1, new1, 1) if old1 in s else s; s = s.replace(old2, new2, 1) if old2 in s else s; p.write_text(s)'",
           "make -j$(nproc)"
         ],
         "binary_name": "hactool"
