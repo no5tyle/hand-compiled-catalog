@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/port.schema.json",
+  "schema_version": 1,
+  "id": "tje3-recomp",
+  "name": "ToeJam & Earl III Recomp",
+  "game_title": "ToeJam & Earl III: Mission to Earth",
+  "platform": "Xbox",
+  "author": "orkosoftware",
+  "description": "Static recompilation of original Xbox ToeJam & Earl III: Mission to Earth (USA & Europe) running on Vulkan with widescreen, modern camera controls, 2-player co-op, rumble, and optional DLC/save import. Runs the official Windows release via Proton / umu-run.",
+  "repo_url": "https://github.com/orkosoftware/tje3-recomp",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox/master/Named_Boxarts/ToeJam%20_%20Earl%20III%20-%20Mission%20to%20Earth%20(USA).png",
+  "requires_mmap_min_addr_zero": false,
+  "tags": [
+    "Xbox",
+    "Recomp",
+    "Vulkan",
+    "Proton"
+  ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "vulkan"
+    ],
+    "tools": []
+  },
+  "required_files": [
+    {
+      "id": "game_disc",
+      "label": "ToeJam & Earl III Xbox Disc Image (.iso) or Folder (Optional — or select in-app)",
+      "kind": "file",
+      "default_dir": "$ROMS/xbox",
+      "extensions": [
+        "iso"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "TJE3.exe's built-in setup window accepts your uncompressed USA or European Xbox .iso (or extracted folder) and verifies its SHA-1 automatically."
+    }
+  ],
+  "asset_prompt": {
+    "label": "ToeJam & Earl III Xbox Disc Image (.iso) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": [
+      "iso"
+    ],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Select your legally dumped USA or European Xbox disc image inside TJE3.exe's built-in setup screen."
+  },
+  "install": {
+    "strategy": "windows_proton",
+    "asset_pattern": "^TJE3-Recomp-Windows-x64-.*\\.zip$",
+    "binary_hint": "TJE3.exe",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}

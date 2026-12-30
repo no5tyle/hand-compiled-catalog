@@ -62,6 +62,7 @@ const ALLOWED_INSTALL_METHODS = new Set([
 const ALLOWED_PORT_STRATEGIES = new Set([
   "github_release",
   "github_release_flatpak",
+  "windows_proton",
   "build_recipe",
 ]);
 
@@ -491,7 +492,11 @@ function validatePort(entry, filename, registry) {
   if (!ALLOWED_PORT_STRATEGIES.has(inst.strategy)) {
     err(`invalid install.strategy '${inst.strategy}'`);
   }
-  if (inst.strategy === "github_release" || inst.strategy === "github_release_flatpak") {
+  if (
+    inst.strategy === "github_release" ||
+    inst.strategy === "github_release_flatpak" ||
+    inst.strategy === "windows_proton"
+  ) {
     if (typeof inst.asset_pattern !== "string" || !inst.asset_pattern.trim()) {
       err("asset_pattern is required for GitHub release strategies");
     } else {
@@ -683,6 +688,7 @@ function syncSchemaEnums(schemaPath, registry) {
 function formatPortDelivery(port) {
   if (port.install.strategy === "build_recipe") return "Source Build Recipe";
   if (port.install.strategy === "github_release_flatpak") return "Flatpak Bundle";
+  if (port.install.strategy === "windows_proton") return "Windows (Proton)";
   const pat = (port.install.asset_pattern || "").toLowerCase();
   if (pat.includes("appimage")) return "AppImage";
   if (pat.includes("tar")) return "Linux Tarball";

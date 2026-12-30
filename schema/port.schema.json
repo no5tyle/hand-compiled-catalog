@@ -304,6 +304,7 @@
           "enum": [
             "github_release",
             "github_release_flatpak",
+            "windows_proton",
             "build_recipe"
           ],
           "description": "Delivery strategy: prebuilt GitHub Release, Flatpak bundle, or source build recipe."
