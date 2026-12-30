@@ -31,6 +31,7 @@ jobs:
           node scripts/build-catalog.mjs --check
           mkdir -p _site
           cp site/index.html _site/index.html
+          cp site/ports.html _site/ports.html
           cp site/recompilers.html _site/recompilers.html
           cp site/guide.html _site/guide.html
           cp site/support.html _site/support.html

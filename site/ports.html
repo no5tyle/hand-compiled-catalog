@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Compiled DB — Community Performance & Compatibility</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161A'/%3E%3Cpath d='M20 22 L11 32 L20 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='29' y='22' width='6' height='20' rx='1.5' fill='%232563EB'/%3E%3Crect x='22' y='29' width='20' height='6' rx='1.5' fill='%232563EB'/%3E%3Cpath d='M44 22 L53 32 L44 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: #e5e5e5;
+        --text: #171717;
+        --muted: #525252;
+        --subtle: #737373;
+        --accent: #2563eb;
+        --accent-text: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0f12;
+          --surface: #16181d;
+          --surface-2: #1f2229;
+          --border: #262a33;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --subtle: #71717a;
+          --accent: #3b82f6;
+          --accent-text: #ffffff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .nav {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #14161a;
+        border: 1px solid #262a33;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+      }
+      .nav-tab {
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .nav-tab:hover { color: var(--text); }
+      .nav-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn:hover { background: var(--surface-2); }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+      .hero {
+        padding: 36px 0 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 680px;
+        line-height: 1.5;
+      }
+      .stats {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stats strong { color: var(--text); font-weight: 600; }
+      .filters {
+        padding: 20px 0;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 780px) {
+        .filters { grid-template-columns: 1fr 1fr; }
+      }
+      input, select {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+      }
+      input:focus, select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 14px;
+        padding-bottom: 56px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .card-title-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+      }
+      .cover-thumb {
+        width: 48px;
+        height: 64px;
+        border-radius: 6px;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .subtitle {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .tier-platinum { background: #dbeafe; color: #1e40af; }
+      .tier-gold { background: #fef3c7; color: #92400e; }
+      .tier-silver { background: #e5e7eb; color: #374151; }
+      .tier-bronze { background: #ffedd5; color: #9a3412; }
+      .tier-borked { background: #fee2e2; color: #991b1b; }
+      .tier-unrated { background: var(--surface-2); color: var(--muted); }
+      @media (prefers-color-scheme: dark) {
+        .tier-platinum { background: #1e3a8a; color: #bfdbfe; }
+        .tier-gold { background: #78350f; color: #fde68a; }
+        .tier-silver { background: #27272a; color: #e4e4e7; }
+        .tier-bronze { background: #7c2d12; color: #fed7aa; }
+        .tier-borked { background: #7f1d1d; color: #fecaca; }
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .pill {
+        background: var(--surface-2);
+        color: var(--muted);
+        padding: 3px 7px;
+        border-radius: 5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        background: var(--surface-2);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 12px;
+      }
+      .metrics div span {
+        display: block;
+        font-size: 10px;
+        color: var(--subtle);
+        text-transform: uppercase;
+      }
+      .metrics div strong {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+      details {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        font-size: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .report-item {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+      }
+      .report-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .card-footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 6px;
+        font-size: 12px;
+      }
+      .link { color: var(--accent); font-weight: 500; }
+      .link:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html">
+          <span class="brand-icon">
+            <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+              <path d="M20 22 L11 32 L20 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="29" y="22" width="6" height="20" rx="1.5" fill="#2563EB"/>
+              <rect x="22" y="29" width="20" height="6" rx="1.5" fill="#2563EB"/>
+              <path d="M44 22 L53 32 L44 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Hand Compiled</span>
+        </a>
+        <nav class="nav-tabs" aria-label="Portal sections">
+          <a class="nav-tab" href="./index.html">Overview</a>
+          <a class="nav-tab active" href="./ports.html">Playable Ports</a>
+          <a class="nav-tab" href="./recompilers.html">CLI Recompilers</a>
+          <a class="nav-tab" href="./guide.html">Install Guide</a>
+          <a class="nav-tab" href="./support.html">Support</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml"
+          >
+            Submit Report
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Community Performance &amp; Compatibility</h1>
+        <p>
+          Aggregated performance scores across Linux handhelds and desktops for static game recompilations and native console ports. Synced directly inside the Hand Compiled launcher.
+        </p>
+        <div class="stats" id="stats-bar">Loading catalog...</div>
+      </section>
+
+      <section class="filters">
+        <input id="q" type="search" placeholder="Search port, game title, or author..." />
+        <select id="platform"><option value="all">All consoles</option></select>
+        <select id="hardware"><option value="all">All hardware</option></select>
+        <select id="os"><option value="all">All Linux distros</option></select>
+      </section>
+
+      <section class="grid" id="grid"></section>
+    </main>
+
+    <footer style="border-top:1px solid var(--border);padding:24px 0 36px;font-size:12px;color:var(--subtle)">
+      <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+        <span>Hand Compiled · MIT License · No copyrighted ROMs, BIOS, keys, or binaries distributed.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:16px">
+          <a href="./index.html">Overview</a>
+          <a href="./recompilers.html">CLI Recompilers</a>
+          <a href="./guide.html">Install Guide</a>
+          <a href="./support.html">Support</a>
+          <a href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
+          <a href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const TIER_LABELS = {
+        platinum: "Platinum",
+        gold: "Gold",
+        silver: "Silver",
+        bronze: "Bronze",
+        borked: "Borked",
+        unrated: "Unrated",
+      };
+
+      let catalog = { ports: [], recompilers: [] };
+      let scores = { ports: {} };
+
+      async function load() {
+        const [catRes, scoreRes] = await Promise.all([
+          fetch("./catalog.json"),
+          fetch("./scores.json"),
+        ]);
+        catalog = await catRes.json();
+        scores = await scoreRes.json();
+
+        const platforms = [...new Set(catalog.ports.map((p) => p.platform))];
+        const hardwares = new Set();
+        const distros = new Set();
+        let totalReports = 0;
+
+        for (const s of Object.values(scores.ports || {})) {
+          totalReports += s.report_count || 0;
+          for (const r of s.reports || []) {
+            if (r.hardware) hardwares.add(r.hardware);
+            if (r.os) distros.add(r.os);
+          }
+        }
+
+        const fill = (id, items) => {
+          const sel = document.getElementById(id);
+          for (const item of [...items].sort()) {
+            const opt = document.createElement("option");
+            opt.value = item;
+            opt.textContent = item;
+            sel.appendChild(opt);
+          }
+        };
+        fill("platform", platforms);
+        fill("hardware", hardwares);
+        fill("os", distros);
+
+        document.getElementById("stats-bar").innerHTML = `
+          <span><strong>${catalog.ports.length}</strong> Playable Ports</span>
+          <span><strong>${catalog.recompilers.length}</strong> CLI Recompilers</span>
+          <span><strong>${totalReports}</strong> Community Benchmarks</span>
+        `;
+
+        render();
+      }
+
+      function render() {
+        const q = document.getElementById("q").value.trim().toLowerCase();
+        const platform = document.getElementById("platform").value;
+        const hw = document.getElementById("hardware").value;
+        const os = document.getElementById("os").value;
+        const grid = document.getElementById("grid");
+
+        const filtered = catalog.ports.filter((port) => {
+          if (platform !== "all" && port.platform !== platform) return false;
+          if (
+            q &&
+            !`${port.name} ${port.game_title} ${port.author || ""} ${port.description}`
+              .toLowerCase()
+              .includes(q)
+          ) {
+            return false;
+          }
+          const score = scores.ports?.[port.id];
+          if (hw !== "all" || os !== "all") {
+            const reports = score?.reports || [];
+            return reports.some(
+              (r) =>
+                (hw === "all" || r.hardware === hw) &&
+                (os === "all" || r.os === os)
+            );
+          }
+          return true;
+        });
+
+        grid.innerHTML = filtered
+          .map((port) => {
+            const score = scores.ports?.[port.id];
+            const matchingReports = (score?.reports || []).filter(
+              (r) =>
+                (hw === "all" || r.hardware === hw) &&
+                (os === "all" || r.os === os)
+            );
+            const tier = score?.tier || "unrated";
+            const avgFps =
+              matchingReports.length > 0
+                ? Math.round(
+                    matchingReports.reduce((a, r) => a + (r.fps_avg || 0), 0) /
+                      matchingReports.length
+                  )
+                : score?.avg_fps ?? null;
+            const tdps = matchingReports
+              .map((r) => r.tdp_watts)
+              .filter((v) => typeof v === "number");
+            const avgTdp =
+              tdps.length > 0
+                ? Math.round(tdps.reduce((a, b) => a + b, 0) / tdps.length)
+                : score?.avg_tdp_watts ?? null;
+
+            const reportUrl = `https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml&port_id=${encodeURIComponent(
+              port.id
+            )}&title=${encodeURIComponent(`[Report] ${port.name}`)}`;
+
+            return `
+              <article class="card">
+                <div class="card-top">
+                  <div class="card-title-row">
+                    ${
+                      port.cover_art
+                        ? `<img class="cover-thumb" src="${port.cover_art}" alt="${port.name} cover" loading="lazy" />`
+                        : ""
+                    }
+                    <div>
+                      <h2>${port.name}</h2>
+                      <div class="subtitle">${port.game_title}</div>
+                    </div>
+                  </div>
+                  <span class="badge tier-${tier}">${TIER_LABELS[tier] || tier}${
+                    score?.score ? ` · ${score.score}` : ""
+                  }</span>
+                </div>
+                <div class="meta-row">
+                  <span class="pill">${port.platform}</span>
+                  ${port.requires_mmap_min_addr_zero ? `<span class="pill">mmap_min_addr=0</span>` : ""}
+                  <span class="pill">${matchingReports.length} report${matchingReports.length === 1 ? "" : "s"}</span>
+                </div>
+                <p class="desc">${port.description}</p>
+                <div class="metrics">
+                  <div><span>Avg FPS</span><strong>${avgFps ? `${avgFps} FPS` : "—"}</strong></div>
+                  <div><span>Avg TDP</span><strong>${avgTdp ? `${avgTdp}W` : "—"}</strong></div>
+                  <div><span>Score</span><strong>${score?.score ? `${score.score}/100` : "Unrated"}</strong></div>
+                </div>
+                ${
+                  matchingReports.length > 0
+                    ? `<details>
+                        <summary>View ${matchingReports.length} configuration report${matchingReports.length === 1 ? "" : "s"}</summary>
+                        ${matchingReports
+                          .map(
+                            (r) => `
+                              <div class="report-item">
+                                <div class="report-head">
+                                  <span>${r.hardware} · ${r.os}</span>
+                                  <span>${(r.rating || "").toUpperCase()} · ${r.fps_avg} FPS${r.tdp_watts ? ` · ${r.tdp_watts}W` : ""}</span>
+                                </div>
+                                <div style="color: var(--muted)">${r.notes || ""}</div>
+                              </div>`
+                          )
+                          .join("")}
+                      </details>`
+                    : ""
+                }
+                <div class="card-footer">
+                  <a class="link" href="${port.repo_url}" target="_blank" rel="noreferrer">Upstream Repo →</a>
+                  <a class="link" href="${reportUrl}" target="_blank" rel="noreferrer">+ Submit Report</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      ["q", "platform", "hardware", "os"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", render)
+      );
+      load();
+    </script>
+  </body>
+</html>
