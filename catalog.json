@@ -581,6 +581,7 @@
         ],
         "build_steps": [
           "cp config.mk.template config.mk",
+          "python3 -c 'from pathlib import Path; p = Path(\"nca.c\"); s = p.read_text(); old = \"sb->relocation_header.offset + sb->relocation_header.size != sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size != ctx->size\"; new = \"sb->relocation_header.offset + sb->relocation_header.size > sb->subsection_header.offset ||\\n            sb->subsection_header.offset + sb->subsection_header.size > ctx->size\"; p.write_text(s.replace(old, new, 1)) if old in s else None'",
           "make -j$(nproc)"
         ],
         "binary_name": "hactool"
