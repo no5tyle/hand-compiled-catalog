@@ -104,14 +104,14 @@ function parseDepList(raw, validSet) {
 }
 
 function runSelfTest() {
-  if (slugify("Super Mario 64 Co-op DX!") !== "super-mario-64-co-op-dx") {
+  if (slugify("Driver 2 Native Port!") !== "driver-2-native-port") {
     throw new Error("slugify failed");
   }
-  if (extractGithubSlug("https://github.com/smm2recomp/smm2recomp") !== "smm2recomp/smm2recomp") {
+  if (extractGithubSlug("https://github.com/OpenDriver2/REDRIVER2") !== "OpenDriver2/REDRIVER2") {
     throw new Error("extractGithubSlug failed");
   }
-  const pat = escapeRegexForSuffix("Zelda64Recompiled-v1.2.2-Linux-X64.zip");
-  if (!new RegExp(pat, "i").test("Zelda64Recompiled-v1.3.0-Linux-X64.zip")) {
+  const pat = escapeRegexForSuffix("REDRIVER2-v1.0-Linux-X64.zip");
+  if (!new RegExp(pat, "i").test("REDRIVER2-v1.1-Linux-X64.zip")) {
     throw new Error(`escapeRegexForSuffix pattern '${pat}' failed to match`);
   }
   const depsDoc = JSON.parse(fs.readFileSync(DEPS_PATH, "utf8"));
@@ -163,7 +163,7 @@ async function askYesNo(question, defaultYes = false) {
 
 async function createPort() {
   console.log("\n=== New Hand Compiled Playable Port ===\n");
-  const name = await ask("Port display name (e.g. Zelda 64: Recompiled)");
+  const name = await ask("Port display name (e.g. REDRIVER2)");
   const id = await ask("Catalog ID (kebab-case)", slugify(name));
   const destPath = path.join(PORTS_DIR, `${id}.json`);
   if (fs.existsSync(destPath)) {
@@ -172,7 +172,7 @@ async function createPort() {
 
   const gameTitle = await ask("Original game title");
   console.log(`Platforms: ${PLATFORMS.join(", ")}`);
-  const platform = await ask("Console platform", "N64");
+  const platform = await ask("Console platform", "PS1");
   const author = await ask("Upstream author / org (optional)");
   const repoUrl = await ask("Upstream GitHub/GitLab/Codeberg URL");
   const description = await ask("Short description (10-320 chars)");

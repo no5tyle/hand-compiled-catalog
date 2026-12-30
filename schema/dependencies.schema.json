@@ -47,6 +47,7 @@
                 "min_version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$", "description": "Minimum required pkg-config version." },
                 "header": { "type": "string", "minLength": 1, "description": "C/C++ header path under /usr/include (e.g. vk_mem_alloc.h)." },
                 "link_lib": { "type": "string", "minLength": 1, "description": "Library name passed to `-l<name>` (e.g. shaderc)." },
+                "shared_lib": { "type": "string", "minLength": 1, "description": "Runtime shared library soname checked via ldconfig or /usr/lib* (e.g. libfuse.so.2)." },
                 "fc_match": { "type": "string", "minLength": 1, "description": "Fontconfig pattern verified with `fc-match`." }
               }
             },
@@ -79,6 +80,19 @@
                     "properties": {
                       "target": { "type": "string", "minLength": 1 },
                       "alias": { "type": "string", "minLength": 1 }
+                    }
+                  },
+                  "install_header_from_git": {
+                    "type": "object",
+                    "required": ["repo_url", "source_path", "dest_name"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "repo_url": {
+                        "type": "string",
+                        "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+                      },
+                      "source_path": { "type": "string", "minLength": 1 },
+                      "dest_name": { "type": "string", "minLength": 1 }
                     }
                   }
                 }

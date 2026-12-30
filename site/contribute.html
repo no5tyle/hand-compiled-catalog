@@ -215,35 +215,35 @@
           <div class="form-grid">
             <div class="field">
               <label for="f-name">Display Name *</label>
-              <input id="f-name" placeholder="Zelda 64: Recompiled" />
+              <input id="f-name" placeholder="REDRIVER2" />
             </div>
             <div class="field">
               <label for="f-id">Catalog ID (kebab-case) *</label>
-              <input id="f-id" placeholder="zelda64-recompiled" />
+              <input id="f-id" placeholder="redriver2" />
             </div>
             <div class="field">
               <label for="f-game-title" id="lbl-game-title">Original Game Title *</label>
-              <input id="f-game-title" placeholder="The Legend of Zelda: Majora's Mask" />
+              <input id="f-game-title" placeholder="Driver 2" />
             </div>
             <div class="field">
               <label for="f-platform">Console Platform *</label>
               <select id="f-platform">
-                <option value="Switch">Switch</option>
-                <option value="N64" selected>N64</option>
-                <option value="PSP">PSP</option>
-                <option value="PS1">PS1</option>
+                <option value="PS1" selected>PS1</option>
                 <option value="PS2">PS2</option>
+                <option value="PSP">PSP</option>
                 <option value="PS3">PS3</option>
                 <option value="PS4">PS4</option>
+                <option value="N64">N64</option>
                 <option value="GameCube">GameCube</option>
                 <option value="Wii">Wii</option>
+                <option value="Switch">Switch</option>
                 <option value="Xbox 360">Xbox 360</option>
                 <option value="Multi">Multi</option>
               </select>
             </div>
             <div class="field">
               <label for="f-author">Upstream Author / Org</label>
-              <input id="f-author" placeholder="Zelda64Recomp" />
+              <input id="f-author" placeholder="OpenDriver2" />
             </div>
             <div class="field">
               <label for="f-repo">Upstream Repository URL *</label>
@@ -269,11 +269,11 @@
             </div>
             <div class="field port-only" id="wrap-pattern">
               <label for="f-pattern">Release Asset Regex</label>
-              <input id="f-pattern" placeholder="Linux-X64\.zip$" />
+              <input id="f-pattern" placeholder="Linux_Release\.tar\.gz$" />
             </div>
             <div class="field port-only" id="wrap-binary">
               <label for="f-binary">Binary Hint</label>
-              <input id="f-binary" placeholder="Zelda64Recompiled" />
+              <input id="f-binary" placeholder="REDRIVER2" />
             </div>
             <div class="field port-only" id="wrap-flatpak" style="display:none">
               <label for="f-flatpak">Flatpak App ID</label>
@@ -286,20 +286,20 @@
 
             <div class="field port-only">
               <label for="f-req-label">Primary User File Label *</label>
-              <input id="f-req-label" placeholder="Game ROM (.z64)" />
+              <input id="f-req-label" placeholder="Game Disc Image (.bin/.cue or .iso)" />
             </div>
             <div class="field port-only">
               <label for="f-req-dir">Default Folder Token *</label>
               <select id="f-req-dir">
-                <option value="$ROMS/n64">$ROMS/n64</option>
-                <option value="$ROMS/switch">$ROMS/switch</option>
-                <option value="$ROMS/ps1">$ROMS/ps1</option>
+                <option value="$ROMS/ps1" selected>$ROMS/ps1</option>
                 <option value="$ROMS/ps2">$ROMS/ps2</option>
+                <option value="$ROMS/psp">$ROMS/psp</option>
                 <option value="$ROMS/ps3">$ROMS/ps3</option>
                 <option value="$ROMS/ps4">$ROMS/ps4</option>
-                <option value="$ROMS/psp">$ROMS/psp</option>
+                <option value="$ROMS/n64">$ROMS/n64</option>
                 <option value="$ROMS/gamecube">$ROMS/gamecube</option>
                 <option value="$ROMS/wii">$ROMS/wii</option>
+                <option value="$ROMS/switch">$ROMS/switch</option>
                 <option value="$ROMS/xbox360">$ROMS/xbox360</option>
                 <option value="$ROMS/multi">$ROMS/multi</option>
                 <option value="$BIOS">$BIOS</option>
@@ -381,7 +381,7 @@
             </a>
           </div>
           <p class="status-line">
-            For local PRs, save the file and run <code>node scripts/build-catalog.mjs</code> before committing. Using an AI coding tool? Read <a href="https://github.com/no5tyle/hand-compiled-catalog/blob/main/AGENTS.md" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:underline">AGENTS.md</a>.
+            <strong>PR requirement for new ports:</strong> Test on at least one Linux handheld, attach the exported build/launch log from <strong>Build Console → Export PR Log</strong> (<code>~/HandCompiled/logs/</code>), and include screenshot(s) of the game running. For local PRs, run <code>node scripts/build-catalog.mjs</code> before committing. Using an AI coding tool? Read <a href="https://github.com/no5tyle/hand-compiled-catalog/blob/main/AGENTS.md" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:underline">AGENTS.md</a>.
           </p>
         </div>
       </section>

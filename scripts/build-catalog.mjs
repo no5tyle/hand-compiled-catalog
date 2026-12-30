@@ -131,8 +131,10 @@ function loadAndValidateDependencies() {
         err("system_package must declare 'packages'");
       } else {
         for (const distro of ["fedora", "arch", "debian"]) {
-          if (!Array.isArray(def.packages[distro]) || def.packages[distro].length === 0) {
-            err(`packages.${distro} must be a non-empty string array`);
+          const hasPackages = Array.isArray(def.packages[distro]) && def.packages[distro].length > 0;
+          const hasShimFallback = Boolean(def.shims?.[distro]?.install_header_from_git);
+          if (!hasPackages && !hasShimFallback) {
+            err(`packages.${distro} must be a non-empty string array (or declare shims.${distro}.install_header_from_git)`);
           }
         }
       }

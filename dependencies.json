@@ -338,9 +338,7 @@
         "fedora": [
           "VulkanMemoryAllocator-devel"
         ],
-        "arch": [
-          "vulkan-memory-allocator"
-        ],
+        "arch": [],
         "debian": [
           "libvulkan-memory-allocator-dev"
         ]
@@ -348,7 +346,16 @@
       "diagnostic_patterns": [
         "vk_mem_alloc.h: No such file",
         "VulkanMemoryAllocator"
-      ]
+      ],
+      "shims": {
+        "arch": {
+          "install_header_from_git": {
+            "repo_url": "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator",
+            "source_path": "include/vk_mem_alloc.h",
+            "dest_name": "vk_mem_alloc.h"
+          }
+        }
+      }
     },
     "shaderc": {
       "label": "Shaderc (GLSL/SPIR-V Compiler)",
@@ -479,7 +486,7 @@
       "label": "FUSE 2 (AppImage Support)",
       "kind": "system_package",
       "probe": {
-        "pkg_config": "fuse"
+        "shared_lib": "libfuse.so.2"
       },
       "packages": {
         "fedora": [

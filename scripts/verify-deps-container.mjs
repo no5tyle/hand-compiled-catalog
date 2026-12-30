@@ -22,6 +22,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DEPS_PATH = path.join(ROOT, "dependencies.json");
 const SHIM_LIB_DIR = "/tmp/hand-compiled-shims";
+const SHIM_INC_DIR = "/tmp/hand-compiled-shims/include";
 
 function runSh(cmd, cwd = ROOT) {
   const res = spawnSync("sh", ["-c", cmd], {
@@ -97,26 +98,46 @@ if (!SKIP_INSTALL) {
   }
 }
 
-// Apply declared distro shims (e.g. libshaderc_shared.so -> libshaderc.so on Fedora)
+// Apply declared distro shims (e.g. libshaderc_shared.so -> libshaderc.so on Fedora, or header-only git fallback on Arch)
 fs.mkdirSync(SHIM_LIB_DIR, { recursive: true });
+fs.mkdirSync(SHIM_INC_DIR, { recursive: true });
 for (const [id, def] of Object.entries(registry)) {
   const shim = def.shims?.[DISTRO]?.symlink_if_missing;
-  if (!shim) continue;
-  console.log(`==> [${DISTRO}] Checking shim for '${id}' (${shim.alias} -> ${shim.target})...`);
-  const probeDirs = ["/usr/lib64", "/usr/lib", "/usr/lib/x86_64-linux-gnu"];
-  const hasAlias = probeDirs.some((d) => fs.existsSync(path.join(d, shim.alias)));
-  if (!hasAlias) {
-    const foundTarget = probeDirs
-      .map((d) => path.join(d, shim.target))
-      .find((p) => fs.existsSync(p));
-    if (!foundTarget) {
-      console.error(`Shim target '${shim.target}' for '${id}' not found in standard library dirs`);
+  if (shim) {
+    console.log(`==> [${DISTRO}] Checking shim for '${id}' (${shim.alias} -> ${shim.target})...`);
+    const probeDirs = ["/usr/lib64", "/usr/lib", "/usr/lib/x86_64-linux-gnu"];
+    const hasAlias = probeDirs.some((d) => fs.existsSync(path.join(d, shim.alias)));
+    if (!hasAlias) {
+      const foundTarget = probeDirs
+        .map((d) => path.join(d, shim.target))
+        .find((p) => fs.existsSync(p));
+      if (!foundTarget) {
+        console.error(`Shim target '${shim.target}' for '${id}' not found in standard library dirs`);
+        process.exit(1);
+      }
+      const linkPath = path.join(SHIM_LIB_DIR, shim.alias);
+      if (fs.existsSync(linkPath)) fs.unlinkSync(linkPath);
+      fs.symlinkSync(foundTarget, linkPath);
+      console.log(`    Created shim symlink ${linkPath} -> ${foundTarget}`);
+    }
+  }
+
+  const hdr = def.shims?.[DISTRO]?.install_header_from_git;
+  if (hdr) {
+    console.log(`==> [${DISTRO}] Installing header shim for '${id}' (${hdr.dest_name})...`);
+    const cloneDir = `/tmp/hand-compiled-header-shims/${id}`;
+    fs.rmSync(cloneDir, { recursive: true, force: true });
+    fs.mkdirSync(path.dirname(cloneDir), { recursive: true });
+    const clone = runSh(`git clone --depth 1 '${hdr.repo_url}' '${cloneDir}'`);
+    if (clone.status !== 0) {
+      console.error(`Failed to clone header shim repo ${hdr.repo_url}: ${clone.stderr}`);
       process.exit(1);
     }
-    const linkPath = path.join(SHIM_LIB_DIR, shim.alias);
-    if (fs.existsSync(linkPath)) fs.unlinkSync(linkPath);
-    fs.symlinkSync(foundTarget, linkPath);
-    console.log(`    Created shim symlink ${linkPath} -> ${foundTarget}`);
+    const srcFile = path.join(cloneDir, hdr.source_path);
+    const destFile = path.join(SHIM_INC_DIR, hdr.dest_name);
+    fs.mkdirSync(path.dirname(destFile), { recursive: true });
+    fs.copyFileSync(srcFile, destFile);
+    console.log(`    Installed header shim: ${destFile}`);
   }
 }
 
@@ -150,7 +171,7 @@ for (const [id, def] of Object.entries(registry)) {
     const cflags = p.pkg_config
       ? runSh(`pkg-config --cflags '${p.pkg_config}'`).stdout.trim()
       : "";
-    const testCmd = `printf '#include <%s>\\nint main(){return 0;}\\n' '${p.header}' | g++ -x c++ -fsyntax-only ${cflags} -`;
+    const testCmd = `printf '#include <%s>\\nint main(){return 0;}\\n' '${p.header}' | g++ -x c++ -fsyntax-only -I${SHIM_INC_DIR} ${cflags} -`;
     const r = runSh(testCmd);
     if (r.status !== 0) {
       failures.push(`${id}: header '<${p.header}>' failed syntax check (${r.stderr.trim()})`);
@@ -162,6 +183,14 @@ for (const [id, def] of Object.entries(registry)) {
     const r = runSh(testCmd);
     if (r.status !== 0) {
       failures.push(`${id}: linker check '-l${p.link_lib}' failed (${r.stderr.trim()})`);
+    }
+  }
+
+  if (p.shared_lib) {
+    const testCmd = `(ldconfig -p 2>/dev/null | grep -Fq '${p.shared_lib}') || [ -e '/usr/lib64/${p.shared_lib}' ] || [ -e '/usr/lib/${p.shared_lib}' ] || [ -e '/usr/lib/x86_64-linux-gnu/${p.shared_lib}' ]`;
+    const r = runSh(testCmd);
+    if (r.status !== 0) {
+      failures.push(`${id}: shared library '${p.shared_lib}' not found`);
     }
   }
 

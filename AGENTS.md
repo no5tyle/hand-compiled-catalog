@@ -95,6 +95,7 @@ Every entry in `dependencies.json` must include:
 
 ## Required Verification Before Opening a PR
 
+### 1. Automated Catalog & Script Checks
 Run all checks from the repo root and make sure every command exits `0`:
 
 ```bash
@@ -106,3 +107,11 @@ node scripts/new-entry.mjs --self-test
 ```
 
 Confirm `git status` includes the updated `catalog.json`, `schema/*.schema.json` (if dependencies changed), and `README.md` alongside your new entry file.
+
+### 2. Handheld Verification Evidence (Required for New Ports)
+Every PR adding a playable port **must** include proof from a real Linux handheld (Steam Deck, ROG Ally, Legion Go, etc.):
+- **Exported build/launch log (`.log`):** Run the install/recomp inside Hand Compiled and click **Export PR Log** (or enable **Auto-save logs**) in the **Build Console** — saved to `~/HandCompiled/logs/` with home paths and key/token material automatically redacted — and attach it to the PR.
+- **Screenshot(s) of the game running** on the handheld, embedded directly in the PR description.
+- **Hardware & Linux distro** used during testing (e.g., `Steam Deck OLED / SteamOS`, `ROG Ally / Bazzite`, `Steam Deck LCD / CachyOS`).
+
+> If you are an AI agent preparing a PR on a workstation without a handheld attached, clearly mark the PR as **Draft** and instruct the human contributor to run the port on their handheld, export the `.log` file from Hand Compiled, and attach both the log and running-game screenshot(s) before requesting review.
