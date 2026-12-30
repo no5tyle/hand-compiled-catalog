@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/port.schema.json",
+  "schema_version": 1,
+  "id": "opence",
+  "name": "OpenCE",
+  "game_title": "Halo: Combat Evolved",
+  "platform": "Xbox",
+  "author": "OpenCommunityEdition",
+  "description": "Native Linux decompilation port of original Xbox Halo: Combat Evolved with modern menus, cross-play multiplayer, Custom Edition map support, and optional Steam MCC Workshop map discovery. Bring your own original Xbox Halo: CE disc image (.iso / .xiso).",
+  "repo_url": "https://github.com/OpenCommunityEdition/OpenCE",
+  "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox/master/Named_Boxarts/Halo%20-%20Combat%20Evolved%20(USA).png",
+  "requires_mmap_min_addr_zero": false,
+  "tags": [
+    "Xbox",
+    "Decomp",
+    "Multiplayer"
+  ],
+  "dependencies": {
+    "build": [],
+    "runtime": [
+      "sdl2",
+      "opengl"
+    ],
+    "tools": []
+  },
+  "required_files": [
+    {
+      "id": "game_disc",
+      "label": "Halo: Combat Evolved Xbox Disc Image (.iso / .xiso) (Optional — or select in-app)",
+      "kind": "file",
+      "default_dir": "$ROMS/xbox",
+      "extensions": [
+        "iso",
+        "xiso"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "OpenCE prompts for your original Xbox Halo: CE disc image on first launch and extracts the maps automatically (you can also place it beside the opence executable)."
+    }
+  ],
+  "asset_prompt": {
+    "label": "Halo: Combat Evolved Xbox Disc Image (.iso / .xiso) — Optional (or select in-app)",
+    "kind": "file",
+    "extensions": [
+      "iso",
+      "xiso"
+    ],
+    "target_filename": null,
+    "required": false,
+    "help_text": "Select your legally dumped original Xbox Halo: CE disc image inside OpenCE's built-in first-run prompt."
+  },
+  "install": {
+    "strategy": "github_release",
+    "asset_pattern": "^halo-linux-release\\.zip$",
+    "binary_hint": "opence",
+    "flatpak_app_id": null,
+    "build_steps": [],
+    "launch_args": []
+  }
+}
