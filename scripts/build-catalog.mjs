@@ -20,6 +20,7 @@ const PORTS_DIR = path.join(ROOT, "ports");
 const REPORTS_DIR = path.join(ROOT, "reports");
 const OUTPUT_PATH = path.join(ROOT, "catalog.json");
 const SCORES_OUTPUT_PATH = path.join(ROOT, "scores.json");
+const README_PATH = path.join(ROOT, "README.md");
 const CHECK_ONLY = process.argv.includes("--check");
 
 const RATING_WEIGHTS = {
@@ -589,12 +590,69 @@ portResult.entries.sort(sortByPlatformThenName);
 const catalog = {
   catalog_version: 3,
   repository: "https://github.com/no5tyle/hand-compiled-catalog",
+  counts: {
+    ports: portResult.entries.length,
+    recompilers: recompResult.entries.length,
+    dependencies: Object.keys(depResult.registry).length,
+  },
   dependencies: depResult.registry,
   recompilers: recompResult.entries,
   ports: portResult.entries,
 };
 
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`;
+
+function formatPortDelivery(port) {
+  if (port.install.strategy === "build_recipe") return "Source Build Recipe";
+  if (port.install.strategy === "github_release_flatpak") return "Flatpak Bundle";
+  const pat = (port.install.asset_pattern || "").toLowerCase();
+  if (pat.includes("appimage")) return "AppImage";
+  if (pat.includes("tar")) return "Linux Tarball";
+  return "Linux Zip";
+}
+
+function repoSlug(url) {
+  return url.replace(/^https:\/\/(github|gitlab|codeberg)\.(com|org)\//, "").replace(/\/$/, "");
+}
+
+function renderCatalogReadme(existingReadme, ports, recompilers) {
+  const portsBlock = [
+    "<!-- CATALOG:PORTS:START -->",
+    `## Playable Game Ports (\`ports/\` — ${ports.length} Entries)`,
+    "",
+    "| Port | Original Game | Console | Linux Delivery | Upstream |",
+    "| :--- | :--- | :---: | :--- | :--- |",
+    ...ports.map(
+      (p) =>
+        `| **${p.name}** | ${p.game_title} | \`${p.platform}\` | ${formatPortDelivery(p)} | [${repoSlug(p.repo_url)}](${p.repo_url}) |`
+    ),
+    "<!-- CATALOG:PORTS:END -->",
+  ].join("\n");
+
+  const recompBlock = [
+    "<!-- CATALOG:RECOMPILERS:START -->",
+    `## Generic CLI Recompilers (\`recompilers/\` — ${recompilers.length} Tools)`,
+    "",
+    "| Tool | Console | Install Method | Upstream |",
+    "| :--- | :---: | :--- | :--- |",
+    ...recompilers.map(
+      (r) =>
+        `| **${r.name}** | \`${r.platform}\` | \`${r.recompiler.install.method}\` | [${repoSlug(r.repo_url)}](${r.repo_url}) |`
+    ),
+    "<!-- CATALOG:RECOMPILERS:END -->",
+  ].join("\n");
+
+  let next = existingReadme;
+  const portsRe = /<!-- CATALOG:PORTS:START -->[\s\S]*?<!-- CATALOG:PORTS:END -->/;
+  const recompRe = /<!-- CATALOG:RECOMPILERS:START -->[\s\S]*?<!-- CATALOG:RECOMPILERS:END -->/;
+  if (portsRe.test(next)) {
+    next = next.replace(portsRe, portsBlock);
+  }
+  if (recompRe.test(next)) {
+    next = next.replace(recompRe, recompBlock);
+  }
+  return next;
+}
 
 // --- Aggregate community performance reports into scores.json ---
 function scoreToTier(score) {
@@ -734,6 +792,14 @@ if (reportErrors.length > 0) {
 }
 
 const serializedScores = `${JSON.stringify(scoresDoc, null, 2)}\n`;
+const currentReadme = fs.existsSync(README_PATH)
+  ? fs.readFileSync(README_PATH, "utf8")
+  : "";
+const updatedReadme = renderCatalogReadme(
+  currentReadme,
+  portResult.entries,
+  recompResult.entries
+);
 
 if (CHECK_ONLY) {
   const current = fs.existsSync(OUTPUT_PATH)
@@ -742,9 +808,13 @@ if (CHECK_ONLY) {
   const currentScores = fs.existsSync(SCORES_OUTPUT_PATH)
     ? fs.readFileSync(SCORES_OUTPUT_PATH, "utf8")
     : "";
-  if (current !== serialized || currentScores !== serializedScores) {
+  if (
+    current !== serialized ||
+    currentScores !== serializedScores ||
+    currentReadme !== updatedReadme
+  ) {
     console.error(
-      "catalog.json or scores.json is out of date. Run `node scripts/build-catalog.mjs` and commit."
+      "catalog.json, scores.json, or README.md tables are out of date. Run `node scripts/build-catalog.mjs` and commit."
     );
     process.exit(1);
   }
@@ -754,7 +824,10 @@ if (CHECK_ONLY) {
 } else {
   fs.writeFileSync(OUTPUT_PATH, serialized, "utf8");
   fs.writeFileSync(SCORES_OUTPUT_PATH, serializedScores, "utf8");
+  if (updatedReadme !== currentReadme) {
+    fs.writeFileSync(README_PATH, updatedReadme, "utf8");
+  }
   console.log(
-    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json and scores.json.`
+    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json, scores.json, and README.md.`
   );
 }

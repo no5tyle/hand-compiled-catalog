@@ -1,6 +1,11 @@
 {
   "catalog_version": 3,
   "repository": "https://github.com/no5tyle/hand-compiled-catalog",
+  "counts": {
+    "ports": 22,
+    "recompilers": 9,
+    "dependencies": 22
+  },
   "dependencies": {
     "git": {
       "label": "Git",

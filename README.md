@@ -16,9 +16,9 @@
   <a href="https://no5tyle.github.io/hand-compiled-catalog/">
     <img alt="Compatibility Portal" src="https://img.shields.io/badge/Web%20Portal-Hand%20Compiled%20DB-2563eb?style=flat-square">
   </a>
-  <img alt="22 Ports" src="https://img.shields.io/badge/Ports-22-171717?style=flat-square">
-  <img alt="9 Recompilers" src="https://img.shields.io/badge/Recompilers-9-171717?style=flat-square">
-  <img alt="22 Dependencies" src="https://img.shields.io/badge/Dependencies-22-171717?style=flat-square">
+  <img alt="Ports count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.ports.length&label=Ports&style=flat-square&color=171717">
+  <img alt="Recompilers count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.recompilers.length&label=Recompilers&style=flat-square&color=171717">
+  <img alt="Dependencies count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.counts.dependencies&label=Dependencies&style=flat-square&color=171717">
   <a href="LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-525252?style=flat-square">
   </a>
@@ -33,36 +33,39 @@
 
 ---
 
+<!-- CATALOG:PORTS:START -->
 ## Playable Game Ports (`ports/` — 22 Entries)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
-| **SMM2 Recomp** | Super Mario Maker 2 (v3.0.3) | `Switch` | Source Build Recipe | [smm2recomp/smm2recomp](https://github.com/smm2recomp/smm2recomp) |
-| **Zelda 64: Recompiled** | Majora's Mask | `N64` | Linux x64 Zip | [Zelda64Recomp/Zelda64Recomp](https://github.com/Zelda64Recomp/Zelda64Recomp) |
-| **Banjo: Recompiled** | Banjo-Kazooie | `N64` | Linux x64 Tarball | [BanjoRecomp/BanjoRecomp](https://github.com/BanjoRecomp/BanjoRecomp) |
-| **Star Fox 64: Recompiled** | Star Fox 64 | `N64` | Linux x64 Zip | [sonicdcer/Starfox64Recomp](https://github.com/sonicdcer/Starfox64Recomp) |
-| **Mario Kart 64: Recompiled** | Mario Kart 64 | `N64` | Linux x64 Zip | [sonicdcer/MarioKart64Recomp](https://github.com/sonicdcer/MarioKart64Recomp) |
-| **Goemon 64: Recompiled** | Mystical Ninja Starring Goemon | `N64` | Linux x64 Zip | [klorfmorf/Goemon64Recomp](https://github.com/klorfmorf/Goemon64Recomp) |
-| **Dinosaur Planet: Recompiled** | Dinosaur Planet | `N64` | AppImage | [DinosaurPlanetRecomp/dino-recomp](https://github.com/DinosaurPlanetRecomp/dino-recomp) |
-| **Perfect Dark PC Port** | Perfect Dark | `N64` | Linux x86_64 Tarball | [fgsfdsfgs/perfect_dark](https://github.com/fgsfdsfgs/perfect_dark) |
-| **sm64coopdx** | Super Mario 64 | `N64` | Linux Zip | [coop-deluxe/sm64coopdx](https://github.com/coop-deluxe/sm64coopdx) |
-| **Ghostship** | Super Mario 64 | `N64` | Linux Zip | [HarbourMasters/Ghostship](https://github.com/HarbourMasters/Ghostship) |
-| **Ship of Harkinian** | Ocarina of Time | `N64` | AppImage | [HarbourMasters/Shipwright](https://github.com/HarbourMasters/Shipwright) |
-| **2Ship2Harkinian** | Majora's Mask | `N64` | Linux Zip | [HarbourMasters/2ship2harkinian](https://github.com/HarbourMasters/2ship2harkinian) |
-| **Starship** | Star Fox 64 | `N64` | Linux Zip | [HarbourMasters/Starship](https://github.com/HarbourMasters/Starship) |
-| **SpaghettiKart** | Mario Kart 64 | `N64` | Linux Zip | [HarbourMasters/SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart) |
-| **OpenGOAL (Jak Trilogy)** | Jak 1, Jak II, Jak 3 | `PS2` | AppImage | [open-goal/launcher](https://github.com/open-goal/launcher) |
+| **SMM2 Recomp** | Super Mario Maker 2 | `Switch` | Source Build Recipe | [smm2recomp/smm2recomp](https://github.com/smm2recomp/smm2recomp) |
+| **DevilutionX** | Diablo & Hellfire | `PS1` | AppImage | [diasurgical/devilutionX](https://github.com/diasurgical/devilutionX) |
 | **REDRIVER2** | Driver 2 | `PS1` | Linux Tarball | [OpenDriver2/REDRIVER2](https://github.com/OpenDriver2/REDRIVER2) |
 | **Severed Chains** | The Legend of Dragoon | `PS1` | Linux Tarball | [Legend-of-Dragoon-Modding/Severed-Chains](https://github.com/Legend-of-Dragoon-Modding/Severed-Chains) |
 | **TRX (Tomb Raider I & II)** | Tomb Raider I & II | `PS1` | Linux Zip | [LostArtefacts/TRX](https://github.com/LostArtefacts/TRX) |
-| **DevilutionX** | Diablo & Hellfire | `PS1` | AppImage | [diasurgical/devilutionX](https://github.com/diasurgical/devilutionX) |
+| **OpenGOAL (Jak Trilogy)** | Jak and Daxter / Jak II / Jak 3 | `PS2` | AppImage | [open-goal/launcher](https://github.com/open-goal/launcher) |
+| **2Ship2Harkinian** | The Legend of Zelda: Majora's Mask | `N64` | Linux Zip | [HarbourMasters/2ship2harkinian](https://github.com/HarbourMasters/2ship2harkinian) |
+| **Banjo: Recompiled** | Banjo-Kazooie | `N64` | Linux Tarball | [BanjoRecomp/BanjoRecomp](https://github.com/BanjoRecomp/BanjoRecomp) |
+| **Dinosaur Planet: Recompiled** | Dinosaur Planet | `N64` | AppImage | [DinosaurPlanetRecomp/dino-recomp](https://github.com/DinosaurPlanetRecomp/dino-recomp) |
+| **Ghostship** | Super Mario 64 | `N64` | Linux Zip | [HarbourMasters/Ghostship](https://github.com/HarbourMasters/Ghostship) |
+| **Goemon 64: Recompiled** | Mystical Ninja Starring Goemon | `N64` | Linux Zip | [klorfmorf/Goemon64Recomp](https://github.com/klorfmorf/Goemon64Recomp) |
+| **Mario Kart 64: Recompiled** | Mario Kart 64 | `N64` | Linux Zip | [sonicdcer/MarioKart64Recomp](https://github.com/sonicdcer/MarioKart64Recomp) |
+| **Perfect Dark PC Port** | Perfect Dark | `N64` | Linux Tarball | [fgsfdsfgs/perfect_dark](https://github.com/fgsfdsfgs/perfect_dark) |
+| **Ship of Harkinian** | The Legend of Zelda: Ocarina of Time | `N64` | AppImage | [HarbourMasters/Shipwright](https://github.com/HarbourMasters/Shipwright) |
+| **sm64coopdx** | Super Mario 64 | `N64` | Linux Zip | [coop-deluxe/sm64coopdx](https://github.com/coop-deluxe/sm64coopdx) |
+| **SpaghettiKart** | Mario Kart 64 | `N64` | Linux Zip | [HarbourMasters/SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart) |
+| **Star Fox 64: Recompiled** | Star Fox 64 | `N64` | Linux Zip | [sonicdcer/Starfox64Recomp](https://github.com/sonicdcer/Starfox64Recomp) |
+| **Starship** | Star Fox 64 | `N64` | Linux Zip | [HarbourMasters/Starship](https://github.com/HarbourMasters/Starship) |
+| **Zelda 64: Recompiled** | The Legend of Zelda: Majora's Mask | `N64` | Linux Zip | [Zelda64Recomp/Zelda64Recomp](https://github.com/Zelda64Recomp/Zelda64Recomp) |
 | **Unleashed Recompiled** | Sonic Unleashed | `Xbox 360` | Flatpak Bundle | [hedge-dev/UnleashedRecomp](https://github.com/hedge-dev/UnleashedRecomp) |
+| **Sonic 3 A.I.R.** | Sonic the Hedgehog 3 & Knuckles | `Multi` | Linux Tarball | [Eukaryot/sonic3air](https://github.com/Eukaryot/sonic3air) |
 | **Sonic Mania (RSDKv5)** | Sonic Mania | `Multi` | Linux Zip | [RSDKModding/Sonic-Mania-Decompilation](https://github.com/RSDKModding/Sonic-Mania-Decompilation) |
-| **Sonic 3 A.I.R.** | Sonic 3 & Knuckles | `Multi` | Linux Tarball | [Eukaryot/sonic3air](https://github.com/Eukaryot/sonic3air) |
+<!-- CATALOG:PORTS:END -->
 
 ---
 
-## Generic CLI Recompilers (`recompilers/`)
+<!-- CATALOG:RECOMPILERS:START -->
+## Generic CLI Recompilers (`recompilers/` — 9 Tools)
 
 | Tool | Console | Install Method | Upstream |
 | :--- | :---: | :--- | :--- |
@@ -75,6 +78,7 @@
 | **N64Recomp** | `N64` | `git_cmake` | [N64Recomp/N64Recomp](https://github.com/N64Recomp/N64Recomp) |
 | **GekkoRecomp** | `GameCube` | `git_cargo` | [Producdevity/gekko-recomp](https://github.com/Producdevity/gekko-recomp) |
 | **XenonRecomp** | `Xbox 360` | `git_cmake` | [hedge-dev/XenonRecomp](https://github.com/hedge-dev/XenonRecomp) |
+<!-- CATALOG:RECOMPILERS:END -->
 
 ---
 
