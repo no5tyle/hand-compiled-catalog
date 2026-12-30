@@ -60,10 +60,11 @@
 ---
 
 <!-- CATALOG:PORTS:START -->
-## Playable Game Ports (`ports/` — 22 Entries)
+## Playable Game Ports (`ports/` — 23 Entries)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
+| **Savage Wind** | The Legend of Zelda: Breath of the Wild | `Switch` | AppImage | [Revivedx/SavageWindRecomp](https://github.com/Revivedx/SavageWindRecomp) |
 | **SMM2 Recomp** | Super Mario Maker 2 | `Switch` | Source Build Recipe | [smm2recomp/smm2recomp](https://github.com/smm2recomp/smm2recomp) |
 | **DevilutionX** | Diablo & Hellfire | `PS1` | AppImage | [diasurgical/devilutionX](https://github.com/diasurgical/devilutionX) |
 | **REDRIVER2** | Driver 2 | `PS1` | Linux Tarball | [OpenDriver2/REDRIVER2](https://github.com/OpenDriver2/REDRIVER2) |
