@@ -18,13 +18,14 @@
   </a>
   <img alt="22 Ports" src="https://img.shields.io/badge/Ports-22-171717?style=flat-square">
   <img alt="9 Recompilers" src="https://img.shields.io/badge/Recompilers-9-171717?style=flat-square">
+  <img alt="22 Dependencies" src="https://img.shields.io/badge/Dependencies-22-171717?style=flat-square">
   <a href="LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-525252?style=flat-square">
   </a>
 </p>
 
 <p>
-  <strong>Community registry of playable game port recipes, generic CLI recompilers, and hardware/OS performance scores for <a href="https://github.com/no5tyle/hand-compiled">Hand Compiled</a>.</strong><br />
+  <strong>Community registry of playable game port recipes, generic CLI recompilers, cross-distro dependencies, and hardware/OS performance scores for <a href="https://github.com/no5tyle/hand-compiled">Hand Compiled</a>.</strong><br />
   Browse benchmarks live at <a href="https://no5tyle.github.io/hand-compiled-catalog/"><strong>no5tyle.github.io/hand-compiled-catalog</strong></a> or sync directly inside the launcher.
 </p>
 
@@ -32,7 +33,7 @@
 
 ---
 
-## Playable Game Ports (`ports/` — 22 Verified Linux Releases & Recipes)
+## Playable Game Ports (`ports/` — 22 Entries)
 
 | Port | Original Game | Console | Linux Delivery | Upstream |
 | :--- | :--- | :---: | :--- | :--- |
@@ -77,20 +78,32 @@
 
 ---
 
-## Cross-Distro Dependency Registry (`dependencies.json`)
+## Dependencies & User File Tokens
 
-Every port (`ports/*.json`) and recompiler (`recompilers/*.json`) must declare a `dependencies` object (`build`, `runtime`, `tools`) referencing canonical capability IDs from [`dependencies.json`](dependencies.json) — never raw `dnf` / `pacman` / `apt` commands in build scripts.
+### Cross-Distro Dependency Registry (`dependencies.json`)
 
-- **Single source of truth:** Per-distro package mappings (`fedora`, `arch`, `debian`), verification probes (`pkg-config`, headers, linker libs, `fc-match`), distro shims (such as Fedora's `libshaderc_shared.so` → `libshaderc.so`), and source-built helper tools (such as `hactool`) live centrally in [`dependencies.json`](dependencies.json).
-- **CI-enforced:** `scripts/build-catalog.mjs --check` rejects unknown dependency IDs, missing `dependencies` blocks, and raw package-manager invocations. `.github/workflows/verify-deps.yml` installs and probes every declared package and shim inside clean `fedora:42` and `archlinux:latest` containers.
+Every port (`ports/*.json`) and recompiler (`recompilers/*.json`) declares a `dependencies` object (`build`, `runtime`, `tools`) referencing canonical capability IDs from [`dependencies.json`](dependencies.json) rather than raw package-manager commands.
+
+- **Central mappings:** Per-distro packages (`fedora`, `arch`, `debian`), verification probes (`pkg-config`, headers, linker libs, `fc-match`), distro shims (e.g. Fedora's `libshaderc_shared.so` → `libshaderc.so`), and source-built helper tools (e.g. `hactool`) live in [`dependencies.json`](dependencies.json).
+- **CI-enforced:** `scripts/build-catalog.mjs --check` validates every capability ID and blocks raw `dnf`/`pacman`/`apt`/`sudo` calls in build scripts. [`.github/workflows/verify-deps.yml`](.github/workflows/verify-deps.yml) installs and probes every package, shim, and source tool in clean `fedora:42` and `archlinux:latest` containers.
+
+### Required User Files (`required_files`)
+
+Ports declare user-supplied game dumps, keys, BIOS images, and firmware using standardized folder tokens resolved to Hand Compiled's scaffolded `~/HandCompiled/` directory:
+
+- `$ROMS/<console>` (or `$ROM/<console>`) — ROMs, ISOs, and extracted game dumps
+- `$BIOS` — console BIOS images
+- `$KEYS` — encryption keys (e.g. `prod.keys`)
+- `$FIRMWARE/<console>` — console firmware dumps (e.g. Switch `.nca` folders)
+- `$SAVES` / `$MODS` — save data and mod packs
 
 ---
 
 ## Community Performance Reports (`reports/` → `scores.json`)
 
-Each port's hardware and Linux distro benchmarks live in `reports/<port_id>.json` and are aggregated by `node scripts/build-catalog.mjs` into `scores.json` + the [Hand Compiled DB Web Portal](https://no5tyle.github.io/hand-compiled-catalog/).
+Hardware and Linux distro benchmarks live in `reports/<port_id>.json` and are aggregated by `node scripts/build-catalog.mjs` into `scores.json` and the [Hand Compiled DB Web Portal](https://no5tyle.github.io/hand-compiled-catalog/).
 
-- **Submit a benchmark in 30 seconds:** Use our [Performance Report Form](https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml) or open a PR editing `reports/<port_id>.json` and running `node scripts/build-catalog.mjs`.
+- **Submit a benchmark:** Use the [Performance Report Form](https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml) or open a PR editing `reports/<port_id>.json` and running `node scripts/build-catalog.mjs`.
 - **Rating tiers:** `platinum` (100) · `gold` (85) · `silver` (70) · `bronze` (50) · `borked` (15).
 
 > [!IMPORTANT]
