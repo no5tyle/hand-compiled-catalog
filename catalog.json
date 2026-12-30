@@ -2,7 +2,7 @@
   "catalog_version": 3,
   "repository": "https://github.com/no5tyle/hand-compiled-catalog",
   "counts": {
-    "ports": 23,
+    "ports": 24,
     "recompilers": 0,
     "dependencies": 24
   },
@@ -1828,6 +1828,65 @@
         "strategy": "github_release",
         "asset_pattern": "Linux-X64\\.zip$",
         "binary_hint": "Zelda64Recompiled",
+        "flatpak_app_id": null,
+        "build_steps": [],
+        "launch_args": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "halo2-recomp",
+      "name": "Halo 2 Recomp",
+      "game_title": "Halo 2",
+      "platform": "Xbox",
+      "author": "dalves408",
+      "description": "Original Xbox Halo 2 (TU 1.5) statically recompiled to native Linux/Steam Deck with Vulkan rendering, 60 fps, true widescreen, mouse and keyboard, bots, co-op, System Link, Xbox Live via Insignia, and XLink Kai. Bring your own retail Halo 2 disc image or extracted folder.",
+      "repo_url": "https://github.com/dalves408/halo2-recomp",
+      "cover_art": "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox/master/Named_Boxarts/Halo%202%20(USA%2C%20Europe)%20(En%2CJa%2CFr%2CDe%2CEs%2CIt%2CZh%2CKo).png",
+      "requires_mmap_min_addr_zero": false,
+      "tags": [
+        "Xbox",
+        "Recomp",
+        "Vulkan",
+        "AppImage"
+      ],
+      "dependencies": {
+        "build": [],
+        "runtime": [
+          "vulkan"
+        ],
+        "tools": []
+      },
+      "required_files": [
+        {
+          "id": "game_disc",
+          "label": "Halo 2 Disc Image (.iso / .xiso) or Folder (Optional — or select in-app)",
+          "kind": "file",
+          "default_dir": "$ROMS/xbox",
+          "extensions": [
+            "iso",
+            "xiso"
+          ],
+          "target_filename": null,
+          "required": false,
+          "help_text": "Halo 2 Recomp's built-in setup window asks for your USA, Europe, Spain, or Germany Halo 2 disc image (or extracted default.xbe folder) and automatically applies Title Update 1.5."
+        }
+      ],
+      "asset_prompt": {
+        "label": "Halo 2 Disc Image (.iso / .xiso) — Optional (or select in-app)",
+        "kind": "file",
+        "extensions": [
+          "iso",
+          "xiso"
+        ],
+        "target_filename": null,
+        "required": false,
+        "help_text": "You can select your legally dumped Halo 2 disc image inside Halo 2 Recomp's built-in setup window."
+      },
+      "install": {
+        "strategy": "github_release",
+        "asset_pattern": "^Halo2-Recomp-.*-x86_64\\.AppImage$",
+        "binary_hint": "Halo2-Recomp",
         "flatpak_app_id": null,
         "build_steps": [],
         "launch_args": []
