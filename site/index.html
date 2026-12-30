@@ -417,10 +417,7 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./Hand*.AppImage</code></pre>
         .then((r) => r.json())
         .then((cat) => {
           const ports = (cat.ports || []).length;
-          const recomps = (cat.recompilers || []).length;
-          const deps = Object.keys(cat.dependencies || {}).length;
-          document.getElementById("meta-catalog").textContent =
-            `${ports} ports · ${recomps} compilers · ${deps} deps`;
+          document.getElementById("meta-catalog").textContent = `${ports} ports`;
         })
         .catch(() => {
           document.getElementById("meta-catalog").textContent = "synced from GitHub";
