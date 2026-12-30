@@ -52,16 +52,18 @@
         border-bottom: 1px solid var(--border);
       }
       .wrap {
-        max-width: 1120px;
+        max-width: 1080px;
         margin: 0 auto;
         padding: 0 20px;
       }
       .nav {
-        height: 60px;
+        min-height: 60px;
+        padding: 8px 0;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
       }
       .brand {
         display: flex;
@@ -82,6 +84,7 @@
       }
       .nav-tabs {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 4px;
         background: var(--surface-2);
@@ -112,7 +115,7 @@
         align-items: center;
         gap: 6px;
         padding: 7px 12px;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 13px;
         font-weight: 500;
         border: 1px solid var(--border);

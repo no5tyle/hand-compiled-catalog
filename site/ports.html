@@ -52,16 +52,18 @@
         border-bottom: 1px solid var(--border);
       }
       .wrap {
-        max-width: 1120px;
+        max-width: 1080px;
         margin: 0 auto;
         padding: 0 20px;
       }
       .nav {
-        height: 60px;
+        min-height: 60px;
+        padding: 8px 0;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
       }
       .brand {
         display: flex;
@@ -82,6 +84,7 @@
       }
       .nav-tabs {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 4px;
         background: var(--surface-2);
@@ -112,7 +115,7 @@
         align-items: center;
         gap: 6px;
         padding: 7px 12px;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 13px;
         font-weight: 500;
         border: 1px solid var(--border);
@@ -344,22 +347,29 @@
         </nav>
         <div class="nav-actions">
           <a class="btn" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
-          <a
-            class="btn btn-primary"
-            href="https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml"
-          >
-            Submit Report
-          </a>
+          <a class="btn" href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <h1>Community Performance &amp; Compatibility</h1>
-        <p>
-          Aggregated performance scores across Linux handhelds and desktops for static game recompilations and native console ports. Synced directly inside the Hand Compiled launcher.
-        </p>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px">
+          <div>
+            <h1>Playable Game Ports &amp; Benchmarks</h1>
+            <p>
+              Aggregated performance scores across Linux handhelds and desktops for static game recompilations and native console ports. Synced directly inside the Hand Compiled launcher.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Submit Port Report
+          </a>
+        </div>
         <div class="stats" id="stats-bar">Loading catalog...</div>
       </section>
 
