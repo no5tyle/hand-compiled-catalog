@@ -386,6 +386,12 @@
             "target": "libshaderc_shared.so",
             "alias": "libshaderc.so"
           }
+        },
+        "arch": {
+          "symlink_if_missing": {
+            "target": "libshaderc_shared.so",
+            "alias": "libshaderc.so"
+          }
         }
       },
       "diagnostic_patterns": [
