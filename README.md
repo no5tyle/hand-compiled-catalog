@@ -16,6 +16,9 @@
   <a href="https://no5tyle.github.io/hand-compiled-catalog/">
     <img alt="Compatibility Portal" src="https://img.shields.io/badge/Web%20Portal-Hand%20Compiled%20DB-2563eb?style=flat-square">
   </a>
+  <a href="https://discord.gg/7kH6V2SfUG">
+    <img alt="Discord Community" src="https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat-square">
+  </a>
   <img alt="Ports count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.ports.length&label=Ports&style=flat-square&color=171717">
   <img alt="Recompilers count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.recompilers.length&label=Recompilers&style=flat-square&color=171717">
   <img alt="Dependencies count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno5tyle%2Fhand-compiled-catalog%2Fmain%2Fcatalog.json&query=%24.counts.dependencies&label=Dependencies&style=flat-square&color=171717">

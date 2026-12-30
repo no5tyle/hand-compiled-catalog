@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Compiled — Support, Troubleshooting &amp; Discord</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161A'/%3E%3Cpath d='M20 22 L11 32 L20 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='29' y='22' width='6' height='20' rx='1.5' fill='%232563EB'/%3E%3Crect x='22' y='29' width='20' height='6' rx='1.5' fill='%232563EB'/%3E%3Cpath d='M44 22 L53 32 L44 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: #e5e5e5;
+        --text: #171717;
+        --muted: #525252;
+        --subtle: #737373;
+        --accent: #2563eb;
+        --accent-text: #ffffff;
+        --discord: #5865f2;
+      }
+      html.dark {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #1f2229;
+        --border: #262a33;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --accent: #3b82f6;
+        --accent-text: #ffffff;
+        --discord: #5865f2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      a { color: inherit; text-decoration: none; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .nav {
+        min-height: 60px;
+        padding: 8px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #14161a;
+        border: 1px solid #262a33;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+      }
+      .nav-tab {
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .nav-tab:hover { color: var(--text); }
+      .nav-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn:hover { background: var(--surface-2); }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+      .btn-discord {
+        background: var(--discord);
+        border-color: var(--discord);
+        color: #ffffff;
+      }
+      .btn-discord:hover { opacity: 0.92; background: var(--discord); }
+      .hero {
+        padding: 36px 0 28px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 720px;
+      }
+      .section {
+        padding: 30px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .section:last-of-type { border-bottom: none; }
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .section-lead {
+        margin: 0 0 18px;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+      .discord-banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .discord-banner h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+      .discord-banner p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 620px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card-actions {
+        margin-top: auto;
+        padding-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        background: var(--surface-2);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      pre {
+        margin: 10px 0 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0 36px;
+        margin-top: 24px;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-links a:hover { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html">
+          <span class="brand-icon">
+            <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+              <path d="M20 22 L11 32 L20 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="29" y="22" width="6" height="20" rx="1.5" fill="#2563EB"/>
+              <rect x="22" y="29" width="20" height="6" rx="1.5" fill="#2563EB"/>
+              <path d="M44 22 L53 32 L44 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Hand Compiled</span>
+        </a>
+        <nav class="nav-tabs" aria-label="Portal sections">
+          <a class="nav-tab" href="./index.html">Playable Ports</a>
+          <a class="nav-tab" href="./recompilers.html">CLI Recompilers</a>
+          <a class="nav-tab" href="./guide.html">App &amp; Install Guide</a>
+          <a class="nav-tab active" href="./support.html">Support</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="btn" type="button">Dark</button>
+          <a class="btn btn-discord" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Join Discord</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Support &amp; Community</h1>
+        <p>
+          Need help setting up a handheld, debugging a Distrobox compile, or contributing a new port or performance report? Reach out on Discord or open an issue on GitHub.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="discord-banner">
+          <div>
+            <h2>Join the Hand Compiled Discord</h2>
+            <p>
+              Get real-time help with Steam Deck, ROG Ally, Bazzite, CachyOS, and Distrobox builds, share static recompilation configs, and help test upcoming ports.
+            </p>
+          </div>
+          <a class="btn btn-discord" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">
+            Join Discord Server →
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>GitHub Issues &amp; Contributions</h2>
+        <p class="section-lead">Pick the right repository so bugs, catalog additions, and compatibility reports reach the right queue.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Launcher Bugs &amp; Feature Requests</h3>
+            <p>AppImage startup issues, controller navigation, Distrobox runner, Steam <code>shortcuts.vdf</code> injection, or UI bugs in the desktop/handheld app.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/no5tyle/hand-compiled/issues/new" target="_blank" rel="noreferrer">Open App Issue</a>
+              <a class="btn" href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">App Repo</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Ports, Recompilers &amp; Dependencies</h3>
+            <p>Add a new playable Linux port, register a generic CLI recompiler, or report a missing Fedora/Arch/Debian dependency in <code>dependencies.json</code>.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/no5tyle/hand-compiled-catalog/issues/new" target="_blank" rel="noreferrer">Open Catalog Issue</a>
+              <a class="btn" href="https://github.com/no5tyle/hand-compiled-catalog/pulls" target="_blank" rel="noreferrer">Pull Requests</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Submit a Playable Port Benchmark</h3>
+            <p>Share FPS, TDP, resolution, and Linux distro notes for any port in the catalog. Maintainer-approved reports publish automatically to Hand Compiled DB.</p>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/no5tyle/hand-compiled-catalog/issues/new?template=performance-report.yml" target="_blank" rel="noreferrer">Submit Port Report</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Submit a CLI Recompiler Game Report</h3>
+            <p>Tested a game with Switch2RECOMP, N64Recomp, PS2Recomp, psprecomp, or XenonRecomp? Pick the compiler and game title to submit a report.</p>
+            <div class="card-actions">
+              <a class="btn" href="./recompilers.html">Open Compiler Picker</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Common Troubleshooting</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>AppImage won't launch on Arch / CachyOS ("AppImages require FUSE to run")</summary>
+            <p>Install FUSE 2 or launch with AppImage extraction enabled:</p>
+            <pre><code>sudo pacman -S fuse2
+# Or without installing FUSE 2:
+APPIMAGE_EXTRACT_AND_RUN=1 ./Hand*.AppImage</code></pre>
+          </details>
+
+          <details>
+            <summary>A Switch, PS3, PS4, or Xbox 360 recomp crashes on startup with a memory map error</summary>
+            <p>Low-address console recompilations require <code>vm.mmap_min_addr = 0</code>. Open <strong>Settings → Linux System</strong> in Hand Compiled and click the one-click <strong>Apply &amp; Persist</strong> button, or run:</p>
+            <pre><code>echo 'vm.mmap_min_addr = 0' | sudo tee /etc/sysctl.d/99-recomp-mmap.conf
+sudo sysctl --system</code></pre>
+          </details>
+
+          <details>
+            <summary>A source build fails inside Distrobox with missing headers or linker errors</summary>
+            <p>Use the <strong>Check Dependencies</strong> button on the Port or Recompiler card to probe your active Distrobox container. For modern SDL3 (&gt;= 3.2) projects like SMM2 Recomp, create a Fedora 42+ container:</p>
+            <pre><code>distrobox create --name recomp-dev --image registry.fedoraproject.org/fedora:42</code></pre>
+            <p>If the Build Console flags an undeclared dependency, click <strong>Report to Catalog</strong> to log it so it gets added to <code>dependencies.json</code>.</p>
+          </details>
+
+          <details>
+            <summary>Where are Hand Compiled's config, library, and user files stored?</summary>
+            <p>
+              Config: <code>~/.config/hand-compiled/config.json</code><br />
+              Installed ports, tools, and cached catalog: <code>~/.local/share/hand-compiled/</code><br />
+              Scaffolded user game files (ROMs, BIOS, keys, firmware): <code>~/HandCompiled/</code> (changeable in <strong>Settings → General</strong>).
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I recover my previous Steam shortcuts.vdf?</summary>
+            <p>Yes. Before writing any shortcut, Hand Compiled copies your existing file to <code>shortcuts.vdf.bak</code> in the same Steam <code>userdata/&lt;id&gt;/config/</code> directory.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Hand Compiled · MIT License · No copyrighted ROMs, BIOS, keys, or binaries distributed.</span>
+        <div class="footer-links">
+          <a href="./index.html">Playable Ports</a>
+          <a href="./recompilers.html">CLI Recompilers</a>
+          <a href="./guide.html">App &amp; Install Guide</a>
+          <a href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
+          <a href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const savedTheme = localStorage.getItem("hc-db-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const applyTheme = (dark) => {
+        root.classList.toggle("dark", dark);
+        toggle.textContent = dark ? "Light" : "Dark";
+        localStorage.setItem("hc-db-theme", dark ? "dark" : "light");
+      };
+      applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+      toggle.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
+    </script>
+  </body>
+</html>

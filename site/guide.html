@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Compiled — App Overview &amp; Installation Guide</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161A'/%3E%3Cpath d='M20 22 L11 32 L20 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='29' y='22' width='6' height='20' rx='1.5' fill='%232563EB'/%3E%3Crect x='22' y='29' width='20' height='6' rx='1.5' fill='%232563EB'/%3E%3Cpath d='M44 22 L53 32 L44 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-2: #f4f4f5;
+        --border: #e5e5e5;
+        --text: #171717;
+        --muted: #525252;
+        --subtle: #737373;
+        --accent: #2563eb;
+        --accent-text: #ffffff;
+      }
+      html.dark {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #1f2229;
+        --border: #262a33;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --accent: #3b82f6;
+        --accent-text: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      a { color: inherit; text-decoration: none; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .nav {
+        min-height: 60px;
+        padding: 8px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #14161a;
+        border: 1px solid #262a33;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+      }
+      .nav-tab {
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .nav-tab:hover { color: var(--text); }
+      .nav-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn:hover { background: var(--surface-2); }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+      .hero {
+        padding: 36px 0 28px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 740px;
+      }
+      .hero-actions {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .section {
+        padding: 32px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .section:last-of-type { border-bottom: none; }
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .section-lead {
+        margin: 0 0 18px;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 740px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .card p, .card li {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card p { margin: 0 0 10px; }
+      .card p:last-child { margin-bottom: 0; }
+      .card ol, .card ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+      .card li { margin-bottom: 6px; }
+      .pill {
+        display: inline-block;
+        background: var(--surface-2);
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        margin-bottom: 8px;
+      }
+      pre {
+        margin: 10px 0 0;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        overflow-x: auto;
+        color: var(--text);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        background: var(--surface-2);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 13px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: var(--surface-2);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      tr:last-child td { border-bottom: none; }
+      .callout {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .link { color: var(--accent); font-weight: 500; }
+      .link:hover { text-decoration: underline; }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0 36px;
+        margin-top: 24px;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-links a:hover { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html">
+          <span class="brand-icon">
+            <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+              <path d="M20 22 L11 32 L20 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="29" y="22" width="6" height="20" rx="1.5" fill="#2563EB"/>
+              <rect x="22" y="29" width="20" height="6" rx="1.5" fill="#2563EB"/>
+              <path d="M44 22 L53 32 L44 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Hand Compiled</span>
+        </a>
+        <nav class="nav-tabs" aria-label="Portal sections">
+          <a class="nav-tab" href="./index.html">Playable Ports</a>
+          <a class="nav-tab" href="./recompilers.html">CLI Recompilers</a>
+          <a class="nav-tab active" href="./guide.html">App &amp; Install Guide</a>
+          <a class="nav-tab" href="./support.html">Support</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="btn" type="button">Dark</button>
+          <a class="btn" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
+          <a class="btn btn-primary" href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Hand Compiled for Linux &amp; Handhelds</h1>
+        <p>
+          A cross-distro Linux desktop and handheld launcher built with Tauri 2, Rust, and React for installing playable static game recompilations, running generic CLI recompilers, and adding compiled titles to Steam Gaming Mode.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/no5tyle/hand-compiled/actions/workflows/build-appimage.yml" target="_blank" rel="noreferrer">Download Linux AppImage</a>
+          <a class="btn" href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">View Source on GitHub</a>
+          <a class="btn" href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Join Discord Community</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What Hand Compiled Does</h2>
+        <p class="section-lead">
+          Designed for Steam Deck, ROG Ally, Legion Go, and Linux desktops — whether you're running an immutable OS like Bazzite/SteamOS or a rolling distro like CachyOS/Arch.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Controller-First Big Picture UI</h3>
+            <p>Full Web Gamepad API navigation with D-Pad repeat, analog deadzones, and mirrored keyboard controls across Light, Dark, and System themes.</p>
+          </div>
+          <div class="card">
+            <h3>One-Click Playable Ports</h3>
+            <p>Install native Linux static recompilations and decomp ports directly from official upstream GitHub Releases, Flatpak bundles, or source build recipes.</p>
+          </div>
+          <div class="card">
+            <h3>Immutable Distro &amp; Distrobox</h3>
+            <p>Automatically detects Bazzite, SteamOS, Fedora Atomic, ChimeraOS, and NixOS, delegating compilation cleanly into your configured Distrobox container.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-Distro Dependency Preflight</h3>
+            <p>Resolves declarative build/runtime dependencies across Fedora, Arch, and Debian, runs preflight probes, applies distro linker shims, and flags missing packages on failure.</p>
+          </div>
+          <div class="card">
+            <h3>Standardized User Folders</h3>
+            <p>Automatically scaffolds <code>~/HandCompiled/</code> for ROMs, BIOS, keys, firmware, saves, and mods. File pickers open directly to the expected folder while letting you browse anywhere.</p>
+          </div>
+          <div class="card">
+            <h3>Steam Gaming Mode Injection</h3>
+            <p>Pure-Rust binary <code>shortcuts.vdf</code> writer with CRC32 AppID calculation, <code>.bak</code> backups, atomic writes, and optional SteamGridDB artwork sync into <code>config/grid/</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <h2>Installation Guides</h2>
+        <p class="section-lead">
+          Hand Compiled ships as a portable Linux <code>.AppImage</code>. Download the latest build from GitHub Actions, mark it executable, and run it.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">All Linux Distros</span>
+            <h3>1. Portable AppImage Quick Start</h3>
+            <p>Download the <strong>Hand-Compiled-Linux-AppImage</strong> artifact from <a class="link" href="https://github.com/no5tyle/hand-compiled/actions/workflows/build-appimage.yml" target="_blank" rel="noreferrer">GitHub Actions</a>, extract it, and launch:</p>
+            <pre><code>chmod +x Hand*.AppImage
+./Hand*.AppImage</code></pre>
+            <p style="margin-top:10px">On first launch, Hand Compiled scaffolds <code>~/HandCompiled/</code> and loads the live community catalog.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Bazzite · SteamOS · Fedora Atomic · ChimeraOS</span>
+            <h3>2. Immutable Distros (Distrobox Setup)</h3>
+            <p>Pre-built GitHub Release and Flatpak ports work immediately. To compile CLI recompilers or source build recipes on an immutable OS, provision a build container once:</p>
+            <pre><code># Fedora 42+ container (recommended for SDL3 &gt;= 3.2 builds like SMM2 Recomp)
+distrobox create --name recomp-dev --image registry.fedoraproject.org/fedora:42
+
+# Or use the included Arch Dev preset from the repo:
+distrobox assemble create --file packaging/distrobox-recomp.ini</code></pre>
+            <p style="margin-top:10px">Make sure the container name matches <strong>Settings → Linux System → Distrobox container</strong> (default: <code>recomp-dev</code>).</p>
+          </div>
+
+          <div class="card">
+            <span class="pill">CachyOS · Arch Linux · EndeavourOS</span>
+            <h3>3. Arch-Based Distros (FUSE 2)</h3>
+            <p>If AppImages do not launch directly because FUSE 2 is missing, install <code>fuse2</code> or run extracted:</p>
+            <pre><code>sudo pacman -S fuse2
+./Hand*.AppImage
+
+# Or without FUSE 2:
+APPIMAGE_EXTRACT_AND_RUN=1 ./Hand*.AppImage</code></pre>
+          </div>
+
+          <div class="card">
+            <span class="pill">Steam Deck · ROG Ally · Legion Go</span>
+            <h3>4. Steam Gaming Mode Setup</h3>
+            <ol>
+              <li>In Desktop Mode, right-click <code>Hand*.AppImage</code> → <strong>Add to Steam</strong>.</li>
+              <li>Switch to <strong>Gaming Mode</strong> and launch Hand Compiled — Gamescope and WebKitGTK DMA-BUF mitigations are detected and applied automatically (no manual Launch Options needed).</li>
+              <li>Use <strong>X</strong> on any installed game in <strong>Library</strong> to inject it into Steam's <code>shortcuts.vdf</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="folders">
+        <h2>Scaffolded User Folders</h2>
+        <p class="section-lead">
+          On first launch, Hand Compiled creates <code>~/HandCompiled/</code> (configurable to an SD card or another drive in <strong>Settings → General</strong>, with a <strong>Re-scaffold</strong> button to restore any missing subfolders).
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Catalog Token</th>
+              <th>Default Folder</th>
+              <th>What Goes Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>$ROMS</code> / <code>$ROM</code></td>
+              <td><code>~/HandCompiled/roms/&lt;console&gt;/</code></td>
+              <td>Legally dumped ROMs, ISOs, and extracted game folders (<code>switch/</code>, <code>n64/</code>, <code>ps1/</code>, <code>ps2/</code>, <code>ps3/</code>, <code>ps4/</code>, <code>psp/</code>, <code>gamecube/</code>, <code>wii/</code>, <code>xbox360/</code>, <code>multi/</code>)</td>
+            </tr>
+            <tr>
+              <td><code>$BIOS</code></td>
+              <td><code>~/HandCompiled/bios/</code></td>
+              <td>Console BIOS images</td>
+            </tr>
+            <tr>
+              <td><code>$KEYS</code></td>
+              <td><code>~/HandCompiled/keys/</code></td>
+              <td>Console encryption keys (e.g. Nintendo Switch <code>prod.keys</code>)</td>
+            </tr>
+            <tr>
+              <td><code>$FIRMWARE</code></td>
+              <td><code>~/HandCompiled/firmware/</code></td>
+              <td>Console firmware dumps (e.g. <code>firmware/switch/</code> for registered Switch <code>.nca</code> files)</td>
+            </tr>
+            <tr>
+              <td><code>$SAVES</code></td>
+              <td><code>~/HandCompiled/saves/</code></td>
+              <td>Shared save data and exports</td>
+            </tr>
+            <tr>
+              <td><code>$MODS</code></td>
+              <td><code>~/HandCompiled/mods/</code></td>
+              <td>Texture packs and LayeredFS mods</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>Tip:</strong> Clicking <strong>Browse</strong> during installation opens directly inside the matching folder (and auto-detects known files like <code>prod.keys</code>), while still allowing you to navigate to any other folder or drive.
+        </div>
+      </section>
+
+      <section class="section" id="controls">
+        <h2>Handheld &amp; Controller Controls</h2>
+        <p class="section-lead">Works out of the box with Steam Deck, ROG Ally, Xbox, DualSense, and generic Linux gamepads.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Gamepad Input</th>
+              <th>Keyboard Equivalent</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LB / RB</strong></td>
+              <td><code>Q</code> / <code>E</code></td>
+              <td>Switch between Library, Ports, Recompilers, Console, Settings</td>
+            </tr>
+            <tr>
+              <td><strong>D-Pad / Left Stick</strong></td>
+              <td><code>WASD</code> / Arrow Keys</td>
+              <td>Navigate games, ports, and CLI recompilers</td>
+            </tr>
+            <tr>
+              <td><strong>A</strong></td>
+              <td><code>Enter</code></td>
+              <td>Launch game, install port, or start compilation</td>
+            </tr>
+            <tr>
+              <td><strong>X</strong></td>
+              <td>—</td>
+              <td>Add selected game/binary to Steam Gaming Mode</td>
+            </tr>
+            <tr>
+              <td><strong>Start</strong></td>
+              <td><code>F11</code></td>
+              <td>Toggle fullscreen</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="build-source">
+        <h2>Build from Source</h2>
+        <p class="section-lead">Requires Node.js 20+, Rust stable, and Tauri 2 Linux libraries (<code>webkit2gtk-4.1</code>, <code>gtk3</code>, <code>librsvg</code>, <code>patchelf</code>).</p>
+        <div class="card">
+          <pre><code>git clone https://github.com/no5tyle/hand-compiled.git
+cd hand-compiled
+npm ci
+
+# Run in development mode
+npm run tauri:dev
+
+# Run Rust backend unit tests
+cd src-tauri &amp;&amp; cargo test
+
+# Package portable Linux AppImage
+cd .. &amp;&amp; ./scripts/build-appimage.sh</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Hand Compiled · MIT License · No copyrighted ROMs, BIOS, keys, or binaries distributed.</span>
+        <div class="footer-links">
+          <a href="./index.html">Playable Ports</a>
+          <a href="./recompilers.html">CLI Recompilers</a>
+          <a href="./support.html">Support</a>
+          <a href="https://discord.gg/7kH6V2SfUG" target="_blank" rel="noreferrer">Discord</a>
+          <a href="https://github.com/no5tyle/hand-compiled" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const savedTheme = localStorage.getItem("hc-db-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const applyTheme = (dark) => {
+        root.classList.toggle("dark", dark);
+        toggle.textContent = dark ? "Light" : "Dark";
+        localStorage.setItem("hc-db-theme", dark ? "dark" : "light");
+      };
+      applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+      toggle.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
+    </script>
+  </body>
+</html>
