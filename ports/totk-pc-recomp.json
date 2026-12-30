@@ -25,14 +25,54 @@
   },
   "required_files": [
     {
-      "id": "game_files",
-      "label": "TotK Base + Update Dump (Optional — select inside TotK Setup)",
-      "kind": "directory",
+      "id": "base_game",
+      "label": "TotK Base Game v1.0.0 (Optional — or pick in TotK Setup)",
+      "kind": "file",
       "default_dir": "$ROMS/switch",
+      "extensions": [
+        "nsp",
+        "xci",
+        "nsz",
+        "xcz"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Your base game .nsp, .xci, .nsz, or .xcz. TotK Setup unpacks it directly (no copy or external hactool needed). Fill in Base + Update + prod.keys to prepare automatically."
+    },
+    {
+      "id": "update_file",
+      "label": "TotK Update v1.1.0 / v1.2.1 / v1.4.3 (Optional)",
+      "kind": "file",
+      "default_dir": "$ROMS/switch",
+      "extensions": [
+        "nsp",
+        "nsz"
+      ],
+      "target_filename": null,
+      "required": false,
+      "help_text": "Matching update .nsp or .nsz (v1.4.3 recommended)."
+    },
+    {
+      "id": "prod_keys",
+      "label": "Switch prod.keys (Optional)",
+      "kind": "file",
+      "default_dir": "$KEYS",
+      "extensions": [
+        "keys"
+      ],
+      "target_filename": "prod.keys",
+      "required": false,
+      "help_text": "Auto-detected from ~/HandCompiled/keys/prod.keys when present."
+    },
+    {
+      "id": "firmware_dir",
+      "label": "Switch Firmware Folder (Optional — Chinese/Korean text only)",
+      "kind": "directory",
+      "default_dir": "$FIRMWARE/switch",
       "extensions": [],
       "target_filename": null,
       "required": false,
-      "help_text": "Leave blank and pick your base game + 1.1.0/1.2.1/1.4.3 update (.nsp, .xci, .nsz, or .xcz) directly inside TotK Setup's GUI wizard. It bundles its own unpacker (no external hactool needed)."
+      "help_text": "Contents/registered folder; skip for English and most other languages."
     }
   ],
   "asset_prompt": {
@@ -49,6 +89,16 @@
     "binary_hint": "TotK-Setup",
     "flatpak_app_id": null,
     "build_steps": [],
-    "launch_args": []
+    "self_unpacks": true,
+    "prepare_args": [
+      "--launcher-prepare",
+      "--base={file:base_game}",
+      "--update={file:update_file}",
+      "--keys={file:prod_keys}",
+      "{opt:firmware_dir:--firmware=}"
+    ],
+    "launch_args": [
+      "--play"
+    ]
   }
 }

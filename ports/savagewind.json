@@ -34,7 +34,7 @@
       "extensions": [],
       "target_filename": null,
       "required": false,
-      "help_text": "Savage Wind's first-run screen asks for your extracted exefs/ and romfs/ folder (or unencrypted .nup) for Switch v1.9.0. Encrypted NSP/XCI files are not supported by Savage Wind directly."
+      "help_text": "Point to your extracted exefs/ and romfs/ folder (or base .nsp). Hand Compiled extracts if needed and runs Savage Wind's --prepare step automatically so it launches straight into the game."
     }
   ],
   "asset_prompt": {
@@ -51,6 +51,13 @@
     "binary_hint": "Savage_Wind",
     "flatpak_app_id": null,
     "build_steps": [],
-    "launch_args": []
+    "prepare_args": [
+      "--prepare",
+      "--game",
+      "{game}"
+    ],
+    "launch_args": [
+      "--game"
+    ]
   }
 }

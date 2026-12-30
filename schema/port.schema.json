@@ -343,6 +343,17 @@
           "items": {
             "type": "string"
           }
+        },
+        "prepare_args": {
+          "type": "array",
+          "description": "Optional headless setup/prepare CLI arguments run once after downloading (supports {game}, {file:<id>}, and {opt:<id>:<prefix>}).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "self_unpacks": {
+          "type": "boolean",
+          "description": "Set true when the port's own installer/AppImage unpacks encrypted dumps directly (skips Hand Compiled's file copy and hactool extraction)."
         }
       },
       "allOf": [
