@@ -15,6 +15,12 @@
     "Xbox 360",
     "PowerPC"
   ],
+  "artwork_source": {
+    "provider": "x360db",
+    "label": "Xenia x360db (Xbox 360)",
+    "index_url": "https://raw.githubusercontent.com/xenia-manager/x360db/main/games.json",
+    "image_template": "https://raw.githubusercontent.com/xenia-manager/x360db/main/titles/{id}/artwork/boxart.jpg"
+  },
   "dependencies": {
     "build": [
       "git",

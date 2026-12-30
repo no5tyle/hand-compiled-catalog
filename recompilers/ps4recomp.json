@@ -15,6 +15,11 @@
     "PS4",
     "Experimental"
   ],
+  "artwork_source": {
+    "provider": "ps_store",
+    "label": "PlayStation Store (PS4)",
+    "search_url": "https://store.playstation.com/store/api/chihiro/00_09_000/tumbler/US/en/999/{query}?suggested_size=12&mode=game"
+  },
   "dependencies": {
     "build": [
       "git",

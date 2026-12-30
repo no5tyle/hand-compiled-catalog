@@ -15,6 +15,12 @@
     "PS2",
     "MIPS R5900"
   ],
+  "artwork_source": {
+    "provider": "libretro_thumbnails",
+    "label": "Libretro Thumbnails (PlayStation 2)",
+    "index_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/",
+    "base_url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/"
+  },
   "dependencies": {
     "build": [
       "git",
