@@ -92,19 +92,10 @@
 ---
 
 <!-- CATALOG:RECOMPILERS:START -->
-## Generic CLI Recompilers (`recompilers/` — 9 Tools)
+## Generic CLI Recompilers (`recompilers/` — 0 Tools)
 
 | Tool | Console | Install Method | Upstream |
 | :--- | :---: | :--- | :--- |
-| **Switch2RECOMP** | `Switch` | `git_python` | [SwitchRECOMP-Dev/Switch2RECOMP](https://github.com/SwitchRECOMP-Dev/Switch2RECOMP) |
-| **psprecomp** | `PSP` | `git_cmake` | [sp00nznet/psprecomp](https://github.com/sp00nznet/psprecomp) |
-| **psxrecomp** | `PS1` | `git_cmake` | [RetroPortingToolKit/psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) |
-| **PS2Recomp** | `PS2` | `git_cmake` | [ran-j/PS2Recomp](https://github.com/ran-j/PS2Recomp) |
-| **ps3recomp** | `PS3` | `git_cmake` | [sp00nznet/ps3recomp](https://github.com/sp00nznet/ps3recomp) |
-| **PS4Recomp** | `PS4` | `git_cmake` | [wie-project/PS4Recomp](https://github.com/wie-project/PS4Recomp) |
-| **N64Recomp** | `N64` | `git_cmake` | [N64Recomp/N64Recomp](https://github.com/N64Recomp/N64Recomp) |
-| **GekkoRecomp** | `GameCube` | `git_cargo` | [Producdevity/gekko-recomp](https://github.com/Producdevity/gekko-recomp) |
-| **XenonRecomp** | `Xbox 360` | `git_cmake` | [hedge-dev/XenonRecomp](https://github.com/hedge-dev/XenonRecomp) |
 <!-- CATALOG:RECOMPILERS:END -->
 
 ---
