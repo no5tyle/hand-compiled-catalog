@@ -94,6 +94,7 @@
       }
       .nav-tab {
         padding: 5px 11px;
+        line-height: 1.2;
         border-radius: 6px;
         font-size: 13px;
         font-weight: 500;
@@ -113,8 +114,11 @@
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
-        padding: 7px 12px;
+        height: 34px;
+        padding: 0 12px;
+        line-height: 1;
         border-radius: 7px;
         font-size: 13px;
         font-weight: 500;
@@ -122,6 +126,10 @@
         background: var(--surface);
         color: var(--text);
         cursor: pointer;
+        white-space: nowrap;
+      }
+      .nav-actions .btn {
+        min-width: 80px;
       }
       .btn:hover { background: var(--surface-2); }
       .btn-primary {
