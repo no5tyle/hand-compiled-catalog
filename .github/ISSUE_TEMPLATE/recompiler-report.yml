@@ -1,0 +1,101 @@
+name: CLI Recompiler Report
+description: Submit a game compilation & performance compatibility report for a generic CLI recompiler
+title: "[Recompiler Report] <Compiler> — <Game Name> on <Hardware>"
+labels: ["recompiler-report"]
+body:
+  - type: input
+    id: recompiler_id
+    attributes:
+      label: Recompiler ID
+      description: Catalog ID of the CLI recompiler (e.g., switch2recomp, n64recomp, ps2recomp, psprecomp, xenon-recomp-cli)
+      placeholder: switch2recomp
+    validations:
+      required: true
+  - type: input
+    id: game_name
+    attributes:
+      label: Game Name
+      description: Canonical title of the game you attempted to statically recompile
+      placeholder: Super Mario 64
+    validations:
+      required: true
+  - type: dropdown
+    id: compile_status
+    attributes:
+      label: Compile Status
+      options:
+        - compiled
+        - compiled_with_patches
+        - failed
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Hardware Profile
+      options:
+        - Steam Deck OLED
+        - Steam Deck LCD
+        - ROG Ally
+        - ROG Ally X
+        - Legion Go
+        - Linux Desktop
+        - Linux Laptop
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Linux Distribution
+      options:
+        - SteamOS
+        - Bazzite
+        - CachyOS
+        - Arch Linux
+        - Fedora
+        - Ubuntu
+        - ChimeraOS
+        - NixOS
+        - Other Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Compatibility & Performance Rating
+      description: "Platinum = compiles cleanly & plays great; Gold = plays great with minor tweaks; Silver = playable with issues; Bronze = boots/in-game with major issues; Borked = fails to compile or won't boot."
+      options:
+        - platinum
+        - gold
+        - silver
+        - bronze
+        - borked
+    validations:
+      required: true
+  - type: input
+    id: fps_avg
+    attributes:
+      label: Average FPS (optional if build failed)
+      placeholder: "60"
+  - type: input
+    id: resolution
+    attributes:
+      label: Resolution
+      placeholder: "1280x800"
+  - type: input
+    id: tdp_watts
+    attributes:
+      label: Typical TDP (Watts, optional for handhelds)
+      placeholder: "10"
+  - type: input
+    id: verified_version
+    attributes:
+      label: Recompiler Version / Commit
+      placeholder: "0.4.0"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes & CLI Flags
+      description: Share CLI flags, patches, Distrobox setup, or build/runtime notes.
+    validations:
+      required: true

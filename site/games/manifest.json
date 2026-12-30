@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-30T00:27:49.712Z",
+  "platforms": {
+    "n64": {
+      "platform": "N64",
+      "count": 674,
+      "source": "Libretro Database (No-Intro)"
+    },
+    "ps1": {
+      "platform": "PS1",
+      "count": 7097,
+      "source": "Libretro Database (Redump)"
+    },
+    "ps2": {
+      "platform": "PS2",
+      "count": 8109,
+      "source": "Libretro Database (Redump)"
+    },
+    "ps3": {
+      "platform": "PS3",
+      "count": 2803,
+      "source": "Libretro Database (Redump)"
+    },
+    "psp": {
+      "platform": "PSP",
+      "count": 2383,
+      "source": "Libretro Database (Redump)"
+    },
+    "gamecube": {
+      "platform": "GameCube",
+      "count": 1152,
+      "source": "Libretro Database (Redump)"
+    },
+    "xbox360": {
+      "platform": "Xbox 360",
+      "count": 2497,
+      "source": "Libretro Database (Redump)"
+    },
+    "switch": {
+      "platform": "Switch",
+      "count": 38136,
+      "source": "TitleDB (Nintendo eShop US)"
+    },
+    "ps4": {
+      "platform": "PS4",
+      "count": 15182,
+      "source": "PS4 Title Metadata (CUSA)"
+    }
+  }
+}

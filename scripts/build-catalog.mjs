@@ -18,6 +18,7 @@ const DEPENDENCIES_PATH = path.join(ROOT, "dependencies.json");
 const RECOMPILERS_DIR = path.join(ROOT, "recompilers");
 const PORTS_DIR = path.join(ROOT, "ports");
 const REPORTS_DIR = path.join(ROOT, "reports");
+const RECOMPILER_REPORTS_DIR = path.join(ROOT, "recompiler-reports");
 const OUTPUT_PATH = path.join(ROOT, "catalog.json");
 const SCORES_OUTPUT_PATH = path.join(ROOT, "scores.json");
 const README_PATH = path.join(ROOT, "README.md");
@@ -663,8 +664,85 @@ function scoreToTier(score) {
   return "borked";
 }
 
-function buildScores(validPortIds) {
+function slugifyGameName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80);
+}
+
+const VALID_COMPILE_STATUSES = new Set([
+  "compiled",
+  "compiled_with_patches",
+  "failed",
+]);
+
+function aggregateReportList(validReports) {
+  const avgScore = Math.round(
+    validReports.reduce((acc, r) => acc + RATING_WEIGHTS[r.rating], 0) /
+      validReports.length
+  );
+  const fpsValues = validReports
+    .map((r) => r.fps_avg)
+    .filter((v) => typeof v === "number" && v > 0);
+  const avgFps =
+    fpsValues.length > 0
+      ? Math.round(fpsValues.reduce((a, b) => a + b, 0) / fpsValues.length)
+      : null;
+  const tdpValues = validReports
+    .map((r) => r.tdp_watts)
+    .filter((v) => typeof v === "number" && v > 0);
+  const avgTdp =
+    tdpValues.length > 0
+      ? Math.round(tdpValues.reduce((a, b) => a + b, 0) / tdpValues.length)
+      : null;
+
+  const byHardware = {};
+  for (const r of validReports) {
+    if (!byHardware[r.hardware]) byHardware[r.hardware] = [];
+    byHardware[r.hardware].push(r);
+  }
+  const hardwareSummary = {};
+  for (const [hw, list] of Object.entries(byHardware)) {
+    const hwScore = Math.round(
+      list.reduce((a, r) => a + RATING_WEIGHTS[r.rating], 0) / list.length
+    );
+    const hwFps = list
+      .map((r) => r.fps_avg)
+      .filter((v) => typeof v === "number" && v > 0);
+    const hwTdp = list
+      .map((r) => r.tdp_watts)
+      .filter((v) => typeof v === "number" && v > 0);
+    hardwareSummary[hw] = {
+      tier: scoreToTier(hwScore),
+      score: hwScore,
+      report_count: list.length,
+      avg_fps:
+        hwFps.length > 0
+          ? Math.round(hwFps.reduce((a, b) => a + b, 0) / hwFps.length)
+          : null,
+      avg_tdp_watts:
+        hwTdp.length > 0
+          ? Math.round(hwTdp.reduce((a, b) => a + b, 0) / hwTdp.length)
+          : null,
+    };
+  }
+
+  return {
+    tier: scoreToTier(avgScore),
+    score: avgScore,
+    report_count: validReports.length,
+    avg_fps: avgFps,
+    avg_tdp_watts: avgTdp,
+    by_hardware: hardwareSummary,
+    reports: validReports,
+  };
+}
+
+function buildScores(validPortIds, validRecompilerIds) {
   const portsScores = {};
+  const recompilersScores = {};
   const reportErrors = [];
 
   if (fs.existsSync(REPORTS_DIR)) {
@@ -709,67 +787,104 @@ function buildScores(validPortIds) {
 
       if (validReports.length === 0) continue;
 
-      const avgScore = Math.round(
-        validReports.reduce((acc, r) => acc + RATING_WEIGHTS[r.rating], 0) /
-          validReports.length
-      );
-      const fpsValues = validReports
-        .map((r) => r.fps_avg)
-        .filter((v) => typeof v === "number" && v > 0);
-      const avgFps =
-        fpsValues.length > 0
-          ? Math.round(fpsValues.reduce((a, b) => a + b, 0) / fpsValues.length)
-          : null;
-      const tdpValues = validReports
-        .map((r) => r.tdp_watts)
-        .filter((v) => typeof v === "number" && v > 0);
-      const avgTdp =
-        tdpValues.length > 0
-          ? Math.round(tdpValues.reduce((a, b) => a + b, 0) / tdpValues.length)
-          : null;
-
-      // Per-hardware breakdown
-      const byHardware = {};
-      for (const r of validReports) {
-        if (!byHardware[r.hardware]) byHardware[r.hardware] = [];
-        byHardware[r.hardware].push(r);
-      }
-      const hardwareSummary = {};
-      for (const [hw, list] of Object.entries(byHardware)) {
-        const hwScore = Math.round(
-          list.reduce((a, r) => a + RATING_WEIGHTS[r.rating], 0) / list.length
-        );
-        const hwFps = list
-          .map((r) => r.fps_avg)
-          .filter((v) => typeof v === "number" && v > 0);
-        const hwTdp = list
-          .map((r) => r.tdp_watts)
-          .filter((v) => typeof v === "number" && v > 0);
-        hardwareSummary[hw] = {
-          tier: scoreToTier(hwScore),
-          score: hwScore,
-          report_count: list.length,
-          avg_fps:
-            hwFps.length > 0
-              ? Math.round(hwFps.reduce((a, b) => a + b, 0) / hwFps.length)
-              : null,
-          avg_tdp_watts:
-            hwTdp.length > 0
-              ? Math.round(hwTdp.reduce((a, b) => a + b, 0) / hwTdp.length)
-              : null,
-        };
-      }
-
       portsScores[parsed.port_id] = {
         port_id: parsed.port_id,
-        tier: scoreToTier(avgScore),
-        score: avgScore,
-        report_count: validReports.length,
-        avg_fps: avgFps,
-        avg_tdp_watts: avgTdp,
-        by_hardware: hardwareSummary,
-        reports: validReports,
+        ...aggregateReportList(validReports),
       };
+    }
+  }
+
+  if (fs.existsSync(RECOMPILER_REPORTS_DIR)) {
+    const files = fs
+      .readdirSync(RECOMPILER_REPORTS_DIR)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+
+    for (const file of files) {
+      let parsed;
+      try {
+        parsed = JSON.parse(
+          fs.readFileSync(path.join(RECOMPILER_REPORTS_DIR, file), "utf8")
+        );
+      } catch (e) {
+        reportErrors.push(`recompiler-reports/${file}: invalid JSON (${e.message})`);
+        continue;
+      }
+      if (!validRecompilerIds.has(parsed.recompiler_id)) {
+        reportErrors.push(
+          `recompiler-reports/${file}: unknown recompiler_id '${parsed.recompiler_id}'`
+        );
+        continue;
+      }
+      if (file !== `${parsed.recompiler_id}.json`) {
+        reportErrors.push(
+          `recompiler-reports/${file}: filename must match recompiler_id`
+        );
+        continue;
+      }
+      if (!Array.isArray(parsed.games)) {
+        reportErrors.push(`recompiler-reports/${file}: games must be an array`);
+        continue;
+      }
+
+      const gamesMap = {};
+      let totalForCompiler = 0;
+      for (const g of parsed.games) {
+        if (!g || typeof g.game_name !== "string" || g.game_name.trim().length < 2) {
+          reportErrors.push(`recompiler-reports/${file}: game entry missing game_name`);
+          continue;
+        }
+        if (!Array.isArray(g.reports) || g.reports.length === 0) {
+          reportErrors.push(
+            `recompiler-reports/${file}: game '${g.game_name}' must have a non-empty reports array`
+          );
+          continue;
+        }
+        const validReports = [];
+        for (const r of g.reports) {
+          if (!Object.prototype.hasOwnProperty.call(RATING_WEIGHTS, r.rating)) {
+            reportErrors.push(
+              `recompiler-reports/${file} (${g.game_name}): invalid rating '${r.rating}'`
+            );
+            continue;
+          }
+          if (
+            r.compile_status !== undefined &&
+            r.compile_status !== null &&
+            !VALID_COMPILE_STATUSES.has(r.compile_status)
+          ) {
+            reportErrors.push(
+              `recompiler-reports/${file} (${g.game_name}): invalid compile_status '${r.compile_status}'`
+            );
+            continue;
+          }
+          if (typeof r.hardware !== "string" || typeof r.os !== "string") {
+            reportErrors.push(
+              `recompiler-reports/${file} (${g.game_name}): report missing hardware or os`
+            );
+            continue;
+          }
+          validReports.push(r);
+        }
+        if (validReports.length === 0) continue;
+
+        const slug = slugifyGameName(g.game_name);
+        gamesMap[slug] = {
+          game_name: g.game_name.trim(),
+          slug,
+          ...aggregateReportList(validReports),
+        };
+        totalForCompiler += validReports.length;
+      }
+
+      if (Object.keys(gamesMap).length > 0) {
+        recompilersScores[parsed.recompiler_id] = {
+          recompiler_id: parsed.recompiler_id,
+          game_count: Object.keys(gamesMap).length,
+          report_count: totalForCompiler,
+          games: gamesMap,
+        };
+      }
     }
   }
 
@@ -778,13 +893,15 @@ function buildScores(validPortIds) {
       scores_version: 1,
       portal_url: "https://no5tyle.github.io/hand-compiled-catalog/",
       ports: portsScores,
+      recompilers: recompilersScores,
     },
     reportErrors,
   };
 }
 
 const validPortIds = new Set(portResult.entries.map((p) => p.id));
-const { scoresDoc, reportErrors } = buildScores(validPortIds);
+const validRecompilerIds = new Set(recompResult.entries.map((r) => r.id));
+const { scoresDoc, reportErrors } = buildScores(validPortIds, validRecompilerIds);
 if (reportErrors.length > 0) {
   console.error("Performance report validation failed:\n");
   for (const e of reportErrors) console.error(`  - ${e}`);

@@ -77,6 +77,28 @@
         align-items: center;
         justify-content: center;
       }
+      .nav-tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+      }
+      .nav-tab {
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .nav-tab:hover { color: var(--text); }
+      .nav-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
       .nav-actions {
         display: flex;
         align-items: center;
@@ -297,7 +319,7 @@
   <body>
     <header>
       <div class="wrap nav">
-        <a class="brand" href="https://github.com/no5tyle/hand-compiled">
+        <a class="brand" href="./index.html">
           <span class="brand-icon">
             <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
               <path d="M20 22 L11 32 L20 42" fill="none" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -308,6 +330,10 @@
           </span>
           <span>Hand Compiled DB</span>
         </a>
+        <nav class="nav-tabs" aria-label="Portal sections">
+          <a class="nav-tab active" href="./index.html">Playable Ports</a>
+          <a class="nav-tab" href="./recompilers.html">CLI Recompilers</a>
+        </nav>
         <div class="nav-actions">
           <button id="theme-toggle" class="btn" type="button">Dark</button>
           <a class="btn" href="https://github.com/no5tyle/hand-compiled">Launcher App</a>

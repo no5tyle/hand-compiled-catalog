@@ -1,5 +1,6 @@
 {
   "scores_version": 1,
   "portal_url": "https://no5tyle.github.io/hand-compiled-catalog/",
-  "ports": {}
+  "ports": {},
+  "recompilers": {}
 }

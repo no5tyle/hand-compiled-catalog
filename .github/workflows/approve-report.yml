@@ -13,7 +13,8 @@ jobs:
   ingest-report:
     if: >-
       github.event.label.name == 'approved' &&
-      contains(github.event.issue.labels.*.name, 'performance-report') &&
+      (contains(github.event.issue.labels.*.name, 'performance-report') ||
+       contains(github.event.issue.labels.*.name, 'recompiler-report')) &&
       !contains(github.event.issue.labels.*.name, 'ingested')
     runs-on: ubuntu-latest
     steps:
@@ -43,22 +44,23 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ERR_MSG: ${{ steps.ingest.outputs.error_message }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "Could not ingest this performance report: \`${ERR_MSG:-Validation failed — check workflow logs}\`. Removed the \`approved\` label; fix the issue body and re-apply \`approved\` to retry."
+          gh issue comment "$ISSUE_NUMBER" --body "Could not ingest this report: \`${ERR_MSG:-Validation failed — check workflow logs}\`. Removed the \`approved\` label; fix the issue body and re-apply \`approved\` to retry."
           gh issue edit "$ISSUE_NUMBER" --remove-label "approved"
           exit 1
 
       - name: Commit updated report and scores.json
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          PORT_ID: ${{ steps.ingest.outputs.port_id }}
+          REPORT_FILE: ${{ steps.ingest.outputs.report_file }}
+          SUMMARY_LABEL: ${{ steps.ingest.outputs.summary_label }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "reports/${PORT_ID}.json" scores.json
+          git add "$REPORT_FILE" scores.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Add performance report for ${PORT_ID} (from #${ISSUE_NUMBER})"
+            git commit -m "Add report for ${SUMMARY_LABEL} (from #${ISSUE_NUMBER})"
             git push origin main
           fi
 
@@ -71,12 +73,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          PORT_ID: ${{ steps.ingest.outputs.port_id }}
+          REPORT_FILE: ${{ steps.ingest.outputs.report_file }}
           RATING: ${{ steps.ingest.outputs.rating }}
           FPS: ${{ steps.ingest.outputs.fps_avg }}
           HW: ${{ steps.ingest.outputs.hardware }}
           OS_NAME: ${{ steps.ingest.outputs.os }}
         run: |
           gh issue edit "$ISSUE_NUMBER" --add-label "ingested"
-          gh issue comment "$ISSUE_NUMBER" --body "Approved and published to \`reports/${PORT_ID}.json\` and \`scores.json\` (**${RATING}** · ${FPS} FPS on ${HW} / ${OS_NAME}). Live shortly on [Hand Compiled DB](https://no5tyle.github.io/hand-compiled-catalog/) and inside Hand Compiled via **Refresh Catalog**."
+          gh issue comment "$ISSUE_NUMBER" --body "Approved and published to \`${REPORT_FILE}\` and \`scores.json\` (**${RATING}** · ${FPS} FPS on ${HW} / ${OS_NAME}). Live shortly on [Hand Compiled DB](https://no5tyle.github.io/hand-compiled-catalog/)."
           gh issue close "$ISSUE_NUMBER" --reason completed
