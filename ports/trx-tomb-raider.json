@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/port.schema.json",
   "schema_version": 1,
   "id": "trx-tomb-raider",
   "name": "TRX (Tomb Raider I & II)",

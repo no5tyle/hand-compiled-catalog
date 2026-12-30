@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/port.schema.json",
   "schema_version": 1,
   "id": "sonic3-air",
   "name": "Sonic 3 A.I.R.",

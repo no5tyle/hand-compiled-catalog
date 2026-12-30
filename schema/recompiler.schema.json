@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/recompiler.schema.json",
   "title": "Hand Compiled Recompiler Entry",
+  "description": "Catalog manifest for a generic CLI static recompiler toolchain managed by Hand Compiled.",
   "type": "object",
   "required": [
     "schema_version",
@@ -17,24 +18,36 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema path for editor autocomplete and validation (e.g. ../schema/recompiler.schema.json)."
+    },
     "schema_version": {
       "type": "integer",
-      "const": 1
+      "const": 1,
+      "description": "Runtime manifest schema version."
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]{1,48}$"
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}$",
+      "description": "Unique lowercase kebab-case identifier matching recompilers/<id>.json."
     },
     "name": {
       "type": "string",
       "minLength": 2,
-      "maxLength": 64
+      "maxLength": 64,
+      "description": "Display name of the CLI recompiler."
     },
     "game_title": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Short subtitle describing the target console/CPU architecture."
     },
     "platform": {
       "type": "string",
+      "description": "Target console platform.",
       "enum": [
         "Switch",
         "PSP",
@@ -55,74 +68,118 @@
     },
     "version": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Tracked upstream version string."
     },
     "description": {
       "type": "string",
       "minLength": 10,
-      "maxLength": 300
+      "maxLength": 300,
+      "description": "Concise overview of what this recompiler translates and outputs."
     },
     "author": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream author or organization."
     },
     "repo_url": {
       "type": "string",
-      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$",
+      "description": "Official upstream repository URL."
     },
     "mode": {
       "type": "string",
-      "const": "cli_recompiler"
+      "const": "cli_recompiler",
+      "description": "Must be 'cli_recompiler' for catalog recompiler entries."
     },
     "requires_mmap_min_addr_zero": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether games compiled by this toolchain typically require vm.mmap_min_addr=0."
     },
     "tags": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "dependencies": {
       "type": "object",
-      "required": ["build", "runtime"],
+      "description": "Declarative capability IDs resolved from dependencies.json.",
+      "required": [
+        "build",
+        "runtime"
+      ],
       "additionalProperties": false,
       "properties": {
         "build": {
           "type": "array",
+          "description": "Capabilities needed to clone and build the recompiler tool.",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}(>=[0-9]+(\\.[0-9]+){0,2})?$"
+            "$ref": "#/$defs/dep_spec"
           }
         },
         "runtime": {
           "type": "array",
+          "description": "Capabilities needed when invoking the recompiler.",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}(>=[0-9]+(\\.[0-9]+){0,2})?$"
+            "$ref": "#/$defs/dep_spec"
           }
         },
         "tools": {
           "type": "array",
+          "description": "Source-built helper tools needed alongside this recompiler.",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+            "$ref": "#/$defs/source_tool_id"
           }
         },
         "min_container_base": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "system_data": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "source", "required"],
+            "required": [
+              "id",
+              "source",
+              "required"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "minLength": 2 },
-              "source": { "type": "string", "minLength": 2 },
-              "title_id": { "type": ["string", "null"] },
-              "output_file": { "type": ["string", "null"] },
-              "extractor": { "type": ["string", "null"] },
-              "required": { "type": "boolean" }
+              "id": {
+                "type": "string",
+                "minLength": 2
+              },
+              "source": {
+                "type": "string",
+                "minLength": 2
+              },
+              "title_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "extractor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              }
             }
           }
         }
@@ -130,62 +187,222 @@
     },
     "recompiler": {
       "type": "object",
-      "required": ["command", "args_template", "inputs", "install"],
+      "description": "CLI invocation template, input prompts, and one-click tool install spec.",
+      "required": [
+        "command",
+        "args_template",
+        "inputs",
+        "install"
+      ],
       "additionalProperties": false,
       "properties": {
-        "command": { "type": "string", "minLength": 1 },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Executable or script runner (e.g. ./N64Recomp or python3)."
+        },
         "args_template": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string" }
+          "description": "CLI arguments using {input_key} placeholders.",
+          "items": {
+            "type": "string"
+          }
         },
-        "working_dir": { "type": ["string", "null"] },
-        "expected_output_binary": { "type": ["string", "null"] },
-        "prefer_distrobox": { "type": "boolean" },
+        "working_dir": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Working directory used when running the recompiler."
+        },
+        "expected_output_binary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional template path to the compiled output binary."
+        },
+        "prefer_distrobox": {
+          "type": "boolean",
+          "description": "Whether to delegate execution to Distrobox on immutable OSes."
+        },
         "env": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "inputs": {
           "type": "array",
           "minItems": 1,
+          "description": "Interactive parameters rendered in the Recompilers tab.",
           "items": {
             "type": "object",
-            "required": ["key", "label", "kind", "required"],
+            "required": [
+              "key",
+              "label",
+              "kind",
+              "required"
+            ],
             "additionalProperties": false,
             "properties": {
-              "key": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-              "label": { "type": "string", "minLength": 1 },
-              "kind": { "type": "string", "enum": ["directory", "file", "text"] },
-              "default_dir": {
-                "type": ["string", "null"],
-                "pattern": "^\\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(/[A-Za-z0-9._-]+)*$"
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
               },
-              "placeholder": { "type": "string" },
-              "default_value": { "type": "string" },
-              "required": { "type": "boolean" },
-              "help_text": { "type": ["string", "null"] }
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "directory",
+                  "file",
+                  "text"
+                ]
+              },
+              "default_dir": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/folder_token"
+                  }
+                ]
+              },
+              "placeholder": {
+                "type": "string"
+              },
+              "default_value": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "help_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           }
         },
         "install": {
           "type": "object",
-          "required": ["method", "install_dir", "check_binary"],
+          "required": [
+            "method",
+            "install_dir",
+            "check_binary"
+          ],
           "additionalProperties": false,
           "properties": {
             "method": {
               "type": "string",
-              "enum": ["git_python", "git_cmake", "git_cargo", "git_clone_only"]
+              "enum": [
+                "git_python",
+                "git_cmake",
+                "git_cargo",
+                "git_clone_only"
+              ]
             },
-            "install_dir": { "type": "string", "minLength": 1 },
-            "check_binary": { "type": "string", "minLength": 1 },
+            "install_dir": {
+              "type": "string",
+              "minLength": 1
+            },
+            "check_binary": {
+              "type": "string",
+              "minLength": 1
+            },
             "post_install_commands": {
               "type": "array",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             }
           }
         }
       }
+    }
+  },
+  "$defs": {
+    "dep_spec": {
+      "description": "Capability ID from dependencies.json, optionally with a minimum version (e.g. sdl3>=3.2.0).",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "clang",
+            "cmake",
+            "flatpak",
+            "fuse2",
+            "gcc",
+            "git",
+            "hactool",
+            "lld",
+            "make",
+            "ninja",
+            "opengl",
+            "pkg-config",
+            "python3",
+            "python3-pip",
+            "rust",
+            "sdl2",
+            "sdl3",
+            "shaderc",
+            "system-fonts",
+            "vma",
+            "vulkan",
+            "zlib"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,40}>=[0-9]+(\\.[0-9]+){0,2}$"
+        }
+      ]
+    },
+    "source_tool_id": {
+      "description": "Source-built helper tool ID registered in dependencies.json.",
+      "type": "string",
+      "enum": [
+        "hactool"
+      ]
+    },
+    "folder_token": {
+      "description": "Scaffolded user folder token ($ROMS/<console>, $BIOS, $KEYS, $FIRMWARE/<console>, $SAVES, $MODS).",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "$ROMS/switch",
+            "$ROMS/n64",
+            "$ROMS/ps1",
+            "$ROMS/ps2",
+            "$ROMS/ps3",
+            "$ROMS/ps4",
+            "$ROMS/psp",
+            "$ROMS/gamecube",
+            "$ROMS/wii",
+            "$ROMS/xbox360",
+            "$ROMS/multi",
+            "$BIOS",
+            "$KEYS",
+            "$FIRMWARE/switch",
+            "$FIRMWARE/ps3",
+            "$FIRMWARE/ps4",
+            "$SAVES",
+            "$MODS"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^\\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(/[A-Za-z0-9._-]+)*$"
+        }
+      ]
     }
   }
 }

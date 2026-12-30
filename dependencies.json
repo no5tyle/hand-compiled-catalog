@@ -1,4 +1,5 @@
 {
+  "$schema": "./schema/dependencies.schema.json",
   "schema_version": 1,
   "dependencies": {
     "git": {
@@ -8,11 +9,20 @@
         "binary": "git"
       },
       "packages": {
-        "fedora": ["git"],
-        "arch": ["git"],
-        "debian": ["git"]
+        "fedora": [
+          "git"
+        ],
+        "arch": [
+          "git"
+        ],
+        "debian": [
+          "git"
+        ]
       },
-      "diagnostic_patterns": ["git: command not found", "git: not found"]
+      "diagnostic_patterns": [
+        "git: command not found",
+        "git: not found"
+      ]
     },
     "cmake": {
       "label": "CMake",
@@ -21,11 +31,20 @@
         "binary": "cmake"
       },
       "packages": {
-        "fedora": ["cmake"],
-        "arch": ["cmake"],
-        "debian": ["cmake"]
+        "fedora": [
+          "cmake"
+        ],
+        "arch": [
+          "cmake"
+        ],
+        "debian": [
+          "cmake"
+        ]
       },
-      "diagnostic_patterns": ["cmake: command not found", "cmake: not found"]
+      "diagnostic_patterns": [
+        "cmake: command not found",
+        "cmake: not found"
+      ]
     },
     "ninja": {
       "label": "Ninja Build",
@@ -34,11 +53,20 @@
         "binary": "ninja"
       },
       "packages": {
-        "fedora": ["ninja-build"],
-        "arch": ["ninja"],
-        "debian": ["ninja-build"]
+        "fedora": [
+          "ninja-build"
+        ],
+        "arch": [
+          "ninja"
+        ],
+        "debian": [
+          "ninja-build"
+        ]
       },
-      "diagnostic_patterns": ["ninja: command not found", "CMAKE_MAKE_PROGRAM is not set"]
+      "diagnostic_patterns": [
+        "ninja: command not found",
+        "CMAKE_MAKE_PROGRAM is not set"
+      ]
     },
     "make": {
       "label": "GNU Make",
@@ -47,11 +75,20 @@
         "binary": "make"
       },
       "packages": {
-        "fedora": ["make"],
-        "arch": ["make"],
-        "debian": ["make"]
+        "fedora": [
+          "make"
+        ],
+        "arch": [
+          "make"
+        ],
+        "debian": [
+          "make"
+        ]
       },
-      "diagnostic_patterns": ["make: command not found", "make: not found"]
+      "diagnostic_patterns": [
+        "make: command not found",
+        "make: not found"
+      ]
     },
     "gcc": {
       "label": "GCC / G++",
@@ -60,11 +97,21 @@
         "binary": "g++"
       },
       "packages": {
-        "fedora": ["gcc", "gcc-c++"],
-        "arch": ["gcc"],
-        "debian": ["build-essential"]
+        "fedora": [
+          "gcc",
+          "gcc-c++"
+        ],
+        "arch": [
+          "gcc"
+        ],
+        "debian": [
+          "build-essential"
+        ]
       },
-      "diagnostic_patterns": ["g++: command not found", "No CMAKE_CXX_COMPILER could be found"]
+      "diagnostic_patterns": [
+        "g++: command not found",
+        "No CMAKE_CXX_COMPILER could be found"
+      ]
     },
     "clang": {
       "label": "Clang / LLVM",
@@ -73,11 +120,20 @@
         "binary": "clang++"
       },
       "packages": {
-        "fedora": ["clang"],
-        "arch": ["clang"],
-        "debian": ["clang"]
+        "fedora": [
+          "clang"
+        ],
+        "arch": [
+          "clang"
+        ],
+        "debian": [
+          "clang"
+        ]
       },
-      "diagnostic_patterns": ["clang: command not found", "clang++: command not found"]
+      "diagnostic_patterns": [
+        "clang: command not found",
+        "clang++: command not found"
+      ]
     },
     "lld": {
       "label": "LLD Linker",
@@ -86,9 +142,15 @@
         "binary": "ld.lld"
       },
       "packages": {
-        "fedora": ["lld"],
-        "arch": ["lld"],
-        "debian": ["lld"]
+        "fedora": [
+          "lld"
+        ],
+        "arch": [
+          "lld"
+        ],
+        "debian": [
+          "lld"
+        ]
       },
       "diagnostic_patterns": [
         "ld.lld: not found",
@@ -104,11 +166,20 @@
         "binary": "pkg-config"
       },
       "packages": {
-        "fedora": ["pkgconf-pkg-config"],
-        "arch": ["pkgconf"],
-        "debian": ["pkg-config"]
+        "fedora": [
+          "pkgconf-pkg-config"
+        ],
+        "arch": [
+          "pkgconf"
+        ],
+        "debian": [
+          "pkg-config"
+        ]
       },
-      "diagnostic_patterns": ["pkg-config: command not found", "Could NOT find PkgConfig"]
+      "diagnostic_patterns": [
+        "pkg-config: command not found",
+        "Could NOT find PkgConfig"
+      ]
     },
     "python3": {
       "label": "Python 3",
@@ -117,11 +188,21 @@
         "binary": "python3"
       },
       "packages": {
-        "fedora": ["python3"],
-        "arch": ["python"],
-        "debian": ["python3", "python3-venv"]
+        "fedora": [
+          "python3"
+        ],
+        "arch": [
+          "python"
+        ],
+        "debian": [
+          "python3",
+          "python3-venv"
+        ]
       },
-      "diagnostic_patterns": ["python3: command not found", "python3: not found"]
+      "diagnostic_patterns": [
+        "python3: command not found",
+        "python3: not found"
+      ]
     },
     "python3-pip": {
       "label": "Python pip",
@@ -130,11 +211,20 @@
         "binary": "pip3"
       },
       "packages": {
-        "fedora": ["python3-pip"],
-        "arch": ["python-pip"],
-        "debian": ["python3-pip"]
+        "fedora": [
+          "python3-pip"
+        ],
+        "arch": [
+          "python-pip"
+        ],
+        "debian": [
+          "python3-pip"
+        ]
       },
-      "diagnostic_patterns": ["No module named pip", "pip3: command not found"]
+      "diagnostic_patterns": [
+        "No module named pip",
+        "pip3: command not found"
+      ]
     },
     "rust": {
       "label": "Rust & Cargo",
@@ -143,11 +233,22 @@
         "binary": "cargo"
       },
       "packages": {
-        "fedora": ["rust", "cargo"],
-        "arch": ["rust"],
-        "debian": ["rustc", "cargo"]
+        "fedora": [
+          "rust",
+          "cargo"
+        ],
+        "arch": [
+          "rust"
+        ],
+        "debian": [
+          "rustc",
+          "cargo"
+        ]
       },
-      "diagnostic_patterns": ["cargo: command not found", "rustc: command not found"]
+      "diagnostic_patterns": [
+        "cargo: command not found",
+        "rustc: command not found"
+      ]
     },
     "sdl2": {
       "label": "SDL2",
@@ -157,11 +258,21 @@
         "header": "SDL2/SDL.h"
       },
       "packages": {
-        "fedora": ["SDL2-devel"],
-        "arch": ["sdl2"],
-        "debian": ["libsdl2-dev"]
+        "fedora": [
+          "SDL2-devel"
+        ],
+        "arch": [
+          "sdl2"
+        ],
+        "debian": [
+          "libsdl2-dev"
+        ]
       },
-      "diagnostic_patterns": ["SDL2/SDL.h: No such file", "libSDL2-2.0.so", "Could NOT find SDL2"]
+      "diagnostic_patterns": [
+        "SDL2/SDL.h: No such file",
+        "libSDL2-2.0.so",
+        "Could NOT find SDL2"
+      ]
     },
     "sdl3": {
       "label": "SDL3",
@@ -172,14 +283,24 @@
         "min_version": "3.2.0"
       },
       "packages": {
-        "fedora": ["SDL3-devel"],
-        "arch": ["sdl3"],
-        "debian": ["libsdl3-dev"]
+        "fedora": [
+          "SDL3-devel"
+        ],
+        "arch": [
+          "sdl3"
+        ],
+        "debian": [
+          "libsdl3-dev"
+        ]
       },
       "min_container_base": {
         "fedora": "42"
       },
-      "diagnostic_patterns": ["SDL3/SDL.h: No such file", "libSDL3.so", "Could NOT find SDL3"]
+      "diagnostic_patterns": [
+        "SDL3/SDL.h: No such file",
+        "libSDL3.so",
+        "Could NOT find SDL3"
+      ]
     },
     "vulkan": {
       "label": "Vulkan Loader & Headers",
@@ -189,11 +310,23 @@
         "header": "vulkan/vulkan.h"
       },
       "packages": {
-        "fedora": ["vulkan-loader-devel", "vulkan-headers"],
-        "arch": ["vulkan-icd-loader", "vulkan-headers"],
-        "debian": ["libvulkan-dev"]
+        "fedora": [
+          "vulkan-loader-devel",
+          "vulkan-headers"
+        ],
+        "arch": [
+          "vulkan-icd-loader",
+          "vulkan-headers"
+        ],
+        "debian": [
+          "libvulkan-dev"
+        ]
       },
-      "diagnostic_patterns": ["vulkan/vulkan.h: No such file", "libvulkan.so.1", "Could NOT find Vulkan"]
+      "diagnostic_patterns": [
+        "vulkan/vulkan.h: No such file",
+        "libvulkan.so.1",
+        "Could NOT find Vulkan"
+      ]
     },
     "vma": {
       "label": "Vulkan Memory Allocator (VMA)",
@@ -202,11 +335,20 @@
         "header": "vk_mem_alloc.h"
       },
       "packages": {
-        "fedora": ["VulkanMemoryAllocator-devel"],
-        "arch": ["vulkan-memory-allocator"],
-        "debian": ["libvulkan-memory-allocator-dev"]
+        "fedora": [
+          "VulkanMemoryAllocator-devel"
+        ],
+        "arch": [
+          "vulkan-memory-allocator"
+        ],
+        "debian": [
+          "libvulkan-memory-allocator-dev"
+        ]
       },
-      "diagnostic_patterns": ["vk_mem_alloc.h: No such file", "VulkanMemoryAllocator"]
+      "diagnostic_patterns": [
+        "vk_mem_alloc.h: No such file",
+        "VulkanMemoryAllocator"
+      ]
     },
     "shaderc": {
       "label": "Shaderc (GLSL/SPIR-V Compiler)",
@@ -216,9 +358,15 @@
         "link_lib": "shaderc"
       },
       "packages": {
-        "fedora": ["libshaderc-devel"],
-        "arch": ["shaderc"],
-        "debian": ["libshaderc-dev"]
+        "fedora": [
+          "libshaderc-devel"
+        ],
+        "arch": [
+          "shaderc"
+        ],
+        "debian": [
+          "libshaderc-dev"
+        ]
       },
       "shims": {
         "fedora": {
@@ -242,11 +390,20 @@
         "pkg_config": "gl"
       },
       "packages": {
-        "fedora": ["mesa-libGL-devel"],
-        "arch": ["mesa"],
-        "debian": ["libgl-dev"]
+        "fedora": [
+          "mesa-libGL-devel"
+        ],
+        "arch": [
+          "mesa"
+        ],
+        "debian": [
+          "libgl-dev"
+        ]
       },
-      "diagnostic_patterns": ["GL/gl.h: No such file", "libGL.so.1"]
+      "diagnostic_patterns": [
+        "GL/gl.h: No such file",
+        "libGL.so.1"
+      ]
     },
     "zlib": {
       "label": "zlib",
@@ -256,11 +413,20 @@
         "header": "zlib.h"
       },
       "packages": {
-        "fedora": ["zlib-ng-compat-devel"],
-        "arch": ["zlib"],
-        "debian": ["zlib1g-dev"]
+        "fedora": [
+          "zlib-ng-compat-devel"
+        ],
+        "arch": [
+          "zlib"
+        ],
+        "debian": [
+          "zlib1g-dev"
+        ]
       },
-      "diagnostic_patterns": ["zlib.h: No such file", "Could NOT find ZLIB"]
+      "diagnostic_patterns": [
+        "zlib.h: No such file",
+        "Could NOT find ZLIB"
+      ]
     },
     "system-fonts": {
       "label": "System Fonts (Fontconfig + DejaVu)",
@@ -269,9 +435,18 @@
         "fc_match": "sans-serif"
       },
       "packages": {
-        "fedora": ["dejavu-sans-fonts", "fontconfig"],
-        "arch": ["ttf-dejavu", "fontconfig"],
-        "debian": ["fonts-dejavu-core", "fontconfig"]
+        "fedora": [
+          "dejavu-sans-fonts",
+          "fontconfig"
+        ],
+        "arch": [
+          "ttf-dejavu",
+          "fontconfig"
+        ],
+        "debian": [
+          "fonts-dejavu-core",
+          "fontconfig"
+        ]
       },
       "diagnostic_patterns": [
         "no usable system font substitute",
@@ -285,11 +460,20 @@
         "binary": "flatpak"
       },
       "packages": {
-        "fedora": ["flatpak"],
-        "arch": ["flatpak"],
-        "debian": ["flatpak"]
+        "fedora": [
+          "flatpak"
+        ],
+        "arch": [
+          "flatpak"
+        ],
+        "debian": [
+          "flatpak"
+        ]
       },
-      "diagnostic_patterns": ["flatpak: command not found", "Failed to run flatpak"]
+      "diagnostic_patterns": [
+        "flatpak: command not found",
+        "Failed to run flatpak"
+      ]
     },
     "fuse2": {
       "label": "FUSE 2 (AppImage Support)",
@@ -298,11 +482,20 @@
         "pkg_config": "fuse"
       },
       "packages": {
-        "fedora": ["fuse-libs"],
-        "arch": ["fuse2"],
-        "debian": ["libfuse2"]
+        "fedora": [
+          "fuse-libs"
+        ],
+        "arch": [
+          "fuse2"
+        ],
+        "debian": [
+          "libfuse2"
+        ]
       },
-      "diagnostic_patterns": ["libfuse.so.2", "AppImages require FUSE to run"]
+      "diagnostic_patterns": [
+        "libfuse.so.2",
+        "AppImages require FUSE to run"
+      ]
     },
     "hactool": {
       "label": "hactool (Switch Content Extractor)",
@@ -312,14 +505,21 @@
       },
       "source_build": {
         "repo_url": "https://github.com/SciresM/hactool",
-        "build_requires": ["git", "gcc", "make"],
+        "build_requires": [
+          "git",
+          "gcc",
+          "make"
+        ],
         "build_steps": [
           "cp config.mk.template config.mk",
           "make -j$(nproc)"
         ],
         "binary_name": "hactool"
       },
-      "diagnostic_patterns": ["hactool: command not found", "hactool not found"]
+      "diagnostic_patterns": [
+        "hactool: command not found",
+        "hactool not found"
+      ]
     }
   }
 }

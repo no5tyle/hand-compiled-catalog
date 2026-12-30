@@ -1,0 +1,16 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/ports/*.json"],
+      "url": "./schema/port.schema.json"
+    },
+    {
+      "fileMatch": ["/recompilers/*.json"],
+      "url": "./schema/recompiler.schema.json"
+    },
+    {
+      "fileMatch": ["/dependencies.json"],
+      "url": "./schema/dependencies.schema.json"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/port.schema.json",
   "schema_version": 1,
   "id": "smm2recomp",
   "name": "SMM2 Recomp",

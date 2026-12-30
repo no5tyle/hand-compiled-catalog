@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/port.schema.json",
   "title": "Hand Compiled Game Port Recipe",
+  "description": "Catalog recipe for installing and launching a playable native Linux game port or static recompilation.",
   "type": "object",
   "required": [
     "schema_version",
@@ -17,69 +18,164 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "type": "integer", "const": 1 },
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$" },
-    "name": { "type": "string", "minLength": 2, "maxLength": 64 },
-    "game_title": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema path for editor autocomplete and validation (e.g. ../schema/port.schema.json)."
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Runtime manifest schema version."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}$",
+      "description": "Unique lowercase kebab-case identifier matching the filename (ports/<id>.json)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "Display name of the port project (e.g. Zelda 64: Recompiled)."
+    },
+    "game_title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "description": "Original console game title."
+    },
     "platform": {
       "type": "string",
-      "enum": ["Switch", "PSP", "PS1", "PS2", "PS3", "PS4", "N64", "GameCube", "Wii", "Xbox 360", "Multi"]
+      "enum": [
+        "Switch",
+        "PSP",
+        "PS1",
+        "PS2",
+        "PS3",
+        "PS4",
+        "N64",
+        "GameCube",
+        "Wii",
+        "Xbox 360",
+        "Multi"
+      ],
+      "description": "Original console platform."
     },
-    "author": { "type": ["string", "null"] },
-    "description": { "type": "string", "minLength": 10, "maxLength": 320 },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream organization or author name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 320,
+      "description": "Short factual summary of the Linux port and notable features."
+    },
     "repo_url": {
       "type": "string",
-      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$",
+      "description": "Official upstream GitHub, GitLab, or Codeberg repository URL."
     },
     "cover_art": {
-      "type": ["string", "null"],
-      "pattern": "^https://.+"
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https://.+",
+      "description": "HTTPS URL to verified box art / cover image (must return HTTP 200)."
     },
-    "requires_mmap_min_addr_zero": { "type": "boolean" },
-    "tags": { "type": "array", "items": { "type": "string" } },
+    "requires_mmap_min_addr_zero": {
+      "type": "boolean",
+      "description": "Set true if the port maps low virtual addresses and needs vm.mmap_min_addr=0 on Linux."
+    },
+    "tags": {
+      "type": "array",
+      "description": "Short searchable tags (e.g. N64, Recomp, Vulkan, Flatpak).",
+      "items": {
+        "type": "string"
+      }
+    },
     "dependencies": {
       "type": "object",
-      "required": ["build", "runtime"],
+      "description": "Declarative capability IDs resolved from dependencies.json (never raw dnf/pacman/apt commands).",
+      "required": [
+        "build",
+        "runtime"
+      ],
       "additionalProperties": false,
       "properties": {
         "build": {
           "type": "array",
+          "description": "Capabilities needed to build from source (empty array for prebuilt github_release binaries).",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}(>=[0-9]+(\\.[0-9]+){0,2})?$"
+            "$ref": "#/$defs/dep_spec"
           }
         },
         "runtime": {
           "type": "array",
+          "description": "Host/container runtime capabilities required to launch the game.",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}(>=[0-9]+(\\.[0-9]+){0,2})?$"
+            "$ref": "#/$defs/dep_spec"
           }
         },
         "tools": {
           "type": "array",
+          "description": "Source-built helper tools managed by Hand Compiled (e.g. hactool).",
           "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+            "$ref": "#/$defs/source_tool_id"
           }
         },
         "min_container_base": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "description": "Optional minimum Distrobox container base version (e.g. { \"fedora\": \"42\" }).",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "system_data": {
           "type": "array",
+          "description": "Optional console system data requirements (e.g. Switch prod.keys or firmware fonts).",
           "items": {
             "type": "object",
-            "required": ["id", "source", "required"],
+            "required": [
+              "id",
+              "source",
+              "required"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "minLength": 2 },
-              "source": { "type": "string", "minLength": 2 },
-              "title_id": { "type": ["string", "null"] },
-              "output_file": { "type": ["string", "null"] },
-              "extractor": { "type": ["string", "null"] },
-              "required": { "type": "boolean" }
+              "id": {
+                "type": "string",
+                "minLength": 2
+              },
+              "source": {
+                "type": "string",
+                "minLength": 2
+              },
+              "title_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "extractor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              }
             }
           }
         }
@@ -88,59 +184,293 @@
     "required_files": {
       "type": "array",
       "minItems": 1,
+      "description": "User-supplied ROMs, dumps, keys, BIOS, or firmware mapped to ~/HandCompiled folder tokens.",
       "items": {
         "type": "object",
-        "required": ["id", "label", "kind", "default_dir", "required"],
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "default_dir",
+          "required"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-          "label": { "type": "string", "minLength": 2 },
-          "kind": { "type": "string", "enum": ["file", "directory"] },
-          "default_dir": {
+          "id": {
             "type": "string",
-            "pattern": "^\\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(/[A-Za-z0-9._-]+)*$"
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Key available as {file:<id>} in build_steps."
           },
-          "extensions": { "type": "array", "items": { "type": "string" } },
-          "target_filename": { "type": ["string", "null"] },
-          "required": { "type": "boolean" },
-          "help_text": { "type": ["string", "null"] }
+          "label": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Prompt label displayed in the launcher UI."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "file",
+              "directory"
+            ],
+            "description": "Whether the picker selects a single file or a folder."
+          },
+          "default_dir": {
+            "$ref": "#/$defs/folder_token"
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional file extension filters (without leading dot)."
+          },
+          "target_filename": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional expected filename for auto-detection and copying."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether installation requires this file up front (false if selectable on first launch)."
+          },
+          "help_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Short guidance displayed under the file input."
+          }
         }
       }
     },
     "asset_prompt": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Legacy single-file prompt kept for backwards compatibility with older launcher releases.",
       "additionalProperties": false,
-      "required": ["label", "kind", "required"],
+      "required": [
+        "label",
+        "kind",
+        "required"
+      ],
       "properties": {
-        "label": { "type": "string" },
-        "kind": { "type": "string", "enum": ["file", "directory"] },
-        "extensions": { "type": "array", "items": { "type": "string" } },
-        "target_filename": { "type": ["string", "null"] },
-        "required": { "type": "boolean" },
-        "help_text": { "type": ["string", "null"] }
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "file",
+            "directory"
+          ]
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target_filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "help_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "install": {
       "type": "object",
-      "required": ["strategy"],
+      "description": "How Hand Compiled downloads or builds the port binary.",
+      "required": [
+        "strategy"
+      ],
       "additionalProperties": false,
       "properties": {
         "strategy": {
           "type": "string",
-          "enum": ["github_release", "github_release_flatpak", "build_recipe"]
+          "enum": [
+            "github_release",
+            "github_release_flatpak",
+            "build_recipe"
+          ],
+          "description": "Delivery strategy: prebuilt GitHub Release, Flatpak bundle, or source build recipe."
         },
-        "asset_pattern": { "type": ["string", "null"] },
-        "binary_hint": { "type": ["string", "null"] },
-        "flatpak_app_id": { "type": ["string", "null"] },
+        "asset_pattern": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Case-insensitive regex matching the Linux asset in upstream GitHub Releases."
+        },
+        "binary_hint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Expected executable filename inside the extracted archive or build output."
+        },
+        "flatpak_app_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Flatpak application ID (required for github_release_flatpak)."
+        },
         "build_steps": {
           "type": "array",
-          "items": { "type": "string" }
+          "description": "POSIX shell build steps for build_recipe (supports {output_dir}, {asset_path}, and {file:<id>}).",
+          "items": {
+            "type": "string"
+          }
         },
         "launch_args": {
           "type": "array",
-          "items": { "type": "string" }
+          "description": "Optional default CLI arguments passed when launching the game.",
+          "items": {
+            "type": "string"
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "strategy": {
+                "const": "github_release"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset_pattern"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "strategy": {
+                "const": "github_release_flatpak"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset_pattern",
+              "flatpak_app_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "strategy": {
+                "const": "build_recipe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "build_steps"
+            ],
+            "properties": {
+              "build_steps": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "dep_spec": {
+      "description": "Capability ID from dependencies.json, optionally with a minimum version (e.g. sdl3>=3.2.0).",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "clang",
+            "cmake",
+            "flatpak",
+            "fuse2",
+            "gcc",
+            "git",
+            "hactool",
+            "lld",
+            "make",
+            "ninja",
+            "opengl",
+            "pkg-config",
+            "python3",
+            "python3-pip",
+            "rust",
+            "sdl2",
+            "sdl3",
+            "shaderc",
+            "system-fonts",
+            "vma",
+            "vulkan",
+            "zlib"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,40}>=[0-9]+(\\.[0-9]+){0,2}$"
+        }
+      ]
+    },
+    "source_tool_id": {
+      "description": "Source-built helper tool ID registered in dependencies.json.",
+      "type": "string",
+      "enum": [
+        "hactool"
+      ]
+    },
+    "folder_token": {
+      "description": "Scaffolded user folder token ($ROMS/<console>, $BIOS, $KEYS, $FIRMWARE/<console>, $SAVES, $MODS).",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "$ROMS/switch",
+            "$ROMS/n64",
+            "$ROMS/ps1",
+            "$ROMS/ps2",
+            "$ROMS/ps3",
+            "$ROMS/ps4",
+            "$ROMS/psp",
+            "$ROMS/gamecube",
+            "$ROMS/wii",
+            "$ROMS/xbox360",
+            "$ROMS/multi",
+            "$BIOS",
+            "$KEYS",
+            "$FIRMWARE/switch",
+            "$FIRMWARE/ps3",
+            "$FIRMWARE/ps4",
+            "$SAVES",
+            "$MODS"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^\\$(ROMS|ROM|BIOS|KEYS|FIRMWARE|SAVES|MODS)(/[A-Za-z0-9._-]+)*$"
+        }
+      ]
     }
   }
 }

@@ -22,6 +22,8 @@ const RECOMPILER_REPORTS_DIR = path.join(ROOT, "recompiler-reports");
 const OUTPUT_PATH = path.join(ROOT, "catalog.json");
 const SCORES_OUTPUT_PATH = path.join(ROOT, "scores.json");
 const README_PATH = path.join(ROOT, "README.md");
+const PORT_SCHEMA_PATH = path.join(ROOT, "schema", "port.schema.json");
+const RECOMP_SCHEMA_PATH = path.join(ROOT, "schema", "recompiler.schema.json");
 const CHECK_ONLY = process.argv.includes("--check");
 
 const RATING_WEIGHTS = {
@@ -588,6 +590,11 @@ const sortByPlatformThenName = (a, b) => {
 recompResult.entries.sort(sortByPlatformThenName);
 portResult.entries.sort(sortByPlatformThenName);
 
+const stripSchemaKey = (obj) => {
+  const { $schema, ...rest } = obj;
+  return rest;
+};
+
 const catalog = {
   catalog_version: 3,
   repository: "https://github.com/no5tyle/hand-compiled-catalog",
@@ -597,11 +604,30 @@ const catalog = {
     dependencies: Object.keys(depResult.registry).length,
   },
   dependencies: depResult.registry,
-  recompilers: recompResult.entries,
-  ports: portResult.entries,
+  recompilers: recompResult.entries.map(stripSchemaKey),
+  ports: portResult.entries.map(stripSchemaKey),
 };
 
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`;
+
+function syncSchemaEnums(schemaPath, registry) {
+  if (!fs.existsSync(schemaPath)) return { current: "", updated: "" };
+  const current = fs.readFileSync(schemaPath, "utf8");
+  const doc = JSON.parse(current);
+  const allDepIds = Object.keys(registry).sort();
+  const sourceToolIds = Object.entries(registry)
+    .filter(([, def]) => def.kind === "source_tool")
+    .map(([id]) => id)
+    .sort();
+
+  if (doc.$defs?.dep_spec?.anyOf?.[0]) {
+    doc.$defs.dep_spec.anyOf[0].enum = allDepIds;
+  }
+  if (doc.$defs?.source_tool_id) {
+    doc.$defs.source_tool_id.enum = sourceToolIds;
+  }
+  return { current, updated: `${JSON.stringify(doc, null, 2)}\n` };
+}
 
 function formatPortDelivery(port) {
   if (port.install.strategy === "build_recipe") return "Source Build Recipe";
@@ -917,6 +943,8 @@ const updatedReadme = renderCatalogReadme(
   portResult.entries,
   recompResult.entries
 );
+const portSchemaSync = syncSchemaEnums(PORT_SCHEMA_PATH, depResult.registry);
+const recompSchemaSync = syncSchemaEnums(RECOMP_SCHEMA_PATH, depResult.registry);
 
 if (CHECK_ONLY) {
   const current = fs.existsSync(OUTPUT_PATH)
@@ -928,10 +956,12 @@ if (CHECK_ONLY) {
   if (
     current !== serialized ||
     currentScores !== serializedScores ||
-    currentReadme !== updatedReadme
+    currentReadme !== updatedReadme ||
+    portSchemaSync.current !== portSchemaSync.updated ||
+    recompSchemaSync.current !== recompSchemaSync.updated
   ) {
     console.error(
-      "catalog.json, scores.json, or README.md tables are out of date. Run `node scripts/build-catalog.mjs` and commit."
+      "catalog.json, scores.json, schema enums, or README.md tables are out of date. Run `node scripts/build-catalog.mjs` and commit."
     );
     process.exit(1);
   }
@@ -944,7 +974,13 @@ if (CHECK_ONLY) {
   if (updatedReadme !== currentReadme) {
     fs.writeFileSync(README_PATH, updatedReadme, "utf8");
   }
+  if (portSchemaSync.updated && portSchemaSync.updated !== portSchemaSync.current) {
+    fs.writeFileSync(PORT_SCHEMA_PATH, portSchemaSync.updated, "utf8");
+  }
+  if (recompSchemaSync.updated && recompSchemaSync.updated !== recompSchemaSync.current) {
+    fs.writeFileSync(RECOMP_SCHEMA_PATH, recompSchemaSync.updated, "utf8");
+  }
   console.log(
-    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json, scores.json, and README.md.`
+    `Validated ${Object.keys(depResult.registry).length} dependencies, ${recompResult.entries.length} recompilers, ${portResult.entries.length} ports, and ${Object.keys(scoresDoc.ports).length} scored ports; wrote catalog.json, scores.json, schemas, and README.md.`
   );
 }

@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/port.schema.json",
   "schema_version": 1,
   "id": "starfox64-recompiled",
   "name": "Star Fox 64: Recompiled",

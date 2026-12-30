@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/port.schema.json",
   "schema_version": 1,
   "id": "sonic-mania-decomp",
   "name": "Sonic Mania (RSDKv5)",

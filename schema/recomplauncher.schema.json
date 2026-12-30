@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/recomplauncher.schema.json",
+  "title": "Hand Compiled Standalone Game Manifest (recomplauncher.json)",
+  "description": "Manifest dropped alongside a pre-built standalone static recompilation so Hand Compiled discovers and launches it automatically.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "platform",
+    "mode",
+    "standalone"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Point to https://raw.githubusercontent.com/no5tyle/hand-compiled-catalog/main/schema/recomplauncher.schema.json for IDE autocomplete."
+    },
+    "schema_version": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,64}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "game_title": { "type": ["string", "null"] },
+    "platform": {
+      "type": "string",
+      "enum": ["Switch", "PSP", "PS1", "PS2", "PS3", "PS4", "PS Vita", "N64", "GameCube", "Wii", "Xbox", "Xbox 360", "Dreamcast", "3DS", "Multi"]
+    },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "author": { "type": ["string", "null"] },
+    "repo_url": { "type": ["string", "null"] },
+    "cover_art": { "type": ["string", "null"] },
+    "hero_art": { "type": ["string", "null"] },
+    "logo_art": { "type": ["string", "null"] },
+    "icon": { "type": ["string", "null"] },
+    "mode": { "type": "string", "const": "standalone" },
+    "requires_mmap_min_addr_zero": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "standalone": {
+      "type": "object",
+      "required": ["binary_path"],
+      "additionalProperties": false,
+      "properties": {
+        "binary_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to the executable or AppImage (relative to recomplauncher.json or absolute)."
+        },
+        "working_dir": {
+          "type": ["string", "null"],
+          "description": "Working directory used when launching (defaults to the manifest directory)."
+        },
+        "launch_args": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "build_command": { "type": ["string", "null"] },
+        "build_args": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

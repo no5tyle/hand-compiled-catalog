@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog Entry Generator — Hand Compiled</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161A'/%3E%3Cpath d='M20 22 L11 32 L20 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='29' y='22' width='6' height='20' rx='1.5' fill='%232563EB'/%3E%3Crect x='22' y='29' width='20' height='6' rx='1.5' fill='%232563EB'/%3E%3Cpath d='M44 22 L53 32 L44 42' fill='none' stroke='%23F4F4F5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+      .hero {
+        padding: 32px 0 22px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+      .mode-tabs {
+        display: inline-flex;
+        gap: 4px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+        margin-top: 18px;
+      }
+      .mode-tab {
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .mode-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 24px;
+        padding: 24px 0 60px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .workspace { grid-template-columns: 1fr; }
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .panel h2 {
+        margin: 0 0 14px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 600px) {
+        .form-grid { grid-template-columns: 1fr; }
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .field.full { grid-column: 1 / -1; }
+      .field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+        font-family: inherit;
+      }
+      .field textarea {
+        min-height: 68px;
+        resize: vertical;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text);
+      }
+      .check-row input { width: auto; }
+      .dep-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--bg);
+      }
+      .dep-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 8px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .dep-chip.selected {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+      .preview-sticky {
+        position: sticky;
+        top: 80px;
+      }
+      .preview-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .preview-path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      pre.json-out {
+        margin: 0;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        line-height: 1.5;
+        max-height: 520px;
+        overflow: auto;
+        color: var(--text);
+      }
+      .preview-actions {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .status-line {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status-line.err { color: #dc2626; }
+      @media (prefers-color-scheme: dark) {
+        .status-line.err { color: #f87171; }
+      }
+    </style>
+  </head>
+  <body data-page="support">
+    <header id="site-header"></header>
+    <script src="./layout.js"></script>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Catalog Entry JSON Generator</h1>
+        <p>
+          Generate a schema-validated JSON entry for a playable Linux port or CLI recompiler without cloning the repository. Dependencies and folder tokens are loaded live from <code>catalog.json</code>.
+        </p>
+        <div class="mode-tabs" role="tablist">
+          <button id="tab-port" type="button" class="mode-tab active">Playable Game Port</button>
+          <button id="tab-recompiler" type="button" class="mode-tab">CLI Recompiler</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <h2 id="form-heading">Port Details</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Display Name *</label>
+              <input id="f-name" placeholder="Zelda 64: Recompiled" />
+            </div>
+            <div class="field">
+              <label for="f-id">Catalog ID (kebab-case) *</label>
+              <input id="f-id" placeholder="zelda64-recompiled" />
+            </div>
+            <div class="field">
+              <label for="f-game-title" id="lbl-game-title">Original Game Title *</label>
+              <input id="f-game-title" placeholder="The Legend of Zelda: Majora's Mask" />
+            </div>
+            <div class="field">
+              <label for="f-platform">Console Platform *</label>
+              <select id="f-platform">
+                <option value="Switch">Switch</option>
+                <option value="N64" selected>N64</option>
+                <option value="PSP">PSP</option>
+                <option value="PS1">PS1</option>
+                <option value="PS2">PS2</option>
+                <option value="PS3">PS3</option>
+                <option value="PS4">PS4</option>
+                <option value="GameCube">GameCube</option>
+                <option value="Wii">Wii</option>
+                <option value="Xbox 360">Xbox 360</option>
+                <option value="Multi">Multi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-author">Upstream Author / Org</label>
+              <input id="f-author" placeholder="Zelda64Recomp" />
+            </div>
+            <div class="field">
+              <label for="f-repo">Upstream Repository URL *</label>
+              <input id="f-repo" placeholder="https://github.com/org/repo" />
+            </div>
+            <div class="field full">
+              <label for="f-desc">Description (10–300 chars) *</label>
+              <input id="f-desc" placeholder="Native Linux static recompilation with Vulkan renderer and controller support." />
+            </div>
+
+            <!-- Port-only fields -->
+            <div class="field full port-only">
+              <label for="f-cover">Cover Art URL (HTTPS, optional)</label>
+              <input id="f-cover" placeholder="https://raw.githubusercontent.com/libretro-thumbnails/..." />
+            </div>
+            <div class="field port-only">
+              <label for="f-strategy">Install Strategy *</label>
+              <select id="f-strategy">
+                <option value="github_release">github_release</option>
+                <option value="github_release_flatpak">github_release_flatpak</option>
+                <option value="build_recipe">build_recipe</option>
+              </select>
+            </div>
+            <div class="field port-only" id="wrap-pattern">
+              <label for="f-pattern">Release Asset Regex</label>
+              <input id="f-pattern" placeholder="Linux-X64\.zip$" />
+            </div>
+            <div class="field port-only" id="wrap-binary">
+              <label for="f-binary">Binary Hint</label>
+              <input id="f-binary" placeholder="Zelda64Recompiled" />
+            </div>
+            <div class="field port-only" id="wrap-flatpak" style="display:none">
+              <label for="f-flatpak">Flatpak App ID</label>
+              <input id="f-flatpak" placeholder="io.github.org.app" />
+            </div>
+            <div class="field full port-only" id="wrap-build-steps" style="display:none">
+              <label for="f-build-steps">Build Steps (one shell line per row — no dnf/pacman/apt/sudo)</label>
+              <textarea id="f-build-steps" placeholder="cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release&#10;cmake --build build --parallel&#10;cp build/mygame '{output_dir}/'"></textarea>
+            </div>
+
+            <div class="field port-only">
+              <label for="f-req-label">Primary User File Label *</label>
+              <input id="f-req-label" placeholder="Game ROM (.z64)" />
+            </div>
+            <div class="field port-only">
+              <label for="f-req-dir">Default Folder Token *</label>
+              <select id="f-req-dir">
+                <option value="$ROMS/n64">$ROMS/n64</option>
+                <option value="$ROMS/switch">$ROMS/switch</option>
+                <option value="$ROMS/ps1">$ROMS/ps1</option>
+                <option value="$ROMS/ps2">$ROMS/ps2</option>
+                <option value="$ROMS/ps3">$ROMS/ps3</option>
+                <option value="$ROMS/ps4">$ROMS/ps4</option>
+                <option value="$ROMS/psp">$ROMS/psp</option>
+                <option value="$ROMS/gamecube">$ROMS/gamecube</option>
+                <option value="$ROMS/wii">$ROMS/wii</option>
+                <option value="$ROMS/xbox360">$ROMS/xbox360</option>
+                <option value="$ROMS/multi">$ROMS/multi</option>
+                <option value="$BIOS">$BIOS</option>
+                <option value="$KEYS">$KEYS</option>
+                <option value="$FIRMWARE/switch">$FIRMWARE/switch</option>
+              </select>
+            </div>
+            <div class="field port-only">
+              <label for="f-req-kind">User File Kind</label>
+              <select id="f-req-kind">
+                <option value="file">file</option>
+                <option value="directory">directory</option>
+              </select>
+            </div>
+            <div class="field port-only" style="justify-content:end">
+              <label class="check-row">
+                <input id="f-req-required" type="checkbox" />
+                Required before install
+              </label>
+            </div>
+
+            <!-- Recompiler-only fields -->
+            <div class="field recomp-only" style="display:none">
+              <label for="f-version">Tracked Version *</label>
+              <input id="f-version" value="0.1.0" />
+            </div>
+            <div class="field recomp-only" style="display:none">
+              <label for="f-method">Install Method *</label>
+              <select id="f-method">
+                <option value="git_cmake">git_cmake</option>
+                <option value="git_cargo">git_cargo</option>
+                <option value="git_python">git_python</option>
+                <option value="git_clone_only">git_clone_only</option>
+              </select>
+            </div>
+            <div class="field recomp-only" style="display:none">
+              <label for="f-cmd">CLI Command *</label>
+              <input id="f-cmd" placeholder="./myrecomp" />
+            </div>
+            <div class="field recomp-only" style="display:none">
+              <label for="f-check-bin">Check Binary *</label>
+              <input id="f-check-bin" placeholder="build/myrecomp" />
+            </div>
+
+            <div class="field full">
+              <label class="check-row">
+                <input id="f-mmap" type="checkbox" />
+                Requires <code>vm.mmap_min_addr = 0</code> on Linux
+              </label>
+            </div>
+
+            <div class="field full">
+              <label>Build Dependencies (from dependencies.json)</label>
+              <div id="deps-build" class="dep-group"></div>
+            </div>
+            <div class="field full">
+              <label>Runtime Dependencies (from dependencies.json)</label>
+              <div id="deps-runtime" class="dep-group"></div>
+            </div>
+            <div class="field full">
+              <label>Source-Built Helper Tools</label>
+              <div id="deps-tools" class="dep-group"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel preview-sticky">
+          <div class="preview-head">
+            <h2 style="margin:0">Generated JSON</h2>
+            <span id="preview-path" class="preview-path">ports/my-port.json</span>
+          </div>
+          <pre id="json-out" class="json-out"></pre>
+          <div id="validation-status" class="status-line"></div>
+          <div class="preview-actions">
+            <button id="btn-copy" type="button" class="btn">Copy JSON</button>
+            <button id="btn-download" type="button" class="btn">Download JSON</button>
+            <a id="btn-github" class="btn btn-primary" href="#" target="_blank" rel="noreferrer">
+              Create File on GitHub →
+            </a>
+          </div>
+          <p class="status-line">
+            For local PRs, save the file and run <code>node scripts/build-catalog.mjs</code> before committing. Using an AI coding tool? Read <a href="https://github.com/no5tyle/hand-compiled-catalog/blob/main/AGENTS.md" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:underline">AGENTS.md</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script>
+      let mode = "port";
+      let idEditedManually = false;
+      let registry = {};
+      const selectedBuild = new Set();
+      const selectedRuntime = new Set(["vulkan", "sdl2"]);
+      const selectedTools = new Set();
+
+      const $ = (id) => document.getElementById(id);
+      const slugify = (s) =>
+        String(s || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "")
+          .slice(0, 48);
+
+      function renderDepChips() {
+        const allIds = Object.keys(registry).sort();
+        const toolIds = allIds.filter((id) => registry[id]?.kind === "source_tool");
+
+        const mount = (containerId, ids, set) => {
+          const el = $(containerId);
+          el.innerHTML = ids
+            .map(
+              (id) =>
+                `<span class="dep-chip${set.has(id) ? " selected" : ""}" data-id="${id}">${id}</span>`
+            )
+            .join("");
+          el.querySelectorAll(".dep-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+              const id = chip.dataset.id;
+              if (set.has(id)) set.delete(id);
+              else set.add(id);
+              renderDepChips();
+              updatePreview();
+            });
+          });
+        };
+
+        mount("deps-build", allIds, selectedBuild);
+        mount("deps-runtime", allIds, selectedRuntime);
+        mount("deps-tools", toolIds, selectedTools);
+      }
+
+      function syncVisibility() {
+        const isPort = mode === "port";
+        $("tab-port").classList.toggle("active", isPort);
+        $("tab-recompiler").classList.toggle("active", !isPort);
+        $("form-heading").textContent = isPort ? "Port Details" : "CLI Recompiler Details";
+        $("lbl-game-title").textContent = isPort ? "Original Game Title *" : "Architecture Subtitle";
+
+        document.querySelectorAll(".port-only").forEach((el) => {
+          el.style.display = isPort ? "" : "none";
+        });
+        document.querySelectorAll(".recomp-only").forEach((el) => {
+          el.style.display = isPort ? "none" : "";
+        });
+
+        if (isPort) {
+          const strat = $("f-strategy").value;
+          $("wrap-pattern").style.display = strat === "build_recipe" ? "none" : "";
+          $("wrap-binary").style.display = strat === "github_release_flatpak" ? "none" : "";
+          $("wrap-flatpak").style.display = strat === "github_release_flatpak" ? "" : "none";
+          $("wrap-build-steps").style.display = strat === "build_recipe" ? "" : "none";
+        }
+      }
+
+      function buildObject() {
+        const name = $("f-name").value.trim() || (mode === "port" ? "My Port" : "MyRecomp");
+        const id = $("f-id").value.trim() || slugify(name) || "my-entry";
+        const platform = $("f-platform").value;
+        const pSlug = platform.toLowerCase().replace(/\s+/g, "");
+        const author = $("f-author").value.trim() || null;
+        const repoUrl = $("f-repo").value.trim() || "https://github.com/org/repo";
+        const description =
+          $("f-desc").value.trim() ||
+          "Native Linux static recompilation with Vulkan graphics and controller support.";
+
+        if (mode === "port") {
+          const strategy = $("f-strategy").value;
+          const reqKind = $("f-req-kind").value;
+          const reqLabel = $("f-req-label").value.trim() || `${$("f-game-title").value.trim() || name} Files`;
+          const reqDir = $("f-req-dir").value;
+          const reqRequired = $("f-req-required").checked;
+          const buildSteps = $("f-build-steps")
+            .value.split("\n")
+            .map((l) => l.trim())
+            .filter(Boolean);
+
+          return {
+            dir: "ports",
+            id,
+            obj: {
+              $schema: "../schema/port.schema.json",
+              schema_version: 1,
+              id,
+              name,
+              game_title: $("f-game-title").value.trim() || name,
+              platform,
+              author,
+              description,
+              repo_url: repoUrl,
+              cover_art: $("f-cover").value.trim() || null,
+              requires_mmap_min_addr_zero: $("f-mmap").checked,
+              tags: [platform, strategy === "build_recipe" ? "Recomp" : "Port"],
+              dependencies: {
+                build: [...selectedBuild],
+                runtime: [...selectedRuntime],
+                tools: [...selectedTools],
+              },
+              required_files: [
+                {
+                  id: reqKind === "directory" ? "game_dump" : "game_rom",
+                  label: reqLabel,
+                  kind: reqKind,
+                  default_dir: reqDir,
+                  extensions: [],
+                  target_filename: null,
+                  required: reqRequired,
+                  help_text: `Place your legally dumped game files in ${reqDir}.`,
+                },
+              ],
+              asset_prompt: {
+                label: reqLabel,
+                kind: reqKind,
+                extensions: [],
+                target_filename: null,
+                required: reqRequired,
+                help_text: `Place your legally dumped game files in ${reqDir}.`,
+              },
+              install: {
+                strategy,
+                asset_pattern: strategy === "build_recipe" ? null : $("f-pattern").value.trim() || "Linux.*\\.zip$",
+                binary_hint: strategy === "github_release_flatpak" ? null : $("f-binary").value.trim() || id,
+                flatpak_app_id: strategy === "github_release_flatpak" ? $("f-flatpak").value.trim() || "io.github.org.app" : null,
+                build_steps: strategy === "build_recipe" ? buildSteps : [],
+                launch_args: [],
+              },
+            },
+          };
+        }
+
+        const method = $("f-method").value;
+        return {
+          dir: "recompilers",
+          id,
+          obj: {
+            $schema: "../schema/recompiler.schema.json",
+            schema_version: 1,
+            id,
+            name,
+            game_title: $("f-game-title").value.trim() || null,
+            platform,
+            version: $("f-version").value.trim() || "0.1.0",
+            description,
+            author,
+            repo_url: repoUrl,
+            mode: "cli_recompiler",
+            requires_mmap_min_addr_zero: $("f-mmap").checked,
+            tags: [platform],
+            dependencies: {
+              build: [...selectedBuild],
+              runtime: [...selectedRuntime],
+              tools: [...selectedTools],
+            },
+            recompiler: {
+              command: $("f-cmd").value.trim() || `./${id}`,
+              args_template: ["{input_file}", "-o", "{output_dir}", "{extra_args}"],
+              working_dir: `~/.local/share/hand-compiled/tools/${id}${method === "git_cmake" ? "/build" : ""}`,
+              expected_output_binary: `{output_dir}/${id}_out`,
+              prefer_distrobox: true,
+              env: {},
+              inputs: [
+                {
+                  key: "input_file",
+                  label: `${platform} Game Input`,
+                  kind: "file",
+                  default_dir: `$ROMS/${pSlug}`,
+                  placeholder: `$ROMS/${pSlug}/game`,
+                  default_value: "",
+                  required: true,
+                  help_text: null,
+                },
+                {
+                  key: "output_dir",
+                  label: "Output Directory",
+                  kind: "directory",
+                  placeholder: `~/.local/share/hand-compiled/compiled/${pSlug}-title`,
+                  default_value: `~/.local/share/hand-compiled/compiled/${pSlug}-title`,
+                  required: true,
+                  help_text: null,
+                },
+                {
+                  key: "extra_args",
+                  label: "Extra CLI Flags",
+                  kind: "text",
+                  placeholder: "",
+                  default_value: "",
+                  required: false,
+                  help_text: null,
+                },
+              ],
+              install: {
+                method,
+                install_dir: `~/.local/share/hand-compiled/tools/${id}`,
+                check_binary: $("f-check-bin").value.trim() || `build/${id}`,
+                post_install_commands: [],
+              },
+            },
+          },
+        };
+      }
+
+      function updatePreview() {
+        const { dir, id, obj } = buildObject();
+        const json = `${JSON.stringify(obj, null, 2)}\n`;
+        $("preview-path").textContent = `${dir}/${id}.json`;
+        $("json-out").textContent = json;
+
+        const errs = [];
+        if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(id)) errs.push("ID must be lowercase kebab-case (2-49 chars).");
+        if (!/^https:\/\/(github\.com|gitlab\.com|codeberg\.org)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(obj.repo_url)) {
+          errs.push("Repository URL must be a valid https:// GitHub, GitLab, or Codeberg URL.");
+        }
+        if (mode === "port" && obj.install.strategy === "build_recipe" && obj.dependencies.build.length === 0) {
+          errs.push("build_recipe ports must select at least one build dependency.");
+        }
+        if (mode === "port" && obj.install.strategy === "github_release_flatpak" && !obj.dependencies.runtime.includes("flatpak")) {
+          errs.push("github_release_flatpak ports must include 'flatpak' in runtime dependencies.");
+        }
+        if (mode === "recompiler" && !obj.dependencies.build.includes("git")) {
+          errs.push("Recompiler build dependencies must include 'git'.");
+        }
+
+        const status = $("validation-status");
+        if (errs.length > 0) {
+          status.className = "status-line err";
+          status.textContent = errs.join(" ");
+        } else {
+          status.className = "status-line";
+          status.textContent = "Valid schema structure ready for PR.";
+        }
+
+        const ghUrl = `https://github.com/no5tyle/hand-compiled-catalog/new/main/${dir}?filename=${encodeURIComponent(
+          `${id}.json`
+        )}&value=${encodeURIComponent(json)}`;
+        $("btn-github").href = ghUrl;
+      }
+
+      $("tab-port").addEventListener("click", () => {
+        mode = "port";
+        selectedBuild.clear();
+        selectedRuntime.clear();
+        selectedRuntime.add("vulkan");
+        selectedRuntime.add("sdl2");
+        syncVisibility();
+        renderDepChips();
+        updatePreview();
+      });
+
+      $("tab-recompiler").addEventListener("click", () => {
+        mode = "recompiler";
+        selectedBuild.clear();
+        ["git", "cmake", "ninja", "clang"].forEach((d) => selectedBuild.add(d));
+        selectedRuntime.clear();
+        syncVisibility();
+        renderDepChips();
+        updatePreview();
+      });
+
+      $("f-name").addEventListener("input", () => {
+        if (!idEditedManually) {
+          $("f-id").value = slugify($("f-name").value);
+        }
+        updatePreview();
+      });
+      $("f-id").addEventListener("input", () => {
+        idEditedManually = $("f-id").value.trim().length > 0;
+        updatePreview();
+      });
+      $("f-platform").addEventListener("change", () => {
+        const slug = $("f-platform").value.toLowerCase().replace(/\s+/g, "");
+        const candidate = `$ROMS/${slug}`;
+        const opt = [...$("f-req-dir").options].find((o) => o.value === candidate);
+        if (opt) $("f-req-dir").value = candidate;
+        updatePreview();
+      });
+      $("f-strategy").addEventListener("change", () => {
+        if ($("f-strategy").value === "github_release_flatpak") {
+          selectedRuntime.add("flatpak");
+        }
+        syncVisibility();
+        renderDepChips();
+        updatePreview();
+      });
+
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.id !== "f-name" && el.id !== "f-id") {
+          el.addEventListener("input", updatePreview);
+          el.addEventListener("change", updatePreview);
+        }
+      });
+
+      $("btn-copy").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("json-out").textContent);
+        $("btn-copy").textContent = "Copied!";
+        setTimeout(() => ($("btn-copy").textContent = "Copy JSON"), 1500);
+      });
+
+      $("btn-download").addEventListener("click", () => {
+        const { id } = buildObject();
+        const blob = new Blob([$("json-out").textContent], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${id}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      fetch("./catalog.json")
+        .then((r) => r.json())
+        .then((cat) => {
+          registry = cat.dependencies || {};
+          syncVisibility();
+          renderDepChips();
+          updatePreview();
+        })
+        .catch(() => {
+          syncVisibility();
+          updatePreview();
+        });
+    </script>
+  </body>
+</html>

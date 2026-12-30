@@ -106,6 +106,15 @@ Ports declare user-supplied game dumps, keys, BIOS images, and firmware using st
 
 ---
 
+## Contributing Ports, Recompilers & Dependencies
+
+- **IDE Autocomplete (`$schema`):** All entries include `"$schema"` and `.vscode/settings.json` binds `ports/*.json`, `recompilers/*.json`, and `dependencies.json` to [`schema/`](schema/) with live dependency enums synced from `dependencies.json`.
+- **Interactive CLI Generator:** Run `node scripts/new-entry.mjs port` or `node scripts/new-entry.mjs recompiler` to scaffold and validate a new entry locally.
+- **Browser JSON Generator:** Use the [Catalog Entry Generator](https://no5tyle.github.io/hand-compiled-catalog/contribute.html) to build a schema-valid entry and open a PR straight from GitHub.
+- **Contributing with AI Tools:** Read [`AGENTS.md`](AGENTS.md) for machine-readable conventions, dependency rules, and verification commands.
+
+---
+
 ## Community Performance Reports (`reports/` → `scores.json`)
 
 Hardware and Linux distro benchmarks live in `reports/<port_id>.json` and are aggregated by `node scripts/build-catalog.mjs` into `scores.json` and the [Hand Compiled DB Web Portal](https://no5tyle.github.io/hand-compiled-catalog/).
