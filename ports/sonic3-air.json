@@ -57,5 +57,20 @@
     "flatpak_app_id": null,
     "build_steps": [],
     "launch_args": []
+  },
+  "update": {
+    "strategy": "github_release",
+    "asset_pattern": "sonic3air_game\\.tar\\.gz$",
+    "binary_hint": "sonic3air_linux",
+    "replace_in_place": true,
+    "preserve_files": [
+      "saves/",
+      "*.ini",
+      "*.cfg",
+      "*.toml",
+      "*.json",
+      "mods/",
+      "textures/"
+    ]
   }
 }

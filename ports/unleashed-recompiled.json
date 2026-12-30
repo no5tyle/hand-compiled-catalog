@@ -50,5 +50,14 @@
     "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
     "build_steps": [],
     "launch_args": []
+  },
+  "update": {
+    "strategy": "github_release_flatpak",
+    "asset_pattern": "Flatpak\\.zip$",
+    "flatpak_app_id": "io.github.hedge_dev.unleashedrecomp",
+    "replace_in_place": true,
+    "preserve_files": [
+      "recomplauncher.json"
+    ]
   }
 }

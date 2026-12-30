@@ -57,5 +57,20 @@
     "flatpak_app_id": null,
     "build_steps": [],
     "launch_args": []
+  },
+  "update": {
+    "strategy": "github_release",
+    "asset_pattern": "Linux_Release\\.tar\\.gz$",
+    "binary_hint": "REDRIVER2",
+    "replace_in_place": true,
+    "preserve_files": [
+      "saves/",
+      "*.ini",
+      "*.cfg",
+      "*.toml",
+      "*.json",
+      "mods/",
+      "textures/"
+    ]
   }
 }

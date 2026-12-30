@@ -382,6 +382,86 @@
               }
             }
           }
+        },
+        "update": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Declarative in-place update spec embedded into generated recomplauncher.json manifests.",
+          "required": [
+            "strategy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "github_release",
+                "github_release_flatpak",
+                "build_recipe",
+                "recompiler_command"
+              ]
+            },
+            "repo_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$"
+            },
+            "asset_pattern": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "binary_hint": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "flatpak_app_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "build_steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "command": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "args_template": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "working_dir": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "replace_in_place": {
+              "type": "boolean"
+            },
+            "preserve_files": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

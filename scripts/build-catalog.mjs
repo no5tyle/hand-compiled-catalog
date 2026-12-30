@@ -66,6 +66,51 @@ const ALLOWED_PORT_STRATEGIES = new Set([
   "build_recipe",
 ]);
 
+const ALLOWED_UPDATE_STRATEGIES = new Set([
+  "github_release",
+  "github_release_flatpak",
+  "build_recipe",
+  "recompiler_command",
+]);
+
+function validateUpdateSpec(update, err, prefix = "update") {
+  if (update === undefined || update === null) return;
+  if (typeof update !== "object" || Array.isArray(update)) {
+    err(`${prefix} must be an object or null`);
+    return;
+  }
+  if (!ALLOWED_UPDATE_STRATEGIES.has(update.strategy)) {
+    err(`invalid ${prefix}.strategy '${update.strategy}'`);
+  }
+  if (
+    update.repo_url !== undefined &&
+    update.repo_url !== null &&
+    (typeof update.repo_url !== "string" || !SAFE_REPO_REGEX.test(update.repo_url))
+  ) {
+    err(`${prefix}.repo_url must be a valid https:// GitHub, GitLab, or Codeberg URL`);
+  }
+  if (
+    update.asset_pattern !== undefined &&
+    update.asset_pattern !== null &&
+    typeof update.asset_pattern === "string" &&
+    update.asset_pattern.trim()
+  ) {
+    try {
+      new RegExp(update.asset_pattern, "i");
+    } catch (e) {
+      err(`invalid ${prefix}.asset_pattern regex: ${e.message}`);
+    }
+  }
+  if (Array.isArray(update.build_steps)) {
+    if (update.build_steps.some((cmd) => REMOTE_PIPE_REGEX.test(cmd))) {
+      err(`piping remote scripts to sh/bash is prohibited in ${prefix}.build_steps`);
+    }
+    if (update.build_steps.some((cmd) => RAW_PKG_MGR_REGEX.test(cmd))) {
+      err(`raw package-manager install commands are prohibited in ${prefix}.build_steps`);
+    }
+  }
+}
+
 const ALLOWED_INPUT_KINDS = new Set(["directory", "file", "text"]);
 const ALLOWED_ARTWORK_PROVIDERS = new Set([
   "libretro_thumbnails",
@@ -447,6 +492,8 @@ function validateRecompiler(entry, filename, registry) {
     method: inst?.method,
   });
 
+  validateUpdateSpec(r.update, err, "recompiler.update");
+
   return errors;
 }
 
@@ -532,6 +579,8 @@ function validatePort(entry, filename, registry) {
     kind: "port",
     strategy: inst.strategy,
   });
+
+  validateUpdateSpec(entry.update, err, "update");
 
   if (!Array.isArray(entry.required_files) || entry.required_files.length === 0) {
     err("required_files must be a non-empty array declaring expected user files and default_dir tokens");
