@@ -1,0 +1,18 @@
+{
+  "port_id": "banjo-recompiled",
+  "reports": [
+    {
+      "hardware": "ROG Ally",
+      "os": "Bazzite",
+      "rating": "platinum",
+      "fps_avg": null,
+      "resolution": null,
+      "tdp_watts": null,
+      "notes": "One click install using ROG Ally Z1E running Bazzite. Game added to Steam and launching as expected.",
+      "verified_version": null,
+      "date": "2026-12-30",
+      "issue_number": 2,
+      "submitted_by": "no5tyle"
+    }
+  ]
+}

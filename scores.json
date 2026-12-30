@@ -1,6 +1,39 @@
 {
   "scores_version": 1,
   "portal_url": "https://no5tyle.github.io/hand-compiled-catalog/",
-  "ports": {},
+  "ports": {
+    "banjo-recompiled": {
+      "port_id": "banjo-recompiled",
+      "tier": "platinum",
+      "score": 100,
+      "report_count": 1,
+      "avg_fps": null,
+      "avg_tdp_watts": null,
+      "by_hardware": {
+        "ROG Ally": {
+          "tier": "platinum",
+          "score": 100,
+          "report_count": 1,
+          "avg_fps": null,
+          "avg_tdp_watts": null
+        }
+      },
+      "reports": [
+        {
+          "hardware": "ROG Ally",
+          "os": "Bazzite",
+          "rating": "platinum",
+          "fps_avg": null,
+          "resolution": null,
+          "tdp_watts": null,
+          "notes": "One click install using ROG Ally Z1E running Bazzite. Game added to Steam and launching as expected.",
+          "verified_version": null,
+          "date": "2026-12-30",
+          "issue_number": 2,
+          "submitted_by": "no5tyle"
+        }
+      ]
+    }
+  },
   "recompilers": {}
 }
