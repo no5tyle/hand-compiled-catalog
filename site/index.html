@@ -413,11 +413,36 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./Hand*.AppImage</code></pre>
         });
       });
 
-      fetch("./catalog.json")
-        .then((r) => r.json())
-        .then((cat) => {
-          const ports = (cat.ports || []).length;
-          document.getElementById("meta-catalog").textContent = `${ports} ports`;
+      const WORKING_RATINGS = new Set(["platinum", "gold", "silver"]);
+      Promise.all([
+        fetch("./catalog.json").then((r) => r.json()),
+        fetch("./scores.json")
+          .then((r) => (r.ok ? r.json() : { ports: {} }))
+          .catch(() => ({ ports: {} })),
+      ])
+        .then(([cat, scores]) => {
+          const portIds = new Set((cat.ports || []).map((p) => p.id));
+          const scoredPorts = scores.ports || {};
+          let validated = 0;
+          for (const id of portIds) {
+            const entry = scoredPorts[id];
+            if (!entry) continue;
+            const reports = Array.isArray(entry.reports) ? entry.reports : [];
+            const hasWorkingReport = reports.some(
+              (rep) =>
+                rep &&
+                typeof rep.rating === "string" &&
+                WORKING_RATINGS.has(rep.rating.toLowerCase())
+            );
+            const hasWorkingTier =
+              typeof entry.tier === "string" &&
+              WORKING_RATINGS.has(entry.tier.toLowerCase());
+            if (hasWorkingReport || (reports.length === 0 && hasWorkingTier)) {
+              validated += 1;
+            }
+          }
+          document.getElementById("meta-catalog").textContent =
+            `${portIds.size} ports · ${validated} validated`;
         })
         .catch(() => {
           document.getElementById("meta-catalog").textContent = "synced from GitHub";
