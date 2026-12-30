@@ -395,6 +395,7 @@
           "enum": [
             "clang",
             "cmake",
+            "egl",
             "flatpak",
             "fuse2",
             "gcc",
@@ -414,6 +415,7 @@
             "system-fonts",
             "vma",
             "vulkan",
+            "x11",
             "zlib"
           ]
         },
