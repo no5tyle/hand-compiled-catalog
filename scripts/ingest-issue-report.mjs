@@ -120,8 +120,22 @@ export function buildReportFromIssue({
       );
     }
 
-    const hardware = fields.get("hardware profile");
-    if (!hardware) throw new Error("Missing 'Hardware Profile'.");
+    const rawHardware = fields.get("hardware profile");
+    if (!rawHardware) throw new Error("Missing 'Hardware Profile'.");
+    const otherHardware = (
+      fields.get('other hardware profile (if "other" selected above)') || ""
+    )
+      .replace(/\s+/g, " ")
+      .trim();
+    if (rawHardware.toLowerCase() === "other" && otherHardware.length < 2) {
+      throw new Error(
+        "Hardware Profile is 'Other' — please specify your device in 'Other Hardware Profile'."
+      );
+    }
+    const hardware =
+      rawHardware.toLowerCase() === "other"
+        ? otherHardware.slice(0, 64)
+        : rawHardware;
 
     const osName = fields.get("linux distribution");
     if (!osName) throw new Error("Missing 'Linux Distribution'.");
@@ -200,8 +214,22 @@ export function buildReportFromIssue({
     );
   }
 
-  const hardware = fields.get("hardware profile");
-  if (!hardware) throw new Error("Missing 'Hardware Profile'.");
+  const rawHardware = fields.get("hardware profile");
+  if (!rawHardware) throw new Error("Missing 'Hardware Profile'.");
+  const otherHardware = (
+    fields.get('other hardware profile (if "other" selected above)') || ""
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+  if (rawHardware.toLowerCase() === "other" && otherHardware.length < 2) {
+    throw new Error(
+      "Hardware Profile is 'Other' — please specify your device in 'Other Hardware Profile'."
+    );
+  }
+  const hardware =
+    rawHardware.toLowerCase() === "other"
+      ? otherHardware.slice(0, 64)
+      : rawHardware;
 
   const osName = fields.get("linux distribution");
   if (!osName) throw new Error("Missing 'Linux Distribution'.");
@@ -301,6 +329,32 @@ Locked 60 FPS in Gaming Mode with native controller support.
     throw new Error("portId mismatch");
   }
   if (portParsed.report.fps_avg !== 60) throw new Error("fps_avg mismatch");
+
+  const otherHwParsed = buildReportFromIssue({
+    body: samplePortBody.replace(
+      "Steam Deck LCD",
+      'Other\n\n### Other Hardware Profile (if "Other" selected above)\n\nGPD Win 4'
+    ),
+    issueNumber: 44,
+    issueAuthor: "tester",
+  });
+  if (otherHwParsed.report.hardware !== "GPD Win 4") {
+    throw new Error("Other hardware profile override failed");
+  }
+
+  let rejectedOtherEmpty = false;
+  try {
+    buildReportFromIssue({
+      body: samplePortBody.replace("Steam Deck LCD", "Other"),
+      issueNumber: 45,
+      issueAuthor: "tester",
+    });
+  } catch {
+    rejectedOtherEmpty = true;
+  }
+  if (!rejectedOtherEmpty) {
+    throw new Error("Expected 'Other' hardware without custom device name to throw");
+  }
 
   const sampleRecompBody = `
 ### Recompiler ID

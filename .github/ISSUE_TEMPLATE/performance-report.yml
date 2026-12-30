@@ -23,8 +23,15 @@ body:
         - Legion Go
         - Linux Desktop
         - Linux Laptop
+        - Other
     validations:
       required: true
+  - type: input
+    id: other_hardware
+    attributes:
+      label: Other Hardware Profile (if "Other" selected above)
+      description: Required when Hardware Profile is set to Other. Enter your device model (e.g., GPD Win 4, AYANEO 2S, MSI Claw).
+      placeholder: "GPD Win 4 / AYANEO 2S / MSI Claw"
   - type: dropdown
     id: os
     attributes:
