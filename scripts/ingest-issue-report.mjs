@@ -416,18 +416,35 @@ gold
 Compiled cleanly inside Fedora 42 Distrobox with standard TOML config.
 `;
 
-  const recompParsed = buildReportFromIssue({
-    body: sampleRecompBody,
-    issueNumber: 77,
-    issueAuthor: "no5tyle",
-  });
-  if (
-    recompParsed.kind !== "recompiler" ||
-    recompParsed.recompilerId !== "n64recomp" ||
-    recompParsed.gameName !== "Super Mario 64" ||
-    recompParsed.report.compile_status !== "compiled"
-  ) {
-    throw new Error("recompiler report parse mismatch");
+  const hasN64Recomp = fs.existsSync(path.join(RECOMPILERS_DIR, "n64recomp.json"));
+  if (hasN64Recomp) {
+    const recompParsed = buildReportFromIssue({
+      body: sampleRecompBody,
+      issueNumber: 77,
+      issueAuthor: "no5tyle",
+    });
+    if (
+      recompParsed.kind !== "recompiler" ||
+      recompParsed.recompilerId !== "n64recomp" ||
+      recompParsed.gameName !== "Super Mario 64" ||
+      recompParsed.report.compile_status !== "compiled"
+    ) {
+      throw new Error("recompiler report parse mismatch");
+    }
+  } else {
+    let recompRejected = false;
+    try {
+      buildReportFromIssue({
+        body: sampleRecompBody,
+        issueNumber: 77,
+        issueAuthor: "no5tyle",
+      });
+    } catch {
+      recompRejected = true;
+    }
+    if (!recompRejected) {
+      throw new Error("Expected removed recompiler_id to throw");
+    }
   }
 
   let rejected = false;
