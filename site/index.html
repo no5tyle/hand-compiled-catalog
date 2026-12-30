@@ -95,6 +95,42 @@
         width: 100%;
         height: auto;
       }
+      .screenshot-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .shot-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .shot-tab {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .shot-tab:hover {
+        color: var(--ink);
+        background: var(--surface);
+      }
+      .shot-tab.active {
+        color: var(--ink);
+        background: var(--surface);
+        border-color: var(--border);
+      }
       .screenshot-caption {
         padding: 9px 14px;
         border-top: 1px solid var(--border);
@@ -238,13 +274,22 @@
         </div>
 
         <figure class="screenshot-frame">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-dark.png" />
-            <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-light.png" />
-            <img src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-dark.png" alt="Hand Compiled running in Big Picture layout showing CLI Recompilers" />
+          <div class="screenshot-bar">
+            <div class="shot-tabs" role="tablist" aria-label="Launcher views">
+              <button type="button" class="shot-tab active" data-shot="ports" role="tab" aria-selected="true">Ports</button>
+              <button type="button" class="shot-tab" data-shot="recompilers" role="tab" aria-selected="false">Recompilers</button>
+              <button type="button" class="shot-tab" data-shot="library" role="tab" aria-selected="false">Library</button>
+              <button type="button" class="shot-tab" data-shot="settings" role="tab" aria-selected="false">Settings</button>
+            </div>
+            <span style="font-size:11.5px;color:var(--subtle)">1280×800 handheld Big Picture UI · matches system theme</span>
+          </div>
+          <picture id="hero-shot-picture">
+            <source id="hero-shot-dark" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-dark.png" />
+            <source id="hero-shot-light" media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-light.png" />
+            <img id="hero-shot-img" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-dark.png" alt="Hand Compiled Playable Ports view with cover art, dependencies, and ROM folder picker" />
           </picture>
           <figcaption class="screenshot-caption">
-            <span>Controller-navigable Big Picture UI (1280×800 handheld ready)</span>
+            <span id="hero-shot-caption">Playable Ports — one-click upstream installs with cover art, dependency preflight, and $ROMS pickers</span>
             <span>Synced with <a href="./ports.html" style="text-decoration:underline;text-underline-offset:2px">hand-compiled-catalog</a></span>
           </figcaption>
         </figure>
@@ -322,6 +367,52 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./Hand*.AppImage</code></pre>
     <footer id="site-footer"></footer>
 
     <script>
+      const SHOT_BASE =
+        "https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots";
+      const SHOTS = {
+        ports: {
+          alt: "Hand Compiled Playable Ports view with cover art, dependencies, and ROM folder picker",
+          caption:
+            "Playable Ports — one-click upstream installs with cover art, dependency preflight, and $ROMS pickers",
+        },
+        recompilers: {
+          alt: "Hand Compiled CLI Recompilers view showing Switch2RECOMP with NSP extraction and Steam artwork search",
+          caption:
+            "CLI Recompilers — Distrobox builds, dependency checks, Switch .NSP extraction, and Steam artwork search",
+        },
+        library: {
+          alt: "Hand Compiled Library view showing installed ports with cover art and Steam Gaming Mode injection",
+          caption:
+            "Library — launch installed ports and inject non-Steam shortcuts with full Steam Grid artwork",
+        },
+        settings: {
+          alt: "Hand Compiled Settings view showing AppImage self-updater and ~/HandCompiled folder scaffolding",
+          caption:
+            "Settings — built-in AppImage self-updater, check on launch, and ~/HandCompiled folder scaffolding",
+        },
+      };
+
+      document.querySelectorAll(".shot-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.shot;
+          const meta = SHOTS[key];
+          if (!meta) return;
+          document.querySelectorAll(".shot-tab").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          const darkUrl = `${SHOT_BASE}/${key}-dark.png`;
+          const lightUrl = `${SHOT_BASE}/${key}-light.png`;
+          document.getElementById("hero-shot-dark").setAttribute("srcset", darkUrl);
+          document.getElementById("hero-shot-light").setAttribute("srcset", lightUrl);
+          const img = document.getElementById("hero-shot-img");
+          img.setAttribute("src", darkUrl);
+          img.setAttribute("alt", meta.alt);
+          document.getElementById("hero-shot-caption").textContent = meta.caption;
+        });
+      });
+
       fetch("./catalog.json")
         .then((r) => r.json())
         .then((cat) => {

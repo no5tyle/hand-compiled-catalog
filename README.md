@@ -36,6 +36,29 @@
 
 ---
 
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-dark.png">
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-light.png">
+        <img alt="Hand Compiled Playable Ports view" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/ports-dark.png" width="100%">
+      </picture>
+      <sub><strong>Playable Ports</strong> synced from <code>ports/*.json</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-dark.png">
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-light.png">
+        <img alt="Hand Compiled CLI Recompilers view" src="https://raw.githubusercontent.com/no5tyle/hand-compiled/main/assets/screenshots/recompilers-dark.png" width="100%">
+      </picture>
+      <sub><strong>CLI Recompilers</strong> with declared dependencies &amp; artwork search</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 <!-- CATALOG:PORTS:START -->
 ## Playable Game Ports (`ports/` — 22 Entries)
 
