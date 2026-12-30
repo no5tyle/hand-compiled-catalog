@@ -1,0 +1,31 @@
+{
+  "port_id": "halo2-recomp",
+  "reports": [
+    {
+      "hardware": "ROG Ally",
+      "os": "Bazzite",
+      "rating": "platinum",
+      "fps_avg": null,
+      "resolution": null,
+      "tdp_watts": null,
+      "notes": "Installed via Hand Compiled on ROG Ally Z1E running Bazzite. Tested and working completely.",
+      "verified_version": null,
+      "date": "2026-12-30",
+      "issue_number": null,
+      "submitted_by": "no5tyle"
+    },
+    {
+      "hardware": "Steam Deck OLED",
+      "os": "CachyOS",
+      "rating": "platinum",
+      "fps_avg": null,
+      "resolution": null,
+      "tdp_watts": null,
+      "notes": "Installed via Hand Compiled on Steam Deck OLED running CachyOS. Tested and working completely.",
+      "verified_version": null,
+      "date": "2026-12-30",
+      "issue_number": null,
+      "submitted_by": "no5tyle"
+    }
+  ]
+}
